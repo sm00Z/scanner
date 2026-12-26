@@ -1,0 +1,9 @@
+{
+	"about": "Names and addresses, in this one place. released: false keeps every download and tool button switched off. files: what the buttons download, from the release named version of sm00z/firmware.",
+	"front": "sm00z.org",
+	"scanner": "scanner.sm00z.org",
+	"code": "https://github.com/sm00z",
+	"version": "v3.6.9",
+	"released": true,
+	"files": {"windows": "sm00Z-CPS-Scanner-Setup-3.6.9.exe", "rescue": "sm00Z-Rescue-3.6.9.zip", "android": "sm00Z-Scanner-Android-3.6.9.apk", "manual": "sm00Z-Manual-3.6.9.pdf", "folder": "sm00Z-Scanner-3.6.9-complete.zip"}
+}

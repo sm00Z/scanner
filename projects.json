@@ -1,0 +1,6 @@
+{
+	"about": "Every sm00Z version. The front page (sm00z.org) lists the ones with \"public\": true. A new version is a new entry here and a folder of pages.",
+	"projects": [
+		{ "id": "scanner", "public": true, "name": "sm00Z Scanner", "line": "Turns the Baofeng DM-32UV into a scanner. It only listens.", "host": "scanner.sm00z.org", "picture": "radio-home-call.webp" }
+	]
+}

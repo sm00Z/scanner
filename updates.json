@@ -1,0 +1,5 @@
+{
+	"format": "sm00z-updates/1",
+	"cps": {"version": "3.6.9", "page": "https://scanner.sm00z.org/downloads.html", "withdrawn": []},
+	"android": {"version": "3.6.9", "url": "https://github.com/sm00z/firmware/releases/download/v3.6.9/sm00Z-Scanner-Android-3.6.9.apk", "size": 6700346, "sha256": "ad5c2c6852c3b54c73e6dcec7cd93a33f687d7ec8a63a7655debccd835c84059", "notes": "The first public version.", "withdrawn": []}
+}

@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 The sm00Z Authors
+name: Idea
+description: Something sm00Z could do for a listener.
+body:
+  - type: markdown
+    attributes:
+      value: sm00Z only listens. Ideas that need a transmitter can't be done.
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would it do, and when would you use it?
+    validations:
+      required: true

@@ -1,0 +1,55 @@
+{
+	"about": "The site's languages, in menu order. English is the source and stands at the root, the others in a folder of their own. tag: for lang and hreflang when it isn't the code.",
+	"languages": [
+		{
+			"code": "en",
+			"name": "English"
+		},
+		{
+			"code": "es",
+			"name": "Español"
+		},
+		{
+			"code": "pt",
+			"tag": "pt-BR",
+			"name": "Português"
+		},
+		{
+			"code": "fr",
+			"name": "Français"
+		},
+		{
+			"code": "it",
+			"name": "Italiano"
+		},
+		{
+			"code": "de",
+			"name": "Deutsch"
+		},
+		{
+			"code": "pl",
+			"name": "Polski"
+		},
+		{
+			"code": "ru",
+			"name": "Русский"
+		},
+		{
+			"code": "sr",
+			"tag": "sr-Latn",
+			"name": "Srpski"
+		},
+		{
+			"code": "el",
+			"name": "Ελληνικά"
+		},
+		{
+			"code": "fil",
+			"name": "Filipino"
+		},
+		{
+			"code": "ms",
+			"name": "Bahasa Melayu"
+		}
+	]
+}

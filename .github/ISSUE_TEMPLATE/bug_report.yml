@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 The sm00Z Authors
+name: Problem
+description: Something doesn't work as the manual says.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues are public. Don't attach a backup, a codeplug, Baofeng's firmware or recordings of calls.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The address of the page.
+      placeholder: v3.6.9
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, step by step, and what you saw. Any message word for word.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
