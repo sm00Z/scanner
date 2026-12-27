@@ -3,7 +3,7 @@
 	"front": "sm00z.org",
 	"scanner": "scanner.sm00z.org",
 	"code": "https://github.com/sm00z",
-	"version": "v3.6.9",
+	"version": "v3.6.10",
 	"released": true,
-	"files": {"windows": "sm00Z-CPS-Scanner-Setup-3.6.9.exe", "rescue": "sm00Z-Rescue-3.6.9.zip", "android": "sm00Z-Scanner-Android-3.6.9.apk", "manual": "sm00Z-Manual-3.6.9.pdf", "folder": "sm00Z-Scanner-3.6.9-complete.zip"}
+	"files": {"windows": "sm00Z-CPS-Scanner-Setup-3.6.10.exe", "rescue": "sm00Z-Rescue-3.6.10.zip", "android": "sm00Z-Scanner-Android-3.6.10.apk", "manual": "sm00Z-Manual-3.6.10.pdf", "folder": "sm00Z-Scanner-3.6.10-complete.zip"}
 }
