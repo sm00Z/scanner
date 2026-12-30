@@ -1,5 +1,5 @@
 {
 	"format": "sm00z-updates/1",
-	"cps": {"version": "3.6.10", "page": "https://scanner.sm00z.org/downloads.html", "withdrawn": []},
-	"android": {"version": "3.6.10", "url": "https://github.com/sm00z/firmware/releases/download/v3.6.10/sm00Z-Scanner-Android-3.6.10.apk", "size": 6709752, "sha256": "1dca59f45e3681b548715912037d07cdb13d95ecbedd36f3c5b439034e78c4b4", "notes": "Better reception.", "withdrawn": []}
+	"cps": {"version": "3.7.0", "page": "https://scanner.sm00z.org/downloads.html", "withdrawn": []},
+	"android": {"version": "3.7.0", "url": "https://github.com/sm00z/firmware/releases/download/v3.7.0/sm00Z-Scanner-Android-3.7.0.apk", "size": 7118673, "sha256": "e4bd4348b39344eb8d870d71f3b2ed8f74dd76cc3bc41011dac7ee3e1c7df0ac", "notes": "More to listen to, a list of alerts, and a firmware you can put together yourself.", "withdrawn": []}
 }
