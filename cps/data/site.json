@@ -1,0 +1,33 @@
+{
+ "format": "rfoundry-site/1",
+ "git": "e89121e9",
+ "version": "e89121e9-dirty",
+ "built": "2026-11-17",
+ "release": "",
+ "beta": "",
+ "branch": "main",
+ "languages": [
+  {
+   "code": "en",
+   "name": "English",
+   "dir": "ltr",
+   "locale": "en-US"
+  },
+  {
+   "code": "es",
+   "name": "Español",
+   "dir": "ltr",
+   "locale": "es-ES"
+  }
+ ],
+ "default_language": "en",
+ "reports": {
+  "sentry_dsn": "",
+  "api": ""
+ },
+ "tool": {
+  "zip": "downloads/n2ugs-flash-tool.zip",
+  "sha256": "dc619b53f03ecd31cca236ae90897354cb4fbf8af25ae7285d23680d9df4449d",
+  "size": 524030
+ }
+}

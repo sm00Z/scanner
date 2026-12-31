@@ -1,0 +1,280 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="sr-Latn" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#162735" media="(prefers-color-scheme: dark)">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sm00Z: firmver samo za prijem i besplatan CPS za Baofeng DM-32UV</title>
+<meta name="description" content="Besplatan firmver samo za prijem i CPS za Baofeng DM-32UV (DM-32): P25 i DMR trunking, snimanje poziva, NXDN, D-STAR, M17, System Fusion, pejdžeri, vremenska upozorenja i APRS mapa. Nikada ne emituje.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="sm00Z CPS">
+<meta property="og:title" content="sm00Z: firmver samo za prijem i besplatan CPS za Baofeng DM-32UV">
+<meta property="og:description" content="Besplatan firmver samo za prijem i CPS za Baofeng DM-32UV (DM-32): P25 i DMR trunking, snimanje poziva, NXDN, D-STAR, M17, System Fusion, pejdžeri, vremenska upozorenja i APRS mapa. Nikada ne emituje.">
+<meta property="og:locale" content="sr_RS">
+<!-- seo -->
+<link rel="alternate" hreflang="en" href="../index.html">
+<link rel="alternate" hreflang="es" href="../es/index.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt/index.html">
+<link rel="alternate" hreflang="fr" href="../fr/index.html">
+<link rel="alternate" hreflang="it" href="../it/index.html">
+<link rel="alternate" hreflang="de" href="../de/index.html">
+<link rel="alternate" hreflang="pl" href="../pl/index.html">
+<link rel="alternate" hreflang="ru" href="../ru/index.html">
+<link rel="alternate" hreflang="sr-Latn" href="../sr/index.html">
+<link rel="alternate" hreflang="el" href="../el/index.html">
+<link rel="alternate" hreflang="fil" href="../fil/index.html">
+<link rel="alternate" hreflang="ms" href="../ms/index.html">
+<link rel="alternate" hreflang="x-default" href="../index.html">
+<meta property="og:image" content="../static/img/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Baofeng DM-32UV firmver i CPS: radio prikazuje APRS mapu">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="el_GR">
+<meta property="og:locale:alternate" content="fil_PH">
+<meta property="og:locale:alternate" content="ms_MY">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="The sm00Z Project">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"sm00Z CPS","softwareVersion":"3.8.0","description":"Besplatan firmver samo za prijem i CPS za Baofeng DM-32UV (DM-32): P25 i DMR trunking, snimanje poziva, NXDN, D-STAR, M17, System Fusion, pejdžeri, vremenska upozorenja i APRS mapa. Nikada ne emituje.","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows, macOS, Linux, ChromeOS","browserRequirements":"Chrome or Edge with Web Serial","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":"sr-Latn","license":"https://www.gnu.org/licenses/gpl-3.0.html","author":{"@type":"Organization","name":"The sm00Z Project"},"isBasedOn":[{"@type":"SoftwareSourceCode","name":"N2UGS CPS","url":"https://github.com/einsteine77/n2ugs-cps"},{"@type":"SoftwareSourceCode","name":"RadioFoundry","url":"https://github.com/radiofoundry/radiofoundry"}]},{"@type":"SoftwareApplication","name":"sm00Z Firmware for the Baofeng DM-32UV","softwareVersion":"2026.12.31-cp29-sm00Z-v3.8.0","applicationCategory":"UtilitiesApplication","operatingSystem":"Baofeng DM-32UV","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://www.gnu.org/licenses/gpl-3.0.html","author":{"@type":"Organization","name":"The sm00Z Project"},"isBasedOn":[{"@type":"SoftwareSourceCode","name":"N2UGS Firmware","url":"https://github.com/einsteine77/n2ugs-cps/tree/firmware-source"},{"@type":"SoftwareSourceCode","name":"RadioFoundry","url":"https://github.com/radiofoundry/radiofoundry"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Postoji li besplatan softver za programiranje Baofeng DM-32UV?","acceptedAnswer":{"@type":"Answer","text":"Da. sm00Z uređivač codepluga je besplatan. Radi u Chrome-u ili Edge-u na računaru bez instalacije, a postoji i kao program za Windows i aplikacija za Android. Čita i upisuje radio preko kabla za programiranje, otvara i čuva codeplug datoteke i radi bez interneta."}},{"@type":"Question","name":"Može li sm00Z da emituje?","acceptedAnswer":{"@type":"Answer","text":"Ne. sm00Z je napravljen za slušanje. Svaki kanal je samo za prijem, a PTT ništa ne šalje. Za razgovor koristite drugi firmver, kao što su N2UGS Firmware ili RadioFoundry."}},{"@type":"Question","name":"Da li su DM-32 i DM-32UV isti radio?","acceptedAnswer":{"@type":"Answer","text":"Da. Baofeng prodaje isti radio kao DM-32 i DM-32UV, i oba rade sa ovim sajtom. UV-32 izgleda slično, ali je drugi, isključivo analogni radio, i ovaj firmver nije za njega."}},{"@type":"Question","name":"Šta sm00Z firmver dodaje radiju DM-32UV?","acceptedAnswer":{"@type":"Answer","text":"P25 sa trunkingom, DMR sa Tier III i Connect Plus trunkingom, NXDN govor, snimanje poziva, prioritete grupa, zone koje prate lokaciju, prijem APRS-a sa mapom ulica, AM avio opseg, MDC-1200 identifikaciju, vatrogasne tonske alarme, liste skeniranja, roming, FM radio-stanice i listu upozorenja. Eksperimentalno: P25 Phase 2, Capacity Plus, D-STAR, M17, System Fusion, pejdžeri, brodovi, poruke aviona i američka vremenska upozorenja. Samo prima: ne može da emituje. Radio zadržava svoju kalibraciju."}},{"@type":"Question","name":"Mogu li da se vratim na originalni Baofeng firmver?","acceptedAnswer":{"@type":"Answer","text":"Da. Alat za flešovanje pravi rezervnu kopiju radija pre prve instalacije, a Vraćanje vraća firmver kompanije Baofeng iz te kopije ili iz njene datoteke firmvera za Vaš radio. Instalater nikada ne dira bootloader radija."}},{"@type":"Question","name":"Da li mi treba Windows ili poseban drajver?","acceptedAnswer":{"@type":"Answer","text":"Ne za kanale i alat za flešovanje: Chrome ili Edge na macOS-u, Linuxu i ChromeOS-u rade jednako dobro kao na Windowsu. Oporavak, to jest potpuna rezervna kopija i njeno vraćanje, traži Windows program ili Android aplikaciju. Safari ne može da komunicira sa radijom jer nema Web Serial. sm00Z nismo isprobali sa Firefoxom. Windowsu može zatrebati drajver Vašeg kabla za programiranje. Programu za Windows ne treba pregledač."}},{"@type":"Question","name":"Odakle dolazi AMBE govorni kodek?","acceptedAnswer":{"@type":"Answer","text":"Sa Vašeg sopstvenog radija. Sajt nikada ne hostuje niti otprema vlasnički AMBE kodek: alat za flešovanje ga očitava iz rezervne kopije Vašeg radija ili iz Vaše Baofeng datoteke firmvera i spaja ga u Vašem pregledaču."}},{"@type":"Question","name":"Da li je otvorenog koda?","acceptedAnswer":{"@type":"Answer","text":"Da. Firmver i CPS su GPL-3.0-or-later. Uz svako izdanje ide njegov izvorni kod. sm00Z je fork projekata N2UGS CPS i N2UGS Firmware, zasnovan na RadioFoundry, Open25-DM32, NXDN-P25-DM32 (lyra XE1POC) i RadioWorks (W2WFP)."}},{"@type":"Question","name":"Gde mogu dobiti pomoć za DM-32UV firmver ili CPS?","acceptedAnswer":{"@type":"Answer","text":"Počnite od vodiča za rešavanje problema na ovom sajtu. Ako ne pomogne, sačuvajte izveštaj pomoću Prijavi problem i priložite ga uz novu prijavu (issue) na github.com/sm00z/cps/issues. N2UGS, RadioFoundry i drugi projekti ne pružaju podršku za sm00Z: molimo ne obraćajte im se."}}]}]}</script>
+<!-- /seo -->
+<meta name="generator" content="sm00Z CPS">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../static/img/icon-96.png?v=7f5766d775" type="image/png" sizes="96x96">
+<link rel="icon" href="../static/img/icon-192.png?v=e6d9700343" type="image/png" sizes="192x192">
+<link rel="icon" href="../static/img/icon.svg?v=a8621be164" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../static/img/apple-touch-icon.png?v=d048d043d7">
+<link rel="stylesheet" href="../static/css/tokens.css?v=4e00799cba">
+<link rel="stylesheet" href="../static/css/site.css?v=7af72269ba">
+<link rel="stylesheet" href="../static/css/station.css?v=f4a482e87e">
+<link rel="stylesheet" href="../static/css/look.css?v=4acf0f7acf">
+<script>try{var t=localStorage.getItem("rfoundry-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+</head>
+<body class="page-home" data-root="../" data-home="" data-gl-more="Više">
+<a class="skip" href="#main">Pređi na sadržaj</a>
+<header class="site-header">
+	<div class="wrap header-row">
+		<a class="brand" href="index.html" aria-label="sm00Z CPS"><svg class="brand-mark" viewBox="0 0 120 120" width="40" height="40" aria-hidden="true"><path class="bm-band" d="M20 64V56a40 40 0 0 1 80 0v8"/><path class="bm-aerial" d="M80 34V17" transform="rotate(14 80 34)"/><rect class="bm-body" x="27" y="30" width="66" height="84" rx="16"/><rect class="bm-face" x="35" y="38" width="50" height="34" rx="9"/><circle class="bm-ink" cx="50" cy="51" r="5"/><circle class="bm-ink" cx="70" cy="51" r="5"/><path class="bm-smile" d="M51 60q9 8 18 0"/><path class="bm-lines" d="M44 79H76M47 84.5H73"/><path class="bm-face" d="M38 90h12v6H38zM54 90h12v6H54zM70 90h12v6H70zM38 99h12v6H38zM54 99h12v6H54z"/><path class="bm-hi" d="M70 99h12v6H70z"/><rect class="bm-ink" x="11" y="54" width="18" height="30" rx="9"/><rect class="bm-ink" x="91" y="54" width="18" height="30" rx="9"/></svg><span class="brand-word"><span class="brand-call">sm00Z</span><span class="brand-prod">CPS</span></span></a>
+		<div class="header-tools">
+			<details class="lang-switch"><summary aria-label="Jezik: Srpski" title="Jezik"><img class="flag" src="../static/img/flags/rs.svg" alt="" width="20" height="14"><span class="lang-code">SR</span></summary><nav aria-label="Jezik"><a href="../index.html" lang="en" hreflang="en" data-hint="This site is also in English." data-go="View in English" data-no="No, thanks"><img class="flag" src="../static/img/flags/us.svg" alt="" width="20" height="14"><span>English</span></a><a href="../es/index.html" lang="es" hreflang="es" data-hint="Este sitio también está en español." data-go="Ver en español" data-no="No, gracias"><img class="flag" src="../static/img/flags/es.svg" alt="" width="20" height="14"><span>Español</span></a><a href="../pt/index.html" lang="pt-BR" hreflang="pt-BR" data-hint="Este site também está em português." data-go="Ver em português" data-no="Não, obrigado"><img class="flag" src="../static/img/flags/br.svg" alt="" width="20" height="14"><span>Português</span></a><a href="../fr/index.html" lang="fr" hreflang="fr" data-hint="Ce site existe aussi en français." data-go="Voir en français" data-no="Non, merci"><img class="flag" src="../static/img/flags/fr.svg" alt="" width="20" height="14"><span>Français</span></a><a href="../it/index.html" lang="it" hreflang="it" data-hint="Questo sito è disponibile anche in italiano." data-go="Vedi in italiano" data-no="No, grazie"><img class="flag" src="../static/img/flags/it.svg" alt="" width="20" height="14"><span>Italiano</span></a><a href="../de/index.html" lang="de" hreflang="de" data-hint="Diese Seite gibt es auch auf Deutsch." data-go="Auf Deutsch ansehen" data-no="Nein, danke"><img class="flag" src="../static/img/flags/de.svg" alt="" width="20" height="14"><span>Deutsch</span></a><a href="../pl/index.html" lang="pl" hreflang="pl" data-hint="Ta strona jest też dostępna po polsku." data-go="Zobacz po polsku" data-no="Nie, dziękuję"><img class="flag" src="../static/img/flags/pl.svg" alt="" width="20" height="14"><span>Polski</span></a><a href="../ru/index.html" lang="ru" hreflang="ru" data-hint="Этот сайт есть и на русском." data-go="Открыть на русском" data-no="Нет, спасибо"><img class="flag" src="../static/img/flags/ru.svg" alt="" width="20" height="14"><span>Русский</span></a><a href="index.html" aria-current="true" lang="sr-Latn" hreflang="sr-Latn" data-hint="Ovaj sajt je dostupan i na srpskom." data-go="Prikaži na srpskom" data-no="Ne, hvala"><img class="flag" src="../static/img/flags/rs.svg" alt="" width="20" height="14"><span>Srpski</span></a><a href="../el/index.html" lang="el" hreflang="el" data-hint="Αυτός ο ιστότοπος είναι διαθέσιμος και στα ελληνικά." data-go="Προβολή στα ελληνικά" data-no="Όχι, ευχαριστώ"><img class="flag" src="../static/img/flags/gr.svg" alt="" width="20" height="14"><span>Ελληνικά</span></a><a href="../fil/index.html" lang="fil" hreflang="fil" data-hint="Available din ang site na ito sa Filipino." data-go="Tingnan sa Filipino" data-no="Hindi, salamat"><img class="flag" src="../static/img/flags/ph.svg" alt="" width="20" height="14"><span>Filipino</span></a><a href="../ms/index.html" lang="ms" hreflang="ms" data-hint="Laman ini juga tersedia dalam Bahasa Melayu." data-go="Lihat dalam Bahasa Melayu" data-no="Tidak, terima kasih"><img class="flag" src="../static/img/flags/my.svg" alt="" width="20" height="14"><span>Bahasa Melayu</span></a></nav></details>
+			<button class="theme-toggle" type="button" aria-label="Promeni svetlo/tamno" title="Promeni svetlo/tamno">◐</button>
+			<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Meni</button>
+		</div>
+		<nav id="site-nav" class="site-nav" aria-label="Glavno">
+			<a href="index.html" aria-current="page">Početna</a><a href="flash/index.html">Alat za flešovanje</a><a href="codeplug/index.html">Codeplug editor</a><a class="nav-guides" href="../guides/" hreflang="en">Uputstva</a><a class="nav-new" data-whatsnew href="index.html#whats-new">Šta je novo</a>
+		</nav>
+	</div>
+</header>
+<main id="main">
+<section class="home-hero">
+	<div class="wrap hero-layout">
+		<div class="hero-copy">
+			<p class="hero-tag">Baofeng DM-32UV · firmver samo za prijem i CPS</p>
+			<h1>Pretvorite <span class="nobr">DM-32UV</span> u skener.</h1>
+			<p class="lead"><strong>sm00Z samo prima. Nikada ne emituje.</strong> Prati P25 i DMR trunking sisteme i snima pozive. Instalirajte firmver i uređujte codeplug ovde, besplatno. Vaši podaci i rezervne kopije ostaju na Vašem računaru.</p>
+			<div class="actions">
+				<a class="btn btn-primary" href="flash/index.html">Otvorite alat za flešovanje</a>
+				<a class="btn btn-ghost" href="codeplug/index.html">Codeplug editor</a>
+			</div>
+<p class="hero-requirements">Potreban je Chrome ili Edge na desktop računaru (Web Serial) i kabl za programiranje radija.</p>
+			<div class="hero-dial" aria-hidden="true"><span class="band" style="left:0.0%;width:21.94%"></span><span class="band" style="left:79.59%;width:20.41%"></span><span style="left:0;transform:none">88</span><span style="left:12.24%">136</span><span style="left:21.94%">174</span><span style="left:79.59%">400</span><span style="left:100%;transform:translateX(-100%)">480</span><span class="dial-key"><span><i></i>Prima</span><span>MHz</span></span></div>
+		</div>
+		<figure class="hero-screens" aria-label="sm00Z na radiju">
+			<div class="hs-plate">
+				<img class="hs-side hs-left" src="../static/img/screens/v2/menu.png" alt="Meni: mreža pločica" width="240" height="320" loading="lazy">
+				<img class="hs-side hs-right" src="../static/img/screens/v2/recordings.png" alt="Lista snimaka: poziv se reprodukuje" width="240" height="320" loading="lazy">
+				<img class="hs-main" fetchpriority="high" src="../static/img/screens/v2/home-call.png" alt="Početni ekran: prioritetni poziv na P25 trunking sistemu" width="240" height="320">
+			</div>
+			<figcaption><span class="hs-led" aria-hidden="true"></span>sm00Z na radiju · P25 trunking · snimanje poziva · meni</figcaption>
+		</figure>
+	</div>
+</section>
+
+<section class="wrap home-section" aria-labelledby="served-firmware">
+	<div class="release-card">
+		<div>
+			<h2 id="served-firmware"><span class="release-dot" aria-hidden="true"></span>Firmver koji nudi ovaj alat za flešovanje</h2>
+			<p class="release-name">sm00Z Firmware <code id="fw-version">2026.12.31-cp29-sm00Z-v3.8.0</code></p>
+		</div>
+		<dl class="release-meta">
+			<div><dt>Veličina slike</dt><dd id="fw-size">859660 B</dd></div>
+			<div><dt>SHA-256</dt><dd><code id="fw-sha256">97bef9e1830a6ede962c23103b4267b71f4beb1fbb86b81e0412b9b62e48a51c</code></dd></div>
+		</dl>
+		<div class="release-links">
+			<a class="btn" id="fw-image" href="../firmware/dm32/sm00z-dm32-scanner-2026.12.31-cp29-sm00Z-v3.8.0.bin" download>Preuzmi .bin <span aria-hidden="true">↓</span></a>
+			<button class="btn btn-quiet wn-open" type="button" data-whatsnew hidden>Šta je novo</button>
+			<div>
+				<a id="fw-manifest" href="../firmware/dm32/sm00z-dm32-scanner-2026.12.31-cp29-sm00Z-v3.8.0.json">Manifest</a>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section class="wrap home-section" aria-labelledby="tools-title">
+	<h2 id="tools-title">Alati za radio</h2>
+	<div class="home-tools">
+		<a class="tool-card" href="flash/index.html">
+			<h3>Alat za flešovanje</h3>
+			<p>Instalirajte ili ažurirajte firmver, napravite rezervnu kopiju radija, vratite kopiju ili probajte simulator.</p>
+			<span class="tool-arrow" aria-hidden="true">→</span>
+		</a>
+		<a class="tool-card" href="codeplug/index.html">
+			<h3>Codeplug editor</h3>
+			<p>Čitajte i upisujte kanale, zone, kontakte, trunking sisteme, liste skeniranja i prioritete. Reprodukujte pozive koje je radio snimio.</p>
+			<span class="tool-arrow" aria-hidden="true">→</span>
+		</a>
+	</div>
+</section>
+
+<section class="wrap home-section" aria-labelledby="fw-title">
+	<h2 id="fw-title">Šta firmver radi</h2>
+	<p class="section-lead">sm00Z firmver zamenjuje fabrički firmver radija DM-32UV otvorenim. Zadržava kalibraciju i govorni kodek radija i dodaje:</p>
+	<div class="fw-grid">
+		<article class="fw-card"><p class="fw-tag">TRUNKING</p><h3>Trunking koji prati kontrolni kanal</h3><p>P25 Phase 1, DMR Tier III i Connect Plus, samo slušanje. P25 Phase 2 i Capacity Plus su eksperimentalni. Radio ostaje na najjačoj lokaciji, a početni ekran prikazuje grupu svakog poziva.</p></article>
+		<article class="fw-card"><p class="fw-tag">PRIORITET</p><h3>Važan poziv prvi</h3><p>Dodelite grupi prioritet 1, 2 ili 3 i njeni pozivi prekidaju manje važne. Isključite grupe koje ne želite da čujete.</p></article>
+		<article class="fw-card"><p class="fw-tag">SNIMANJE</p><h3>Snimanje poziva</h3><p>Radio čuva poslednje P25 i DMR pozive, oko 3½ sata P25. Reprodukujte ih na radiju ili ih sačuvajte kao WAV datoteke u uređivaču.</p></article>
+		<article class="fw-card"><p class="fw-tag">ZONE</p><h3>Zona Vas prati</h3><p>U velikom P25 sistemu radio prelazi u zonu lokacije koju čuje: jednom po uključivanju ili stalno dok vozite. Vi birate ili to isključujete.</p></article>
+		<article class="fw-card"><p class="fw-tag">APRS</p><h3>APRS i APRS mapa</h3><p>Slušajte APRS na FM i DMR: lista stanica i mapa ulica sa svakom stanicom koju čujete, sa njenim APRS simbolom.</p></article>
+		<article class="fw-card"><p class="fw-tag">SKENIRANJE</p><h3>Skeniranje, dvostruko praćenje i roaming</h3><p>Liste skeniranja, dvostruko praćenje i skeniranje zone, roming na najjači DMR repetitor i VFO koji sam pronalazi režim.</p></article>
+		<article class="fw-card"><p class="fw-tag">POZIVANJE</p><h3>MDC-1200 i vatrogasni tonovi</h3><p>ID pozivaoca i poslednji ID iz MDC-1200, i upozorenja za dvotonske dojave (Quick Call II) i dojave tonovima tastature na kanalima koje izaberete.</p></article>
+		<article class="fw-card"><p class="fw-tag">EKRAN</p><h3>Vaš ekran, po Vašem</h3><p>Standardni, Taktički, Moderni i WaveX stilovi prikaza, programabilni tasteri, noćni režim i svetla ili tamna tema.</p></article>
+	</div>
+	<p class="fw-foot"><strong>Uvek se može oporaviti.</strong> Instalater nikada ne dira bootloader radija, a rezervna kopija koju pravi vraća originalni Baofeng firmver kad god poželite.</p>
+</section>
+
+<section class="wrap home-section" aria-labelledby="update-title">
+	<h2 id="update-title">Prebacite novi firmver na svoj radio</h2>
+	<p class="section-lead">Potreban Vam je Chrome ili Edge na desktop računaru i USB kabl za programiranje radija. Alat za flešovanje Vas vodi kroz svaki korak i proverava rezultat.</p>
+	<div class="steps-grid">
+		<div class="step-card">
+			<p class="fw-tag">AŽURIRANJE</p>
+			<h3>Već imate sm00Z firmver</h3>
+			<ol>
+			<li>Uključite radio, izaberite analogni FM kanal i zaustavite skeniranje i dvostruko praćenje.</li>
+			<li>Povežite kabl za programiranje i otvorite <a href="flash/index.html">Alat za flešovanje</a>.</li>
+			<li>Prvo napravite punu rezervnu kopiju pomoću <b>Recovery</b>, u meniju programa za Windows. Ažuriranje čuva kanale, podešavanja, kalibraciju i kodek.</li>
+			<li>Izaberite <b>Ažuriranje</b>, zatim <b>Poveži</b>. Ako pregledač prikaže listu portova, izaberite port radija.</li>
+			<li>Izaberite <b>Ažuriraj</b> i sačekajte. Radio se ponovo pokreće. Ako stranica kaže da ne odgovara, isključite i uključite radio, pa izaberite <b>Proveri ponovo</b>.</li>
+			<li>Proverite verziju na radiju: <b>Settings &gt; My radio &gt; About</b>.</li>
+			</ol>
+		</div>
+		<div class="step-card">
+			<p class="fw-tag">PRVA INSTALACIJA</p>
+			<h3>Prva instalacija, sa Baofeng firmvera</h3>
+			<ol>
+			<li>Napunite bateriju, povežite kabl za programiranje i otvorite <a href="flash/index.html">Alat za flešovanje</a>.</li>
+			<li>Izaberite <b>Instalacija</b>. Alat za flešovanje utvrđuje koji radio i firmver imate.</li>
+			<li>Izaberite <b>Izaberi kabl</b>. Isključite radio i izaberite <b>Radio je isključen</b>. Zatim ga uključite bez držanja tastera: ekran ostaje taman, a lampica treperi žuto.</li>
+			<li>Izaberite <b>Kopiraj i proveri</b> i sačuvajte datoteku: to je Vaš put nazad na Baofeng firmver.</li>
+			<li>Alat za flešovanje uzima AMBE govorni kodek sa Vašeg radija ili iz Vaše Baofeng datoteke firmvera i spaja ga u pregledaču.</li>
+			<li>Izaberite <b>Instalacija</b> i sačekajte. Ako stranica kaže da radio ne odgovara, isključite ga i uključite, pa izaberite <b>Proveri ponovo</b>.</li>
+			</ol>
+		</div>
+		<div class="step-card step-after">
+			<p class="fw-tag">DALJE</p>
+			<h3>Posle ažuriranja</h3>
+			<ul>
+			<li>Prelazite sa sm00Z v1.2 ili starije? Izaberite <b>Move my codeplug</b> kada flešer to ponudi: sačuvaće kopiju i premestiti codeplug na novo mesto.</li>
+			<li>Otvorite <a href="codeplug/index.html">Codeplug editor</a> i izaberite <b>Očitaj iz radija</b> da biste videli nova podešavanja.</li>
+			<li>Za APRS mapu, u editoru otvorite karticu <b>APRS mapa</b>, napravite mapu svog područja i upišite je u radio.</li>
+			<li>Nešto nije u redu? U alatu za flešovanje <b>Rešavanje problema</b> oporavlja radio, a <b>Vraćanje</b> vraća Vašu rezervnu kopiju.</li>
+			</ul>
+		</div>
+	</div>
+</section>
+
+<section class="wrap home-section" aria-labelledby="modes-title">
+	<h2 id="modes-title">Radio režimi</h2>
+	<ul class="mode-list">
+		<li><b>P25</b><span>Konvencionalni govor i trunking</span></li>
+		<li><b>DMR</b><span>Digitalni govor, Tier III i Connect Plus trunking, Capacity Plus (eksperimentalno)</span></li>
+		<li><b>NXDN</b><span>Konvencionalni digitalni govor</span></li>
+		<li><b>M17</b><span>Codec2 digitalni govor (eksperimentalno)</span></li>
+		<li><b>D-STAR</b><span>DV digitalni govor (eksperimentalno)</span></li>
+		<li><b>System Fusion</b><span>DN i VW digitalni govor (eksperimentalno)</span></li>
+		<li><b>FM</b><span>Analogni govor</span></li>
+		<li><b>AM</b><span>Prijem vazduhoplovnog opsega</span></li>
+		<li><b>FM radio</b><span>Radio-stanice, s memorisanim stanicama i nazivima stanica</span></li>
+	</ul>
+</section>
+
+<section class="wrap home-section" aria-labelledby="guides-title" id="guides">
+	<h2 id="guides-title">DM-32UV uputstva</h2>
+	<p class="muted">Pomoć korak po korak, napisana prema stvarnim ekranima.</p>
+	<div class="home-tools home-guides">
+		<a class="tool-card" href="../guides/sm00z-manual/" hreflang="en"><h3>sm00Z priručnik</h3><p>Sve o radiju, uređivaču, flešeru i Recovery, na jednom mestu.</p><span class="tool-arrow" aria-hidden="true">→</span></a>
+		<a class="tool-card" href="../guides/how-to-flash-dm-32uv/" hreflang="en"><h3>Kako flešovati DM-32UV</h3><p>Rezervna kopija, instalacija i provera, korak po korak.</p><span class="tool-arrow" aria-hidden="true">→</span></a>
+		<a class="tool-card" href="../guides/program-dm-32uv-cps/" hreflang="en"><h3>Programirajte ga besplatnim CPS-om</h3><p>Kanali, zone, grupe za razgovor, uvoz iz RadioReference i RadioID.</p><span class="tool-arrow" aria-hidden="true">→</span></a>
+		<a class="tool-card" href="../guides/dm-32uv-p25-dmr-trunking/" hreflang="en"><h3>P25 i DMR trunking</h3><p>Pratite P25 ili Connect Plus sistem preko njegovog kontrolnog kanala.</p><span class="tool-arrow" aria-hidden="true">→</span></a>
+		<a class="tool-card" href="../guides/dm-32uv-aprs-map/" hreflang="en"><h3>APRS mapa ulica</h3><p>Svaka stanica koju čujete, na pravoj mapi na radiju.</p><span class="tool-arrow" aria-hidden="true">→</span></a>
+		<a class="tool-card" href="../guides/dm-32uv-fire-tones-mdc1200/" hreflang="en"><h3>Vatrogasni tonovi i MDC-1200</h3><p>Quick Call II upozorenja o pozivanju i MDC-1200 ID pozivaoca.</p><span class="tool-arrow" aria-hidden="true">→</span></a>
+		<a class="tool-card" href="../compare/" hreflang="en"><h3>Poređenje firmvera</h3><p>sm00Z, N2UGS, RadioFoundry, WaveX, OpenDMR i fabrički firmver, uporedo.</p><span class="tool-arrow" aria-hidden="true">→</span></a>
+	</div>
+	<p><a href="../guides/" hreflang="en">Sva uputstva →</a></p>
+</section>
+
+<section class="wrap home-section" aria-labelledby="faq-title" id="faq">
+	<h2 id="faq-title">Pitanja</h2>
+	<div class="faq-list">
+		<details class="faq-item" open><summary>Postoji li besplatan softver za programiranje Baofeng DM-32UV?</summary><p>Da. sm00Z uređivač codepluga je besplatan. Radi u Chrome-u ili Edge-u na računaru bez instalacije, a postoji i kao program za Windows i aplikacija za Android. Čita i upisuje radio preko kabla za programiranje, otvara i čuva codeplug datoteke i radi bez interneta.</p></details>
+		<details class="faq-item"><summary>Može li sm00Z da emituje?</summary><p>Ne. sm00Z je napravljen za slušanje. Svaki kanal je samo za prijem, a PTT ništa ne šalje. Za razgovor koristite drugi firmver, kao što su N2UGS Firmware ili RadioFoundry.</p></details>
+		<details class="faq-item"><summary>Da li su DM-32 i DM-32UV isti radio?</summary><p>Da. Baofeng prodaje isti radio kao DM-32 i DM-32UV, i oba rade sa ovim sajtom. UV-32 izgleda slično, ali je drugi, isključivo analogni radio, i ovaj firmver nije za njega.</p></details>
+		<details class="faq-item"><summary>Šta sm00Z firmver dodaje radiju DM-32UV?</summary><p>P25 sa trunkingom, DMR sa Tier III i Connect Plus trunkingom, NXDN govor, snimanje poziva, prioritete grupa, zone koje prate lokaciju, prijem APRS-a sa mapom ulica, AM avio opseg, MDC-1200 identifikaciju, vatrogasne tonske alarme, liste skeniranja, roming, FM radio-stanice i listu upozorenja. Eksperimentalno: P25 Phase 2, Capacity Plus, D-STAR, M17, System Fusion, pejdžeri, brodovi, poruke aviona i američka vremenska upozorenja. Samo prima: ne može da emituje. Radio zadržava svoju kalibraciju.</p></details>
+		<details class="faq-item"><summary>Mogu li da se vratim na originalni Baofeng firmver?</summary><p>Da. Alat za flešovanje pravi rezervnu kopiju radija pre prve instalacije, a Vraćanje vraća firmver kompanije Baofeng iz te kopije ili iz njene datoteke firmvera za Vaš radio. Instalater nikada ne dira bootloader radija.</p></details>
+		<details class="faq-item"><summary>Da li mi treba Windows ili poseban drajver?</summary><p>Ne za kanale i alat za flešovanje: Chrome ili Edge na macOS-u, Linuxu i ChromeOS-u rade jednako dobro kao na Windowsu. Oporavak, to jest potpuna rezervna kopija i njeno vraćanje, traži Windows program ili Android aplikaciju. Safari ne može da komunicira sa radijom jer nema Web Serial. sm00Z nismo isprobali sa Firefoxom. Windowsu može zatrebati drajver Vašeg kabla za programiranje. Programu za Windows ne treba pregledač.</p></details>
+		<details class="faq-item"><summary>Odakle dolazi AMBE govorni kodek?</summary><p>Sa Vašeg sopstvenog radija. Sajt nikada ne hostuje niti otprema vlasnički AMBE kodek: alat za flešovanje ga očitava iz rezervne kopije Vašeg radija ili iz Vaše Baofeng datoteke firmvera i spaja ga u Vašem pregledaču.</p></details>
+		<details class="faq-item"><summary>Da li je otvorenog koda?</summary><p>Da. Firmver i CPS su GPL-3.0-or-later. Uz svako izdanje ide njegov izvorni kod. sm00Z je fork projekata N2UGS CPS i N2UGS Firmware, zasnovan na RadioFoundry, Open25-DM32, NXDN-P25-DM32 (lyra XE1POC) i RadioWorks (W2WFP).</p></details>
+		<details class="faq-item"><summary>Gde mogu dobiti pomoć za DM-32UV firmver ili CPS?</summary><p>Počnite od vodiča za rešavanje problema na ovom sajtu. Ako ne pomogne, sačuvajte izveštaj pomoću <b>Prijavi problem</b> i priložite ga uz novu prijavu (issue) na github.com/sm00z/cps/issues. N2UGS, RadioFoundry i drugi projekti ne pružaju podršku za sm00Z: molimo ne obraćajte im se.</p></details>
+	</div>
+</section>
+
+<section class="wrap home-section home-help" aria-labelledby="codec-title">
+	<div class="setup-card">
+		<h2 id="codec-title">Odakle dolazi AMBE kodek</h2>
+		<p class="muted">Ovaj sajt hostuje samo sliku firmvera bez AMBE kodeka (vlasništvo DVSI). Alat za flešovanje uzima kodek iz memorije Vašeg radija (očitane tokom rezervne kopije) ili iz originalne Baofeng datoteke firmvera koju izaberete i spaja ga sa slikom unutar pregledača. Kodek se nikada ne otprema ni na jedan server niti se ovde distribuira.</p>
+		<p class="notice warn"><strong>Eksperimentalni firmver.</strong> Sačuvajte punu rezervnu kopiju. sm00Z dolazi bez garancije.</p>
+	</div>
+	<div class="setup-card">
+		<h2>Treba Vam pomoć?</h2>
+		<p class="muted">Vodič pokriva kablove, prekinute instalacije i radije koji se ne pokreću.</p>
+		<p><a class="btn btn-primary" href="../guides/dm-32uv-troubleshooting/" hreflang="en">Vodič za rešavanje problema</a></p>
+	</div>
+	<details class="project-credits">
+		<summary>Zasluge</summary>
+		<ul>
+			<li><b>sm00Z</b>, od sm00Z Project: firmver samo za prijem, prioriteti grupa, snimanje i dnevnik poziva, zone koje prate lokaciju, veći codeplug, Recovery i aplikacija za Android.</li>
+			<li><a href="https://github.com/einsteine77/n2ugs-cps">N2UGS CPS, N2UGS Firmware</a>: firmver i uređivač čiji je sm00Z fork: Connect Plus, MDC-1200, APRS mapa, boje zona i dizajn ovog CPS-a.</li>
+			<li><a href="https://github.com/radiofoundry/radiofoundry">RadioFoundry</a>: osnova firmvera i originalni web alat za flešovanje i codeplug editor (MIT).</li>
+			<li><a href="https://github.com/tylerwatt12/Open25-DM32">Open25-DM32</a>: P25 na radiju DM-32UV (MIT).</li>
+			<li><a href="https://github.com/donttellmeimcute/DM32-nxdn-p25">NXDN-P25-DM32 (lyra XE1POC)</a>: P25 i NXDN trunking, D-STAR, prijemnici za brodove i avione i sajt iz kog je ovaj nastao.</li>
+			<li><a href="https://github.com/w2wfp/radioworks">RadioWorks (W2WFP)</a>: liste skeniranja, kanali, stilovi prikaza, zvuk i RadioReference uvoznik.</li>
+		</ul>
+		<p><a href="../credits/" hreflang="en">Sve zasluge i licence →</a></p>
+	</details>
+</section>
+
+</main>
+<footer class="site-footer">
+	<div class="wrap footer-row">
+		<p class="footer-links"><a href="../guides/" hreflang="en">Uputstva</a> · <a href="../guides/sm00z-manual/" hreflang="en">sm00Z priručnik</a> · <a href="../guides/how-to-flash-dm-32uv/" hreflang="en">Kako flešovati</a> · <a href="../guides/dm-32uv-troubleshooting/" hreflang="en">Rešavanje problema</a> · <a href="../compare/" hreflang="en">Uporedite firmvere</a> · <a href="../changelog/" hreflang="en">Dnevnik izmena</a> · <a href="../credits/" hreflang="en">Zasluge</a></p>
+		<p class="footer-brand">sm00Z · napravio sm00Z Project za DM-32UV</p>
+		<p>Fork projekata N2UGS CPS i N2UGS Firmware, zasnovan na RadioFoundry, Open25, NXDN-P25-DM32 i RadioWorks. GPL-3.0-or-later. Bez veze sa Baofengom.</p>
+		<p class="unchecked">Ovaj prevod još nije proverio izvorni govornik. U slučaju sumnje važi engleski tekst: <a href="../index.html" hreflang="en">Engleski</a></p>
+		<p class="build-stamp">sm00Z CPS v3.8.0 · sm00Z Firmware 2026.12.31-cp29-sm00Z-v3.8.0 · <time datetime="2026-12-31T08:53Z">2026-12-31 08:53 UTC</time></p>
+	</div>
+</footer>
+<script type="module" src="../static/js/site.js?v=fc5372e67e"></script>
+<script type="module" src="../static/js/whatsnew.js?v=7b5398511c"></script>
+
+<script type="module" src="../static/js/pwa.js?v=909897dc9f"></script>
+</body>
+</html>

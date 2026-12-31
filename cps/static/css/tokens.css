@@ -1,0 +1,160 @@
+/* SPDX-License-Identifier: MIT */
+/* Copyright (c) 2026 The RadioFoundry Authors */
+/* Copyright (c) 2026 The sm00Z Authors (the colors and type) */
+/*
+ * Design tokens: every color, font, size and radius of the CPS, sm00Z Rescue and the Android app. A redesign or a
+ * variant starts here; the other style sheets only refer to these. Light is the default, dark applies with the
+ * device's setting, and data-theme ("light" or "dark", the header's button) goes before both.
+ * Type: Figtree (SIL OFL, static/fonts); Geist for its Cyrillic and Roboto for its Greek, which Figtree has not.
+ */
+@font-face { font-family: "Figtree"; font-weight: 400 800; font-display: swap; src: url("../fonts/figtree-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Figtree"; font-weight: 400 800; font-display: swap; src: url("../fonts/figtree-latin.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Geist Cyrillic"; font-weight: 400; font-display: swap; src: url("../fonts/geist-sans-cyrillic-400-normal.woff2") format("woff2"); unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
+@font-face { font-family: "Geist Cyrillic"; font-weight: 500; font-display: swap; src: url("../fonts/geist-sans-cyrillic-500-normal.woff2") format("woff2"); unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
+@font-face { font-family: "Geist Cyrillic"; font-weight: 600; font-display: swap; src: url("../fonts/geist-sans-cyrillic-600-normal.woff2") format("woff2"); unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
+@font-face { font-family: "Geist Cyrillic"; font-weight: 700; font-display: swap; src: url("../fonts/geist-sans-cyrillic-700-normal.woff2") format("woff2"); unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
+@font-face { font-family: "Roboto Greek"; font-weight: 400; font-display: swap; src: url("../fonts/roboto-greek-400-normal.woff2") format("woff2"); unicode-range: U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF; }
+@font-face { font-family: "Roboto Greek"; font-weight: 500; font-display: swap; src: url("../fonts/roboto-greek-500-normal.woff2") format("woff2"); unicode-range: U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF; }
+@font-face { font-family: "Roboto Greek"; font-weight: 600; font-display: swap; src: url("../fonts/roboto-greek-600-normal.woff2") format("woff2"); unicode-range: U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF; }
+@font-face { font-family: "Roboto Greek"; font-weight: 700; font-display: swap; src: url("../fonts/roboto-greek-700-normal.woff2") format("woff2"); unicode-range: U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF; }
+:root {
+	--font-sans: "Figtree", "Geist Cyrillic", "Roboto Greek", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+	--font-display: var(--font-sans);
+	--font-mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+	--font-size: 16px;
+	--line: 1.55;
+	--text-sm: 0.875rem;
+	--text-lg: 1.12rem;
+	--text-xs: 0.72rem;
+	--h1: clamp(1.8rem, 3.6vw, 2.7rem);
+	--h2: clamp(1.25rem, 2vw, 1.5rem);
+	--h3: 1.05rem;
+
+	--space-1: 0.25rem;
+	--space-2: 0.5rem;
+	--space-3: 0.75rem;
+	--space-4: 1rem;
+	--space-5: 1.25rem;
+	--space-6: 1.75rem;
+	--space-7: 2.5rem;
+	--wrap: 1240px;
+	--gutter: clamp(18px, 4vw, 40px);
+	--radius: 14px;
+	--radius-sm: 10px;
+	--screen-scale: 2;
+	--grad: linear-gradient(var(--accent), var(--accent));
+	--grad-signal: var(--grad);
+	--glow: none;
+}
+
+/* Light */
+:root {
+	color-scheme: light;
+	--bg: #f3f8fc;
+	--surface: #ffffff;
+	--surface-2: #eaf3fa;
+	--border: #c3d5e2;
+	--text: #12303f;
+	--muted: #486272;
+	--faint: #577080;
+	--accent: #1769aa;		/* the main action, what is chosen */
+	--accent-hover: #125788;
+	--accent-2: #125788;
+	--accent-text: #ffffff;
+	--accent-soft: #d9ecfa;
+	--hi: #ffb347;			/* the mark's orange: a small highlight, never text */
+	--signal: #1769aa;
+	--signal-soft: #d9ecfa;
+	--gold: #8a5300;
+	--link: #12598f;
+	--focus: #1769aa;
+	--code-bg: #eaf3fa;
+	--ok: #1b7a46; --ok-soft: #dff2e6;
+	--warn: #8a5300; --warn-soft: #fcefd4;
+	--bad: #b42620; --bad-soft: #fbe3e1;
+	--info-soft: #d9ecfa;
+	--select: #d9ecfa;
+	--shadow: 0 1px 2px rgb(18 48 63 / 6%), 0 10px 24px -16px rgb(18 48 63 / 30%);
+	--chrome: #ffffff; --chrome-line: #c3d5e2; --chrome-text: #12303f; --chrome-muted: #486272;
+	--hero-bg: #d6ebf9; --hero-text: #12303f; --hero-muted: #33525f; --hero-line: #a9c8dc;
+	--footer-bg: #12303f; --footer-text: #e8f1f8; --footer-muted: #b4c9d6;
+	--mark-ink: #0d3b61; --mark-body: #1769aa; --mark-face: #e8f4fd;
+}
+
+/* Dark: the same list twice, as CSS can't say "either of these" once */
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) {
+		color-scheme: dark;
+		--bg: #0f1c27;
+		--surface: #1b2d3c;
+		--surface-2: #24394a;
+		--border: #3a566b;
+		--text: #e8f1f8;
+		--muted: #a9bfce;
+		--faint: #93abbb;
+		--accent: #4aa3e0;
+		--accent-hover: #74baea;
+		--accent-2: #74baea;
+		--accent-text: #08141d;
+		--accent-soft: #1e4059;
+		--hi: #ffb347;
+		--signal: #4aa3e0;
+		--signal-soft: #1e4059;
+		--gold: #ffb347;
+		--link: #7cc4f2;
+		--focus: #7cc4f2;
+		--code-bg: #24394a;
+		--ok: #5cc28a; --ok-soft: #173527;
+		--warn: #f0b04d; --warn-soft: #3a2f1c;
+		--bad: #f98a83; --bad-soft: #44262a;
+		--info-soft: #1e4059;
+		--select: #1e4059;
+		--shadow: 0 1px 2px rgb(0 0 0 / 35%), 0 12px 28px -16px rgb(0 0 0 / 60%);
+		--chrome: #162735; --chrome-line: #2c4456; --chrome-text: #e8f1f8; --chrome-muted: #a9bfce;
+		--hero-bg: #142c3f; --hero-text: #e8f1f8; --hero-muted: #b9cedb; --hero-line: #3a566b;
+		--footer-bg: #162735; --footer-text: #e8f1f8; --footer-muted: #a9bfce;
+		--mark-ink: #d9ecf9; --mark-body: #4aa3e0; --mark-face: #0e1e2b;
+	}
+}
+:root[data-theme="dark"] {
+	color-scheme: dark;
+	--bg: #0f1c27;
+	--surface: #1b2d3c;
+	--surface-2: #24394a;
+	--border: #3a566b;
+	--text: #e8f1f8;
+	--muted: #a9bfce;
+	--faint: #93abbb;
+	--accent: #4aa3e0;
+	--accent-hover: #74baea;
+	--accent-2: #74baea;
+	--accent-text: #08141d;
+	--accent-soft: #1e4059;
+	--hi: #ffb347;
+	--signal: #4aa3e0;
+	--signal-soft: #1e4059;
+	--gold: #ffb347;
+	--link: #7cc4f2;
+	--focus: #7cc4f2;
+	--code-bg: #24394a;
+	--ok: #5cc28a; --ok-soft: #173527;
+	--warn: #f0b04d; --warn-soft: #3a2f1c;
+	--bad: #f98a83; --bad-soft: #44262a;
+	--info-soft: #1e4059;
+	--select: #1e4059;
+	--shadow: 0 1px 2px rgb(0 0 0 / 35%), 0 12px 28px -16px rgb(0 0 0 / 60%);
+	--chrome: #162735; --chrome-line: #2c4456; --chrome-text: #e8f1f8; --chrome-muted: #a9bfce;
+	--hero-bg: #142c3f; --hero-text: #e8f1f8; --hero-muted: #b9cedb; --hero-line: #3a566b;
+	--footer-bg: #162735; --footer-text: #e8f1f8; --footer-muted: #a9bfce;
+	--mark-ink: #d9ecf9; --mark-body: #4aa3e0; --mark-face: #0e1e2b;
+}
+
+/* The mark (static/js/mark.js and the pages' heads) */
+.bm-ink { fill: var(--mark-ink); }
+.bm-body { fill: var(--mark-body); }
+.bm-face { fill: var(--mark-face); }
+.bm-hi { fill: var(--hi); }
+.bm-band, .bm-smile, .bm-aerial, .bm-lines { fill: none; stroke: var(--mark-ink); stroke-width: 8; stroke-linecap: round; }
+.bm-smile { stroke-width: 4; }
+.bm-aerial { stroke: var(--hi); }
+.bm-lines { stroke: var(--hi); stroke-width: 3; }

@@ -1,0 +1,280 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="ms" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#162735" media="(prefers-color-scheme: dark)">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sm00Z: Firmware Terima Sahaja dan CPS Percuma untuk Baofeng DM-32UV</title>
+<meta name="description" content="Firmware terima sahaja dan CPS percuma untuk Baofeng DM-32UV (DM-32): trunking P25 dan DMR, rakaman panggilan, NXDN, D-STAR, M17, System Fusion, pager, amaran cuaca dan peta APRS. Tidak pernah memancar.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="sm00Z CPS">
+<meta property="og:title" content="sm00Z: Firmware Terima Sahaja dan CPS Percuma untuk Baofeng DM-32UV">
+<meta property="og:description" content="Firmware terima sahaja dan CPS percuma untuk Baofeng DM-32UV (DM-32): trunking P25 dan DMR, rakaman panggilan, NXDN, D-STAR, M17, System Fusion, pager, amaran cuaca dan peta APRS. Tidak pernah memancar.">
+<meta property="og:locale" content="ms_MY">
+<!-- seo -->
+<link rel="alternate" hreflang="en" href="../index.html">
+<link rel="alternate" hreflang="es" href="../es/index.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt/index.html">
+<link rel="alternate" hreflang="fr" href="../fr/index.html">
+<link rel="alternate" hreflang="it" href="../it/index.html">
+<link rel="alternate" hreflang="de" href="../de/index.html">
+<link rel="alternate" hreflang="pl" href="../pl/index.html">
+<link rel="alternate" hreflang="ru" href="../ru/index.html">
+<link rel="alternate" hreflang="sr-Latn" href="../sr/index.html">
+<link rel="alternate" hreflang="el" href="../el/index.html">
+<link rel="alternate" hreflang="fil" href="../fil/index.html">
+<link rel="alternate" hreflang="ms" href="../ms/index.html">
+<link rel="alternate" hreflang="x-default" href="../index.html">
+<meta property="og:image" content="../static/img/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Firmware dan CPS Baofeng DM-32UV: radio yang menunjukkan Peta APRS">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="sr_RS">
+<meta property="og:locale:alternate" content="el_GR">
+<meta property="og:locale:alternate" content="fil_PH">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="The sm00Z Project">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"sm00Z CPS","softwareVersion":"3.8.0","description":"Firmware terima sahaja dan CPS percuma untuk Baofeng DM-32UV (DM-32): trunking P25 dan DMR, rakaman panggilan, NXDN, D-STAR, M17, System Fusion, pager, amaran cuaca dan peta APRS. Tidak pernah memancar.","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows, macOS, Linux, ChromeOS","browserRequirements":"Chrome or Edge with Web Serial","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":"ms","license":"https://www.gnu.org/licenses/gpl-3.0.html","author":{"@type":"Organization","name":"The sm00Z Project"},"isBasedOn":[{"@type":"SoftwareSourceCode","name":"N2UGS CPS","url":"https://github.com/einsteine77/n2ugs-cps"},{"@type":"SoftwareSourceCode","name":"RadioFoundry","url":"https://github.com/radiofoundry/radiofoundry"}]},{"@type":"SoftwareApplication","name":"sm00Z Firmware for the Baofeng DM-32UV","softwareVersion":"2026.12.31-cp29-sm00Z-v3.8.0","applicationCategory":"UtilitiesApplication","operatingSystem":"Baofeng DM-32UV","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://www.gnu.org/licenses/gpl-3.0.html","author":{"@type":"Organization","name":"The sm00Z Project"},"isBasedOn":[{"@type":"SoftwareSourceCode","name":"N2UGS Firmware","url":"https://github.com/einsteine77/n2ugs-cps/tree/firmware-source"},{"@type":"SoftwareSourceCode","name":"RadioFoundry","url":"https://github.com/radiofoundry/radiofoundry"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Adakah terdapat perisian pengaturcaraan percuma untuk Baofeng DM-32UV?","acceptedAnswer":{"@type":"Answer","text":"Ya. Editor codeplug sm00Z percuma. Ia berjalan dalam Chrome atau Edge pada komputer tanpa pemasangan, dan juga tersedia sebagai program Windows dan aplikasi Android. Ia membaca dan menulis radio melalui kabel pengaturcaraan, membuka dan menyimpan fail codeplug, dan berfungsi di luar talian."}},{"@type":"Question","name":"Bolehkah sm00Z memancar?","acceptedAnswer":{"@type":"Answer","text":"Tidak. sm00Z dibuat untuk mendengar. Setiap saluran terima sahaja, dan PTT tidak menghantar apa-apa. Untuk bercakap, gunakan firmware lain seperti N2UGS Firmware atau RadioFoundry."}},{"@type":"Question","name":"Adakah DM-32 dan DM-32UV radio yang sama?","acceptedAnswer":{"@type":"Answer","text":"Ya. Baofeng menjual radio yang sama sebagai DM-32 dan DM-32UV, dan kedua-duanya berfungsi dengan laman ini. UV-32 kelihatan serupa tetapi ialah radio lain yang analog sahaja, dan firmware ini bukan untuknya."}},{"@type":"Question","name":"Apakah yang ditambah oleh sm00Z Firmware pada DM-32UV?","acceptedAnswer":{"@type":"Answer","text":"P25 dengan trunking, DMR dengan trunking Tier III dan Connect Plus, suara NXDN, rakaman panggilan, keutamaan kumpulan bual, zon yang mengikuti tapak, penerimaan APRS dengan peta jalan, jalur udara AM, ID pemanggil MDC-1200, amaran nada bomba, senarai imbasan, perayauan, siaran FM dan senarai amaran. Eksperimen: P25 Phase 2, Capacity Plus, D-STAR, M17, System Fusion, pager, bot, mesej pesawat dan amaran cuaca AS. Ia hanya menerima: tidak boleh memancar. Radio mengekalkan penentukurannya."}},{"@type":"Question","name":"Bolehkah saya kembali ke firmware Baofeng asal?","acceptedAnswer":{"@type":"Answer","text":"Ya. Pemasang menyandarkan radio sebelum pemasangan pertama, dan Pulihkan mengembalikan firmware Baofeng daripada sandaran itu, atau daripada fail firmware Baofeng sendiri untuk radio anda. Pemasang tidak pernah menyentuh pemuat but radio."}},{"@type":"Question","name":"Adakah saya memerlukan Windows atau pemacu khas?","acceptedAnswer":{"@type":"Answer","text":"Tidak untuk saluran dan pemasang: Chrome atau Edge pada macOS, Linux dan ChromeOS berfungsi sebaik pada Windows. Pemulihan, iaitu sandaran penuh dan pemulihannya, memerlukan program Windows atau aplikasi Android. Safari tidak boleh berkomunikasi dengan radio kerana tiada Web Serial. Kami belum mencuba sm00Z dengan Firefox. Windows mungkin memerlukan pemacu kabel pengaturcaraan anda. Program Windows tidak memerlukan pelayar."}},{"@type":"Question","name":"Dari manakah datangnya kodek suara AMBE?","acceptedAnswer":{"@type":"Answer","text":"Daripada radio anda sendiri. Laman ini tidak pernah mengehos atau memuat naik kodek AMBE proprietari: pemasang membacanya daripada sandaran radio anda atau fail firmware Baofeng anda dan menggabungkannya dalam pelayar anda."}},{"@type":"Question","name":"Adakah ia sumber terbuka?","acceptedAnswer":{"@type":"Answer","text":"Ya. Firmware dan CPS ini GPL-3.0-or-later. Setiap keluaran disertakan kod sumbernya. sm00Z ialah fork N2UGS CPS dan N2UGS Firmware, dan dibina atas RadioFoundry, Open25-DM32, NXDN-P25-DM32 (lyra XE1POC) dan RadioWorks (W2WFP)."}},{"@type":"Question","name":"Di manakah saya boleh mendapatkan bantuan tentang firmware atau CPS DM-32UV?","acceptedAnswer":{"@type":"Answer","text":"Mulakan dengan panduan penyelesaian masalah di laman ini. Jika tidak membantu, simpan laporan dengan Laporkan Masalah dan lampirkannya pada isu (issue) baharu di github.com/sm00z/cps/issues. N2UGS, RadioFoundry dan projek lain tidak menyokong sm00Z: jangan bertanya kepada mereka."}}]}]}</script>
+<!-- /seo -->
+<meta name="generator" content="sm00Z CPS">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../static/img/icon-96.png?v=7f5766d775" type="image/png" sizes="96x96">
+<link rel="icon" href="../static/img/icon-192.png?v=e6d9700343" type="image/png" sizes="192x192">
+<link rel="icon" href="../static/img/icon.svg?v=a8621be164" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../static/img/apple-touch-icon.png?v=d048d043d7">
+<link rel="stylesheet" href="../static/css/tokens.css?v=4e00799cba">
+<link rel="stylesheet" href="../static/css/site.css?v=7af72269ba">
+<link rel="stylesheet" href="../static/css/station.css?v=f4a482e87e">
+<link rel="stylesheet" href="../static/css/look.css?v=4acf0f7acf">
+<script>try{var t=localStorage.getItem("rfoundry-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+</head>
+<body class="page-home" data-root="../" data-home="" data-gl-more="Lagi">
+<a class="skip" href="#main">Langkau ke kandungan</a>
+<header class="site-header">
+	<div class="wrap header-row">
+		<a class="brand" href="index.html" aria-label="sm00Z CPS"><svg class="brand-mark" viewBox="0 0 120 120" width="40" height="40" aria-hidden="true"><path class="bm-band" d="M20 64V56a40 40 0 0 1 80 0v8"/><path class="bm-aerial" d="M80 34V17" transform="rotate(14 80 34)"/><rect class="bm-body" x="27" y="30" width="66" height="84" rx="16"/><rect class="bm-face" x="35" y="38" width="50" height="34" rx="9"/><circle class="bm-ink" cx="50" cy="51" r="5"/><circle class="bm-ink" cx="70" cy="51" r="5"/><path class="bm-smile" d="M51 60q9 8 18 0"/><path class="bm-lines" d="M44 79H76M47 84.5H73"/><path class="bm-face" d="M38 90h12v6H38zM54 90h12v6H54zM70 90h12v6H70zM38 99h12v6H38zM54 99h12v6H54z"/><path class="bm-hi" d="M70 99h12v6H70z"/><rect class="bm-ink" x="11" y="54" width="18" height="30" rx="9"/><rect class="bm-ink" x="91" y="54" width="18" height="30" rx="9"/></svg><span class="brand-word"><span class="brand-call">sm00Z</span><span class="brand-prod">CPS</span></span></a>
+		<div class="header-tools">
+			<details class="lang-switch"><summary aria-label="Bahasa: Bahasa Melayu" title="Bahasa"><img class="flag" src="../static/img/flags/my.svg" alt="" width="20" height="14"><span class="lang-code">MS</span></summary><nav aria-label="Bahasa"><a href="../index.html" lang="en" hreflang="en" data-hint="This site is also in English." data-go="View in English" data-no="No, thanks"><img class="flag" src="../static/img/flags/us.svg" alt="" width="20" height="14"><span>English</span></a><a href="../es/index.html" lang="es" hreflang="es" data-hint="Este sitio también está en español." data-go="Ver en español" data-no="No, gracias"><img class="flag" src="../static/img/flags/es.svg" alt="" width="20" height="14"><span>Español</span></a><a href="../pt/index.html" lang="pt-BR" hreflang="pt-BR" data-hint="Este site também está em português." data-go="Ver em português" data-no="Não, obrigado"><img class="flag" src="../static/img/flags/br.svg" alt="" width="20" height="14"><span>Português</span></a><a href="../fr/index.html" lang="fr" hreflang="fr" data-hint="Ce site existe aussi en français." data-go="Voir en français" data-no="Non, merci"><img class="flag" src="../static/img/flags/fr.svg" alt="" width="20" height="14"><span>Français</span></a><a href="../it/index.html" lang="it" hreflang="it" data-hint="Questo sito è disponibile anche in italiano." data-go="Vedi in italiano" data-no="No, grazie"><img class="flag" src="../static/img/flags/it.svg" alt="" width="20" height="14"><span>Italiano</span></a><a href="../de/index.html" lang="de" hreflang="de" data-hint="Diese Seite gibt es auch auf Deutsch." data-go="Auf Deutsch ansehen" data-no="Nein, danke"><img class="flag" src="../static/img/flags/de.svg" alt="" width="20" height="14"><span>Deutsch</span></a><a href="../pl/index.html" lang="pl" hreflang="pl" data-hint="Ta strona jest też dostępna po polsku." data-go="Zobacz po polsku" data-no="Nie, dziękuję"><img class="flag" src="../static/img/flags/pl.svg" alt="" width="20" height="14"><span>Polski</span></a><a href="../ru/index.html" lang="ru" hreflang="ru" data-hint="Этот сайт есть и на русском." data-go="Открыть на русском" data-no="Нет, спасибо"><img class="flag" src="../static/img/flags/ru.svg" alt="" width="20" height="14"><span>Русский</span></a><a href="../sr/index.html" lang="sr-Latn" hreflang="sr-Latn" data-hint="Ovaj sajt je dostupan i na srpskom." data-go="Prikaži na srpskom" data-no="Ne, hvala"><img class="flag" src="../static/img/flags/rs.svg" alt="" width="20" height="14"><span>Srpski</span></a><a href="../el/index.html" lang="el" hreflang="el" data-hint="Αυτός ο ιστότοπος είναι διαθέσιμος και στα ελληνικά." data-go="Προβολή στα ελληνικά" data-no="Όχι, ευχαριστώ"><img class="flag" src="../static/img/flags/gr.svg" alt="" width="20" height="14"><span>Ελληνικά</span></a><a href="../fil/index.html" lang="fil" hreflang="fil" data-hint="Available din ang site na ito sa Filipino." data-go="Tingnan sa Filipino" data-no="Hindi, salamat"><img class="flag" src="../static/img/flags/ph.svg" alt="" width="20" height="14"><span>Filipino</span></a><a href="index.html" aria-current="true" lang="ms" hreflang="ms" data-hint="Laman ini juga tersedia dalam Bahasa Melayu." data-go="Lihat dalam Bahasa Melayu" data-no="Tidak, terima kasih"><img class="flag" src="../static/img/flags/my.svg" alt="" width="20" height="14"><span>Bahasa Melayu</span></a></nav></details>
+			<button class="theme-toggle" type="button" aria-label="Tukar cerah dan gelap" title="Tukar cerah dan gelap">◐</button>
+			<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+		</div>
+		<nav id="site-nav" class="site-nav" aria-label="Utama">
+			<a href="index.html" aria-current="page">Laman Utama</a><a href="flash/index.html">Pemasang</a><a href="codeplug/index.html">Penyunting codeplug</a><a class="nav-guides" href="../guides/" hreflang="en">Panduan</a><a class="nav-new" data-whatsnew href="index.html#whats-new">Apa yang baharu</a>
+		</nav>
+	</div>
+</header>
+<main id="main">
+<section class="home-hero">
+	<div class="wrap hero-layout">
+		<div class="hero-copy">
+			<p class="hero-tag">Baofeng DM-32UV · firmware terima sahaja &amp; CPS</p>
+			<h1>Jadikan <span class="nobr">DM-32UV</span> sebuah pengimbas.</h1>
+			<p class="lead"><strong>sm00Z hanya menerima. Ia tidak pernah memancar.</strong> Ia mengikuti sistem trunk P25 dan DMR serta merakam panggilan. Pasang firmware dan sunting codeplug di sini, percuma. Data dan sandaran anda kekal pada komputer anda.</p>
+			<div class="actions">
+				<a class="btn btn-primary" href="flash/index.html">Buka pemasang</a>
+				<a class="btn btn-ghost" href="codeplug/index.html">Penyunting codeplug</a>
+			</div>
+<p class="hero-requirements">Memerlukan Chrome atau Edge pada komputer meja (Web Serial) dan kabel pengaturcaraan radio.</p>
+			<div class="hero-dial" aria-hidden="true"><span class="band" style="left:0.0%;width:21.94%"></span><span class="band" style="left:79.59%;width:20.41%"></span><span style="left:0;transform:none">88</span><span style="left:12.24%">136</span><span style="left:21.94%">174</span><span style="left:79.59%">400</span><span style="left:100%;transform:translateX(-100%)">480</span><span class="dial-key"><span><i></i>Menerima</span><span>MHz</span></span></div>
+		</div>
+		<figure class="hero-screens" aria-label="sm00Z pada radio">
+			<div class="hs-plate">
+				<img class="hs-side hs-left" src="../static/img/screens/v2/menu.png" alt="Menu: grid jubin" width="240" height="320" loading="lazy">
+				<img class="hs-side hs-right" src="../static/img/screens/v2/recordings.png" alt="Senarai rakaman: satu panggilan sedang dimainkan" width="240" height="320" loading="lazy">
+				<img class="hs-main" fetchpriority="high" src="../static/img/screens/v2/home-call.png" alt="Skrin utama: panggilan keutamaan pada sistem trunk P25" width="240" height="320">
+			</div>
+			<figcaption><span class="hs-led" aria-hidden="true"></span>sm00Z pada radio · trunking P25 · rakaman panggilan · menu</figcaption>
+		</figure>
+	</div>
+</section>
+
+<section class="wrap home-section" aria-labelledby="served-firmware">
+	<div class="release-card">
+		<div>
+			<h2 id="served-firmware"><span class="release-dot" aria-hidden="true"></span>Firmware yang disediakan oleh pemasang ini</h2>
+			<p class="release-name">sm00Z Firmware <code id="fw-version">2026.12.31-cp29-sm00Z-v3.8.0</code></p>
+		</div>
+		<dl class="release-meta">
+			<div><dt>Saiz imej</dt><dd id="fw-size">859660 B</dd></div>
+			<div><dt>SHA-256</dt><dd><code id="fw-sha256">97bef9e1830a6ede962c23103b4267b71f4beb1fbb86b81e0412b9b62e48a51c</code></dd></div>
+		</dl>
+		<div class="release-links">
+			<a class="btn" id="fw-image" href="../firmware/dm32/sm00z-dm32-scanner-2026.12.31-cp29-sm00Z-v3.8.0.bin" download>Muat turun .bin <span aria-hidden="true">↓</span></a>
+			<button class="btn btn-quiet wn-open" type="button" data-whatsnew hidden>Apa yang baharu</button>
+			<div>
+				<a id="fw-manifest" href="../firmware/dm32/sm00z-dm32-scanner-2026.12.31-cp29-sm00Z-v3.8.0.json">Manifest</a>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section class="wrap home-section" aria-labelledby="tools-title">
+	<h2 id="tools-title">Alat radio</h2>
+	<div class="home-tools">
+		<a class="tool-card" href="flash/index.html">
+			<h3>Pemasang</h3>
+			<p>Pasang atau kemas kini firmware, sandarkan radio anda, pulihkan sandaran, atau cuba simulator.</p>
+			<span class="tool-arrow" aria-hidden="true">→</span>
+		</a>
+		<a class="tool-card" href="codeplug/index.html">
+			<h3>Penyunting codeplug</h3>
+			<p>Baca dan tulis saluran, zon, kenalan, sistem trunk, senarai imbasan dan keutamaan. Mainkan panggilan yang dirakam oleh radio.</p>
+			<span class="tool-arrow" aria-hidden="true">→</span>
+		</a>
+	</div>
+</section>
+
+<section class="wrap home-section" aria-labelledby="fw-title">
+	<h2 id="fw-title">Apa yang dilakukan oleh firmware</h2>
+	<p class="section-lead">sm00Z Firmware menggantikan firmware asal DM-32UV dengan firmware terbuka. Ia mengekalkan kalibrasi dan kodek suara radio, dan menambah:</p>
+	<div class="fw-grid">
+		<article class="fw-card"><p class="fw-tag">TRUNKING</p><h3>Trunking yang mengikut saluran kawalan</h3><p>P25 Phase 1, DMR Tier III dan Connect Plus, dengar sahaja. P25 Phase 2 dan Capacity Plus bersifat eksperimen. Radio kekal pada tapak terkuat, dan skrin utama menunjukkan kumpulan bual setiap panggilan.</p></article>
+		<article class="fw-card"><p class="fw-tag">KEUTAMAAN</p><h3>Panggilan penting dahulu</h3><p>Beri kumpulan bual keutamaan 1, 2 atau 3, dan panggilannya memintas yang kurang penting. Sekat kumpulan bual yang anda tidak mahu dengar.</p></article>
+		<article class="fw-card"><p class="fw-tag">RAKAM</p><h3>Rakaman panggilan</h3><p>Radio menyimpan panggilan P25 dan DMR terkini, kira-kira 3½ jam P25. Mainkannya pada radio, atau simpan sebagai fail WAV dengan editor.</p></article>
+		<article class="fw-card"><p class="fw-tag">ZON</p><h3>Zon mengikuti anda</h3><p>Pada sistem P25 yang luas, radio bertukar ke zon tapak yang didengarnya: sekali selepas dihidupkan, atau sepanjang anda memandu. Anda yang pilih, atau matikannya.</p></article>
+		<article class="fw-card"><p class="fw-tag">APRS</p><h3>APRS dan Peta APRS</h3><p>Dengar APRS pada FM dan DMR: senarai stesen, dan peta jalan dengan setiap stesen yang anda dengar, dilukis dengan simbol APRS-nya.</p></article>
+		<article class="fw-card"><p class="fw-tag">IMBASAN</p><h3>Imbasan, dwi-pantau dan perayauan</h3><p>Senarai imbasan, dual watch dan imbasan zon, perayauan ke pengulang DMR terkuat, dan VFO yang mengesan mod sendiri.</p></article>
+		<article class="fw-card"><p class="fw-tag">PANGGILAN</p><h3>MDC-1200 dan ton kebakaran</h3><p>ID pemanggil dan ID Terakhir daripada MDC-1200, serta amaran untuk panggilan dua ton (Quick Call II) dan ton sentuh pada saluran pilihan anda.</p></article>
+		<article class="fw-card"><p class="fw-tag">PAPARAN</p><h3>Skrin anda, cara anda</h3><p>Gaya paparan Standard, Taktikal, Moden dan WaveX, kekunci boleh atur cara, mod malam, dan tema cerah atau gelap.</p></article>
+	</div>
+	<p class="fw-foot"><strong>Sentiasa boleh dipulihkan.</strong> Pemasang tidak pernah menyentuh pemuat but radio, dan sandaran yang dibuatnya boleh memulihkan firmware Baofeng asal pada bila-bila masa anda mahu.</p>
+</section>
+
+<section class="wrap home-section" aria-labelledby="update-title">
+	<h2 id="update-title">Dapatkan firmware baharu pada radio anda</h2>
+	<p class="section-lead">Anda memerlukan Chrome atau Edge pada komputer meja dan kabel pengaturcaraan USB radio. Pemasang membimbing anda melalui setiap langkah dan menyemak hasilnya.</p>
+	<div class="steps-grid">
+		<div class="step-card">
+			<p class="fw-tag">KEMAS KINI</p>
+			<h3>Sudah menggunakan sm00Z Firmware</h3>
+			<ol>
+			<li>Hidupkan radio, pilih saluran FM analog, dan hentikan imbasan serta dwi-pantau.</li>
+			<li>Sambungkan kabel pengaturcaraan dan buka <a href="flash/index.html">Pemasang</a>.</li>
+			<li>Buat sandaran penuh dahulu dengan <b>Recovery</b>, dalam menu program Windows. Kemas kini mengekalkan saluran, tetapan, penentukuran dan codec anda.</li>
+			<li>Pilih <b>Kemas Kini</b>, kemudian <b>Sambung</b>. Jika pelayar menyenaraikan port, pilih port radio.</li>
+			<li>Pilih <b>Kemas Kini</b> dan tunggu. Radio dimulakan semula. Jika halaman menyatakan radio tidak menjawab, matikan dan hidupkannya, kemudian pilih <b>Semak Semula</b>.</li>
+			<li>Semak versi pada radio: <b>Settings &gt; My radio &gt; About</b>.</li>
+			</ol>
+		</div>
+		<div class="step-card">
+			<p class="fw-tag">PEMASANGAN PERTAMA</p>
+			<h3>Pemasangan pertama, daripada firmware Baofeng</h3>
+			<ol>
+			<li>Cas bateri, sambungkan kabel pengaturcaraan dan buka <a href="flash/index.html">Pemasang</a>.</li>
+			<li>Pilih <b>Pasang</b>. Pemasang mengenal pasti radio dan firmware anda.</li>
+			<li>Pilih <b>Pilih Kabel</b>. Matikan radio dan pilih <b>Radio Telah Dimatikan</b>. Kemudian hidupkannya tanpa menahan sebarang kekunci: skrin kekal gelap dan lampu berkelip kuning.</li>
+			<li>Pilih <b>Sandarkan dan Sahkan</b>, dan simpan fail yang dihasilkan: itulah jalan anda kembali ke firmware Baofeng.</li>
+			<li>Pemasang mengambil kodek suara AMBE daripada radio anda atau fail firmware Baofeng anda dan menggabungkannya dalam pelayar.</li>
+			<li>Pilih <b>Pasang</b> dan tunggu. Jika halaman menyatakan radio tidak menjawab, matikan dan hidupkannya, kemudian pilih <b>Semak Semula</b>.</li>
+			</ol>
+		</div>
+		<div class="step-card step-after">
+			<p class="fw-tag">SETERUSNYA</p>
+			<h3>Selepas mengemas kini</h3>
+			<ul>
+			<li>Datang daripada sm00Z v1.2 atau lebih lama? Pilih <b>Move my codeplug</b> apabila flasher menawarkannya: ia menyimpan satu salinan dan memindahkan codeplug anda ke tempat baharu.</li>
+			<li>Buka <a href="codeplug/index.html">Penyunting codeplug</a> dan pilih <b>Baca dari Radio</b> untuk melihat tetapan baharu.</li>
+			<li>Untuk Peta APRS, buka tab <b>Peta APRS</b> dalam penyunting, bina peta kawasan anda dan tulisnya ke radio.</li>
+			<li>Ada yang tidak kena? Dalam Pemasang, <b>Penyelesaian Masalah</b> memulihkan radio, dan <b>Pulihkan</b> mengembalikan sandaran anda.</li>
+			</ul>
+		</div>
+	</div>
+</section>
+
+<section class="wrap home-section" aria-labelledby="modes-title">
+	<h2 id="modes-title">Mod radio</h2>
+	<ul class="mode-list">
+		<li><b>P25</b><span>Suara konvensional dan trunking</span></li>
+		<li><b>DMR</b><span>Suara digital, trunking Tier III dan Connect Plus, Capacity Plus (eksperimen)</span></li>
+		<li><b>NXDN</b><span>Suara digital konvensional</span></li>
+		<li><b>M17</b><span>Suara digital Codec2 (eksperimen)</span></li>
+		<li><b>D-STAR</b><span>Suara digital DV (eksperimen)</span></li>
+		<li><b>System Fusion</b><span>Suara digital DN dan VW (eksperimen)</span></li>
+		<li><b>FM</b><span>Suara analog</span></li>
+		<li><b>AM</b><span>Penerimaan jalur udara</span></li>
+		<li><b>FM radio</b><span>Stesen siaran, dengan pratetap dan nama stesen</span></li>
+	</ul>
+</section>
+
+<section class="wrap home-section" aria-labelledby="guides-title" id="guides">
+	<h2 id="guides-title">Panduan DM-32UV</h2>
+	<p class="muted">Bantuan langkah demi langkah, ditulis berdasarkan skrin sebenar.</p>
+	<div class="home-tools home-guides">
+		<a class="tool-card" href="../guides/sm00z-manual/" hreflang="en"><h3>Manual sm00Z</h3><p>Segala-galanya tentang radio, editor, flasher dan Recovery, di satu tempat.</p><span class="tool-arrow" aria-hidden="true">→</span></a>
+		<a class="tool-card" href="../guides/how-to-flash-dm-32uv/" hreflang="en"><h3>Cara memasang firmware DM-32UV</h3><p>Sandarkan, pasang dan sahkan, langkah demi langkah.</p><span class="tool-arrow" aria-hidden="true">→</span></a>
+		<a class="tool-card" href="../guides/program-dm-32uv-cps/" hreflang="en"><h3>Aturcarakannya dengan CPS percuma</h3><p>Saluran, zon, kumpulan bual, import RadioReference dan RadioID.</p><span class="tool-arrow" aria-hidden="true">→</span></a>
+		<a class="tool-card" href="../guides/dm-32uv-p25-dmr-trunking/" hreflang="en"><h3>Trunking P25 dan DMR</h3><p>Ikuti sistem P25 atau Connect Plus daripada saluran kawalannya.</p><span class="tool-arrow" aria-hidden="true">→</span></a>
+		<a class="tool-card" href="../guides/dm-32uv-aprs-map/" hreflang="en"><h3>Peta jalan APRS</h3><p>Setiap stesen yang anda dengar, pada peta sebenar di radio.</p><span class="tool-arrow" aria-hidden="true">→</span></a>
+		<a class="tool-card" href="../guides/dm-32uv-fire-tones-mdc1200/" hreflang="en"><h3>Ton kebakaran dan MDC-1200</h3><p>Amaran panggilan Quick Call II dan ID pemanggil MDC-1200.</p><span class="tool-arrow" aria-hidden="true">→</span></a>
+		<a class="tool-card" href="../compare/" hreflang="en"><h3>Perbandingan firmware</h3><p>sm00Z, N2UGS, RadioFoundry, WaveX, OpenDMR dan firmware asal, sebelah-menyebelah.</p><span class="tool-arrow" aria-hidden="true">→</span></a>
+	</div>
+	<p><a href="../guides/" hreflang="en">Semua panduan →</a></p>
+</section>
+
+<section class="wrap home-section" aria-labelledby="faq-title" id="faq">
+	<h2 id="faq-title">Soalan</h2>
+	<div class="faq-list">
+		<details class="faq-item" open><summary>Adakah terdapat perisian pengaturcaraan percuma untuk Baofeng DM-32UV?</summary><p>Ya. Editor codeplug sm00Z percuma. Ia berjalan dalam Chrome atau Edge pada komputer tanpa pemasangan, dan juga tersedia sebagai program Windows dan aplikasi Android. Ia membaca dan menulis radio melalui kabel pengaturcaraan, membuka dan menyimpan fail codeplug, dan berfungsi di luar talian.</p></details>
+		<details class="faq-item"><summary>Bolehkah sm00Z memancar?</summary><p>Tidak. sm00Z dibuat untuk mendengar. Setiap saluran terima sahaja, dan PTT tidak menghantar apa-apa. Untuk bercakap, gunakan firmware lain seperti N2UGS Firmware atau RadioFoundry.</p></details>
+		<details class="faq-item"><summary>Adakah DM-32 dan DM-32UV radio yang sama?</summary><p>Ya. Baofeng menjual radio yang sama sebagai DM-32 dan DM-32UV, dan kedua-duanya berfungsi dengan laman ini. UV-32 kelihatan serupa tetapi ialah radio lain yang analog sahaja, dan firmware ini bukan untuknya.</p></details>
+		<details class="faq-item"><summary>Apakah yang ditambah oleh sm00Z Firmware pada DM-32UV?</summary><p>P25 dengan trunking, DMR dengan trunking Tier III dan Connect Plus, suara NXDN, rakaman panggilan, keutamaan kumpulan bual, zon yang mengikuti tapak, penerimaan APRS dengan peta jalan, jalur udara AM, ID pemanggil MDC-1200, amaran nada bomba, senarai imbasan, perayauan, siaran FM dan senarai amaran. Eksperimen: P25 Phase 2, Capacity Plus, D-STAR, M17, System Fusion, pager, bot, mesej pesawat dan amaran cuaca AS. Ia hanya menerima: tidak boleh memancar. Radio mengekalkan penentukurannya.</p></details>
+		<details class="faq-item"><summary>Bolehkah saya kembali ke firmware Baofeng asal?</summary><p>Ya. Pemasang menyandarkan radio sebelum pemasangan pertama, dan Pulihkan mengembalikan firmware Baofeng daripada sandaran itu, atau daripada fail firmware Baofeng sendiri untuk radio anda. Pemasang tidak pernah menyentuh pemuat but radio.</p></details>
+		<details class="faq-item"><summary>Adakah saya memerlukan Windows atau pemacu khas?</summary><p>Tidak untuk saluran dan pemasang: Chrome atau Edge pada macOS, Linux dan ChromeOS berfungsi sebaik pada Windows. Pemulihan, iaitu sandaran penuh dan pemulihannya, memerlukan program Windows atau aplikasi Android. Safari tidak boleh berkomunikasi dengan radio kerana tiada Web Serial. Kami belum mencuba sm00Z dengan Firefox. Windows mungkin memerlukan pemacu kabel pengaturcaraan anda. Program Windows tidak memerlukan pelayar.</p></details>
+		<details class="faq-item"><summary>Dari manakah datangnya kodek suara AMBE?</summary><p>Daripada radio anda sendiri. Laman ini tidak pernah mengehos atau memuat naik kodek AMBE proprietari: pemasang membacanya daripada sandaran radio anda atau fail firmware Baofeng anda dan menggabungkannya dalam pelayar anda.</p></details>
+		<details class="faq-item"><summary>Adakah ia sumber terbuka?</summary><p>Ya. Firmware dan CPS ini GPL-3.0-or-later. Setiap keluaran disertakan kod sumbernya. sm00Z ialah fork N2UGS CPS dan N2UGS Firmware, dan dibina atas RadioFoundry, Open25-DM32, NXDN-P25-DM32 (lyra XE1POC) dan RadioWorks (W2WFP).</p></details>
+		<details class="faq-item"><summary>Di manakah saya boleh mendapatkan bantuan tentang firmware atau CPS DM-32UV?</summary><p>Mulakan dengan panduan penyelesaian masalah di laman ini. Jika tidak membantu, simpan laporan dengan <b>Laporkan Masalah</b> dan lampirkannya pada isu (issue) baharu di github.com/sm00z/cps/issues. N2UGS, RadioFoundry dan projek lain tidak menyokong sm00Z: jangan bertanya kepada mereka.</p></details>
+	</div>
+</section>
+
+<section class="wrap home-section home-help" aria-labelledby="codec-title">
+	<div class="setup-card">
+		<h2 id="codec-title">Asal usul kodek AMBE</h2>
+		<p class="muted">Laman ini hanya mengehos imej firmware tanpa kodek AMBE (proprietari DVSI). Pemasang mengambil kodek daripada memori radio anda (dibaca semasa sandaran) atau daripada fail firmware Baofeng asal yang anda pilih, dan menggabungkannya dengan imej di dalam pelayar. Kodek tidak pernah dimuat naik ke mana-mana pelayan atau diedarkan di sini.</p>
+		<p class="notice warn"><strong>Firmware eksperimen.</strong> Simpan sandaran penuh. sm00Z tiada jaminan.</p>
+	</div>
+	<div class="setup-card">
+		<h2>Perlukan bantuan?</h2>
+		<p class="muted">Panduan penyelesaian masalah merangkumi kabel, pemasangan yang terhenti dan radio yang tidak bermula.</p>
+		<p><a class="btn btn-primary" href="../guides/dm-32uv-troubleshooting/" hreflang="en">Panduan penyelesaian masalah</a></p>
+	</div>
+	<details class="project-credits">
+		<summary>Penghargaan</summary>
+		<ul>
+			<li><b>sm00Z</b>, oleh sm00Z Project: firmware terima sahaja, keutamaan kumpulan bual, rakaman dan log panggilan, zon yang mengikuti tapak, codeplug yang lebih besar, Recovery dan aplikasi Android.</li>
+			<li><a href="https://github.com/einsteine77/n2ugs-cps">N2UGS CPS, N2UGS Firmware</a>: firmware dan editor asal sm00Z: Connect Plus, MDC-1200, Peta APRS, warna zon dan reka bentuk CPS ini.</li>
+			<li><a href="https://github.com/radiofoundry/radiofoundry">RadioFoundry</a>: asas firmware, serta pemasang web dan penyunting codeplug asal (MIT).</li>
+			<li><a href="https://github.com/tylerwatt12/Open25-DM32">Open25-DM32</a>: P25 pada DM-32UV (MIT).</li>
+			<li><a href="https://github.com/donttellmeimcute/DM32-nxdn-p25">NXDN-P25-DM32 (lyra XE1POC)</a>: trunking P25 dan NXDN, D-STAR, penerima bot dan pesawat, dan laman asal yang menjadi asas laman ini.</li>
+			<li><a href="https://github.com/w2wfp/radioworks">RadioWorks (W2WFP)</a>: senarai imbasan, personaliti, gaya paparan, audio dan pengimport RadioReference.</li>
+		</ul>
+		<p><a href="../credits/" hreflang="en">Semua kredit dan lesen →</a></p>
+	</details>
+</section>
+
+</main>
+<footer class="site-footer">
+	<div class="wrap footer-row">
+		<p class="footer-links"><a href="../guides/" hreflang="en">Panduan</a> · <a href="../guides/sm00z-manual/" hreflang="en">Manual sm00Z</a> · <a href="../guides/how-to-flash-dm-32uv/" hreflang="en">Cara memasang</a> · <a href="../guides/dm-32uv-troubleshooting/" hreflang="en">Penyelesaian Masalah</a> · <a href="../compare/" hreflang="en">Bandingkan firmware</a> · <a href="../changelog/" hreflang="en">Log perubahan</a> · <a href="../credits/" hreflang="en">Penghargaan</a></p>
+		<p class="footer-brand">sm00Z · dibuat oleh sm00Z Project untuk DM-32UV</p>
+		<p>Fork N2UGS CPS dan N2UGS Firmware, dibina atas RadioFoundry, Open25, NXDN-P25-DM32 dan RadioWorks. GPL-3.0-or-later. Tiada kaitan dengan Baofeng.</p>
+		<p class="unchecked">Terjemahan ini belum disemak oleh penutur asli. Jika ragu, teks bahasa Inggeris yang terpakai: <a href="../index.html" hreflang="en">Bahasa Inggeris</a></p>
+		<p class="build-stamp">sm00Z CPS v3.8.0 · sm00Z Firmware 2026.12.31-cp29-sm00Z-v3.8.0 · <time datetime="2026-12-31T08:53Z">2026-12-31 08:53 UTC</time></p>
+	</div>
+</footer>
+<script type="module" src="../static/js/site.js?v=fc5372e67e"></script>
+<script type="module" src="../static/js/whatsnew.js?v=7b5398511c"></script>
+
+<script type="module" src="../static/js/pwa.js?v=909897dc9f"></script>
+</body>
+</html>

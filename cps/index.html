@@ -1,0 +1,279 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#162735" media="(prefers-color-scheme: dark)">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sm00Z: Listen-Only Firmware and Free CPS for the Baofeng DM-32UV</title>
+<meta name="description" content="Free listen-only firmware and CPS for the Baofeng DM-32UV (DM-32): P25 and DMR trunking, call recording, NXDN, D-STAR, M17, System Fusion, pagers, weather alerts and an APRS map. It never transmits.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="sm00Z CPS">
+<meta property="og:title" content="sm00Z: Listen-Only Firmware and Free CPS for the Baofeng DM-32UV">
+<meta property="og:description" content="Free listen-only firmware and CPS for the Baofeng DM-32UV (DM-32): P25 and DMR trunking, call recording, NXDN, D-STAR, M17, System Fusion, pagers, weather alerts and an APRS map. It never transmits.">
+<meta property="og:locale" content="en_US">
+<!-- seo -->
+<link rel="alternate" hreflang="en" href="index.html">
+<link rel="alternate" hreflang="es" href="es/index.html">
+<link rel="alternate" hreflang="pt-BR" href="pt/index.html">
+<link rel="alternate" hreflang="fr" href="fr/index.html">
+<link rel="alternate" hreflang="it" href="it/index.html">
+<link rel="alternate" hreflang="de" href="de/index.html">
+<link rel="alternate" hreflang="pl" href="pl/index.html">
+<link rel="alternate" hreflang="ru" href="ru/index.html">
+<link rel="alternate" hreflang="sr-Latn" href="sr/index.html">
+<link rel="alternate" hreflang="el" href="el/index.html">
+<link rel="alternate" hreflang="fil" href="fil/index.html">
+<link rel="alternate" hreflang="ms" href="ms/index.html">
+<link rel="alternate" hreflang="x-default" href="index.html">
+<meta property="og:image" content="static/img/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Baofeng DM-32UV firmware and CPS: the radio showing the APRS Map">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="sr_RS">
+<meta property="og:locale:alternate" content="el_GR">
+<meta property="og:locale:alternate" content="fil_PH">
+<meta property="og:locale:alternate" content="ms_MY">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="The sm00Z Project">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"sm00Z CPS","softwareVersion":"3.8.0","description":"Free listen-only firmware and CPS for the Baofeng DM-32UV (DM-32): P25 and DMR trunking, call recording, NXDN, D-STAR, M17, System Fusion, pagers, weather alerts and an APRS map. It never transmits.","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows, macOS, Linux, ChromeOS","browserRequirements":"Chrome or Edge with Web Serial","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":"en","license":"https://www.gnu.org/licenses/gpl-3.0.html","author":{"@type":"Organization","name":"The sm00Z Project"},"isBasedOn":[{"@type":"SoftwareSourceCode","name":"N2UGS CPS","url":"https://github.com/einsteine77/n2ugs-cps"},{"@type":"SoftwareSourceCode","name":"RadioFoundry","url":"https://github.com/radiofoundry/radiofoundry"}]},{"@type":"SoftwareApplication","name":"sm00Z Firmware for the Baofeng DM-32UV","softwareVersion":"2026.12.31-cp29-sm00Z-v3.8.0","applicationCategory":"UtilitiesApplication","operatingSystem":"Baofeng DM-32UV","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://www.gnu.org/licenses/gpl-3.0.html","author":{"@type":"Organization","name":"The sm00Z Project"},"isBasedOn":[{"@type":"SoftwareSourceCode","name":"N2UGS Firmware","url":"https://github.com/einsteine77/n2ugs-cps/tree/firmware-source"},{"@type":"SoftwareSourceCode","name":"RadioFoundry","url":"https://github.com/radiofoundry/radiofoundry"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is there free programming software for the Baofeng DM-32UV?","acceptedAnswer":{"@type":"Answer","text":"Yes. The sm00Z codeplug editor is free. It runs in Chrome or Edge on a computer with nothing to install, and it also comes as a Windows program and an Android app. It reads and writes the radio over its programming cable, opens and saves codeplug files, and works offline."}},{"@type":"Question","name":"Can sm00Z transmit?","acceptedAnswer":{"@type":"Answer","text":"No. sm00Z is made for listening. Every channel is receive only, and PTT sends nothing. To talk on the radio, use another firmware, such as N2UGS Firmware or RadioFoundry."}},{"@type":"Question","name":"Are the DM-32 and the DM-32UV the same radio?","acceptedAnswer":{"@type":"Answer","text":"Yes. Baofeng sells the same radio as the DM-32 and the DM-32UV, and both work with this site. The UV-32 looks similar but is a different, analog-only radio, and this firmware is not for it."}},{"@type":"Question","name":"What does sm00Z Firmware add to the DM-32UV?","acceptedAnswer":{"@type":"Answer","text":"P25 with trunking, DMR with Tier III and Connect Plus trunking, NXDN voice, call recording, talkgroup priorities, zones that follow the site, APRS reception with a street map, AM airband, MDC-1200 caller ID, fire tone alerts, scan lists, roaming, broadcast FM and an alert list. Experimental: P25 Phase 2, Capacity Plus, D-STAR, M17, System Fusion, pagers, boats, aircraft messages and US weather alerts. It only receives: it can't transmit. The radio keeps its calibration."}},{"@type":"Question","name":"Can I go back to the original Baofeng firmware?","acceptedAnswer":{"@type":"Answer","text":"Yes. The flasher backs up the radio before the first install, and Restore puts Baofeng's firmware back from that backup, or from Baofeng's own firmware file for your radio. The installer never touches the radio's bootloader."}},{"@type":"Question","name":"Do I need Windows or a special driver?","acceptedAnswer":{"@type":"Answer","text":"Not for channels and the flasher: Chrome or Edge on macOS, Linux and ChromeOS work as well as on Windows. Recovery, the full backup and restore, needs the Windows program or the Android app. Safari can't talk to the radio because it has no Web Serial. We haven't tried sm00Z with Firefox. Windows may need the driver of your programming cable. The Windows program needs no browser."}},{"@type":"Question","name":"Where does the AMBE voice codec come from?","acceptedAnswer":{"@type":"Answer","text":"From your own radio. The site never hosts or uploads the proprietary AMBE codec: the flasher reads it from your radio's backup or your Baofeng firmware file and merges it in your browser."}},{"@type":"Question","name":"Is it open source?","acceptedAnswer":{"@type":"Answer","text":"Yes. The firmware and the CPS are GPL-3.0-or-later. Each release comes with its source code. sm00Z is a fork of N2UGS CPS and N2UGS Firmware, and builds on RadioFoundry, Open25-DM32, NXDN-P25-DM32 (lyra XE1POC) and RadioWorks (W2WFP)."}},{"@type":"Question","name":"Where can I get help with the DM-32UV firmware or CPS?","acceptedAnswer":{"@type":"Answer","text":"Start with the Troubleshooting guide on this site. If it doesn't help, save a report with Report a Problem and attach it to a new issue at github.com/sm00z/cps/issues. N2UGS, RadioFoundry and the other projects don't support sm00Z: please don't ask them."}}]}]}</script>
+<!-- /seo -->
+<meta name="generator" content="sm00Z CPS">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="static/img/icon-96.png?v=7f5766d775" type="image/png" sizes="96x96">
+<link rel="icon" href="static/img/icon-192.png?v=e6d9700343" type="image/png" sizes="192x192">
+<link rel="icon" href="static/img/icon.svg?v=a8621be164" type="image/svg+xml">
+<link rel="apple-touch-icon" href="static/img/apple-touch-icon.png?v=d048d043d7">
+<link rel="stylesheet" href="static/css/tokens.css?v=4e00799cba">
+<link rel="stylesheet" href="static/css/site.css?v=7af72269ba">
+<link rel="stylesheet" href="static/css/station.css?v=f4a482e87e">
+<link rel="stylesheet" href="static/css/look.css?v=4acf0f7acf">
+<script>try{var t=localStorage.getItem("rfoundry-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+</head>
+<body class="page-home" data-root="" data-home="" data-gl-more="More">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+	<div class="wrap header-row">
+		<a class="brand" href="index.html" aria-label="sm00Z CPS"><svg class="brand-mark" viewBox="0 0 120 120" width="40" height="40" aria-hidden="true"><path class="bm-band" d="M20 64V56a40 40 0 0 1 80 0v8"/><path class="bm-aerial" d="M80 34V17" transform="rotate(14 80 34)"/><rect class="bm-body" x="27" y="30" width="66" height="84" rx="16"/><rect class="bm-face" x="35" y="38" width="50" height="34" rx="9"/><circle class="bm-ink" cx="50" cy="51" r="5"/><circle class="bm-ink" cx="70" cy="51" r="5"/><path class="bm-smile" d="M51 60q9 8 18 0"/><path class="bm-lines" d="M44 79H76M47 84.5H73"/><path class="bm-face" d="M38 90h12v6H38zM54 90h12v6H54zM70 90h12v6H70zM38 99h12v6H38zM54 99h12v6H54z"/><path class="bm-hi" d="M70 99h12v6H70z"/><rect class="bm-ink" x="11" y="54" width="18" height="30" rx="9"/><rect class="bm-ink" x="91" y="54" width="18" height="30" rx="9"/></svg><span class="brand-word"><span class="brand-call">sm00Z</span><span class="brand-prod">CPS</span></span></a>
+		<div class="header-tools">
+			<details class="lang-switch"><summary aria-label="Language: English" title="Language"><img class="flag" src="static/img/flags/us.svg" alt="" width="20" height="14"><span class="lang-code">EN</span></summary><nav aria-label="Language"><a href="index.html" aria-current="true" lang="en" hreflang="en" data-hint="This site is also in English." data-go="View in English" data-no="No, thanks"><img class="flag" src="static/img/flags/us.svg" alt="" width="20" height="14"><span>English</span></a><a href="es/index.html" lang="es" hreflang="es" data-hint="Este sitio también está en español." data-go="Ver en español" data-no="No, gracias"><img class="flag" src="static/img/flags/es.svg" alt="" width="20" height="14"><span>Español</span></a><a href="pt/index.html" lang="pt-BR" hreflang="pt-BR" data-hint="Este site também está em português." data-go="Ver em português" data-no="Não, obrigado"><img class="flag" src="static/img/flags/br.svg" alt="" width="20" height="14"><span>Português</span></a><a href="fr/index.html" lang="fr" hreflang="fr" data-hint="Ce site existe aussi en français." data-go="Voir en français" data-no="Non, merci"><img class="flag" src="static/img/flags/fr.svg" alt="" width="20" height="14"><span>Français</span></a><a href="it/index.html" lang="it" hreflang="it" data-hint="Questo sito è disponibile anche in italiano." data-go="Vedi in italiano" data-no="No, grazie"><img class="flag" src="static/img/flags/it.svg" alt="" width="20" height="14"><span>Italiano</span></a><a href="de/index.html" lang="de" hreflang="de" data-hint="Diese Seite gibt es auch auf Deutsch." data-go="Auf Deutsch ansehen" data-no="Nein, danke"><img class="flag" src="static/img/flags/de.svg" alt="" width="20" height="14"><span>Deutsch</span></a><a href="pl/index.html" lang="pl" hreflang="pl" data-hint="Ta strona jest też dostępna po polsku." data-go="Zobacz po polsku" data-no="Nie, dziękuję"><img class="flag" src="static/img/flags/pl.svg" alt="" width="20" height="14"><span>Polski</span></a><a href="ru/index.html" lang="ru" hreflang="ru" data-hint="Этот сайт есть и на русском." data-go="Открыть на русском" data-no="Нет, спасибо"><img class="flag" src="static/img/flags/ru.svg" alt="" width="20" height="14"><span>Русский</span></a><a href="sr/index.html" lang="sr-Latn" hreflang="sr-Latn" data-hint="Ovaj sajt je dostupan i na srpskom." data-go="Prikaži na srpskom" data-no="Ne, hvala"><img class="flag" src="static/img/flags/rs.svg" alt="" width="20" height="14"><span>Srpski</span></a><a href="el/index.html" lang="el" hreflang="el" data-hint="Αυτός ο ιστότοπος είναι διαθέσιμος και στα ελληνικά." data-go="Προβολή στα ελληνικά" data-no="Όχι, ευχαριστώ"><img class="flag" src="static/img/flags/gr.svg" alt="" width="20" height="14"><span>Ελληνικά</span></a><a href="fil/index.html" lang="fil" hreflang="fil" data-hint="Available din ang site na ito sa Filipino." data-go="Tingnan sa Filipino" data-no="Hindi, salamat"><img class="flag" src="static/img/flags/ph.svg" alt="" width="20" height="14"><span>Filipino</span></a><a href="ms/index.html" lang="ms" hreflang="ms" data-hint="Laman ini juga tersedia dalam Bahasa Melayu." data-go="Lihat dalam Bahasa Melayu" data-no="Tidak, terima kasih"><img class="flag" src="static/img/flags/my.svg" alt="" width="20" height="14"><span>Bahasa Melayu</span></a></nav></details>
+			<button class="theme-toggle" type="button" aria-label="Switch light and dark" title="Switch light and dark">◐</button>
+			<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+		</div>
+		<nav id="site-nav" class="site-nav" aria-label="Main">
+			<a href="index.html" aria-current="page">Home</a><a href="flash/index.html">Flasher</a><a href="codeplug/index.html">Codeplug editor</a><a class="nav-guides" href="guides/">Guides</a><a class="nav-new" data-whatsnew href="index.html#whats-new">What's new</a>
+		</nav>
+	</div>
+</header>
+<main id="main">
+<section class="home-hero">
+	<div class="wrap hero-layout">
+		<div class="hero-copy">
+			<p class="hero-tag">Baofeng DM-32UV · listen-only firmware &amp; CPS</p>
+			<h1>Turn the <span class="nobr">DM-32UV</span> into a scanner.</h1>
+			<p class="lead"><strong>sm00Z only receives. It never transmits.</strong> It follows P25 and DMR trunked systems and records the calls. Install the firmware and edit the codeplug here, free. Your data and backups stay on your computer.</p>
+			<div class="actions">
+				<a class="btn btn-primary" href="flash/index.html">Open the flasher</a>
+				<a class="btn btn-ghost" href="codeplug/index.html">Codeplug editor</a>
+			</div>
+<p class="hero-requirements">Needs Chrome or Edge on a desktop computer (Web Serial) and the radio&#x27;s programming cable.</p>
+			<div class="hero-dial" aria-hidden="true"><span class="band" style="left:0.0%;width:21.94%"></span><span class="band" style="left:79.59%;width:20.41%"></span><span style="left:0;transform:none">88</span><span style="left:12.24%">136</span><span style="left:21.94%">174</span><span style="left:79.59%">400</span><span style="left:100%;transform:translateX(-100%)">480</span><span class="dial-key"><span><i></i>Receives</span><span>MHz</span></span></div>
+		</div>
+		<figure class="hero-screens" aria-label="sm00Z on the radio">
+			<div class="hs-plate">
+				<img class="hs-side hs-left" src="static/img/screens/v2/menu.png" alt="The menu: a grid of tiles" width="240" height="320" loading="lazy">
+				<img class="hs-side hs-right" src="static/img/screens/v2/recordings.png" alt="The Recordings list: a call being played" width="240" height="320" loading="lazy">
+				<img class="hs-main" fetchpriority="high" src="static/img/screens/v2/home-call.png" alt="The Home screen: a priority call on a P25 trunked system" width="240" height="320">
+			</div>
+			<figcaption><span class="hs-led" aria-hidden="true"></span>sm00Z on the radio · P25 trunking · call recording · menu</figcaption>
+		</figure>
+	</div>
+</section>
+
+<section class="wrap home-section" aria-labelledby="served-firmware">
+	<div class="release-card">
+		<div>
+			<h2 id="served-firmware"><span class="release-dot" aria-hidden="true"></span>Firmware served by this flasher</h2>
+			<p class="release-name">sm00Z Firmware <code id="fw-version">2026.12.31-cp29-sm00Z-v3.8.0</code></p>
+		</div>
+		<dl class="release-meta">
+			<div><dt>Image size</dt><dd id="fw-size">859660 B</dd></div>
+			<div><dt>SHA-256</dt><dd><code id="fw-sha256">97bef9e1830a6ede962c23103b4267b71f4beb1fbb86b81e0412b9b62e48a51c</code></dd></div>
+		</dl>
+		<div class="release-links">
+			<a class="btn" id="fw-image" href="firmware/dm32/sm00z-dm32-scanner-2026.12.31-cp29-sm00Z-v3.8.0.bin" download>Download .bin <span aria-hidden="true">↓</span></a>
+			<button class="btn btn-quiet wn-open" type="button" data-whatsnew hidden>What's new</button>
+			<div>
+				<a id="fw-manifest" href="firmware/dm32/sm00z-dm32-scanner-2026.12.31-cp29-sm00Z-v3.8.0.json">Manifest</a>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section class="wrap home-section" aria-labelledby="tools-title">
+	<h2 id="tools-title">Radio tools</h2>
+	<div class="home-tools">
+		<a class="tool-card" href="flash/index.html">
+			<h3>Flasher</h3>
+			<p>Install or update firmware, back up your radio, restore a backup, or try the simulator.</p>
+			<span class="tool-arrow" aria-hidden="true">→</span>
+		</a>
+		<a class="tool-card" href="codeplug/index.html">
+			<h3>Codeplug editor</h3>
+			<p>Read and write channels, zones, contacts, trunked systems, scan lists and priorities. Play the calls the radio recorded.</p>
+			<span class="tool-arrow" aria-hidden="true">→</span>
+		</a>
+	</div>
+</section>
+
+<section class="wrap home-section" aria-labelledby="fw-title">
+	<h2 id="fw-title">What the firmware does</h2>
+	<p class="section-lead">sm00Z Firmware replaces the DM-32UV's stock firmware with an open one. It keeps the radio's calibration and voice codec, and adds:</p>
+	<div class="fw-grid">
+		<article class="fw-card"><p class="fw-tag">TRUNKING</p><h3>Trunking that follows the control channel</h3><p>P25 Phase 1, DMR Tier III and Connect Plus, listening only. P25 Phase 2 and Capacity Plus are experimental. The radio stays on the strongest site, and Home shows the talkgroup of each call.</p></article>
+		<article class="fw-card"><p class="fw-tag">PRIORITY</p><h3>The important call first</h3><p>Give a talkgroup priority 1, 2 or 3, and its calls interrupt the lesser ones. Lock out the talkgroups you don't want to hear.</p></article>
+		<article class="fw-card"><p class="fw-tag">RECORD</p><h3>Call recording</h3><p>The radio keeps the latest P25 and DMR calls, about 3½ hours of P25. Play them on the radio, or save them as WAV files with the editor.</p></article>
+		<article class="fw-card"><p class="fw-tag">ZONES</p><h3>The zone follows you</h3><p>On a wide P25 system the radio changes to the zone of the site it hears: once after you turn it on, or all the time while you drive. You choose, or turn it off.</p></article>
+		<article class="fw-card"><p class="fw-tag">APRS</p><h3>APRS and the APRS Map</h3><p>Hear APRS on FM and DMR: a station list, and a street map with every station you hear, drawn with its APRS symbol.</p></article>
+		<article class="fw-card"><p class="fw-tag">SCAN</p><h3>Scan, dual watch and roaming</h3><p>Scan lists, dual watch and zone scan, roaming to the strongest DMR repeater, and a VFO that finds the mode by itself.</p></article>
+		<article class="fw-card"><p class="fw-tag">PAGING</p><h3>MDC-1200 and fire tones</h3><p>Caller ID and Last ID from MDC-1200, and alerts for two-tone (Quick Call II) and touch-tone pages on the channels you choose.</p></article>
+		<article class="fw-card"><p class="fw-tag">DISPLAY</p><h3>Your screen, your way</h3><p>Standard, Tactical, Modern and WaveX display styles, programmable keys, night mode, and bright or dark themes.</p></article>
+	</div>
+	<p class="fw-foot"><strong>Always recoverable.</strong> The installer never touches the radio's bootloader, and the backup it makes restores the original Baofeng firmware whenever you want.</p>
+</section>
+
+<section class="wrap home-section" aria-labelledby="update-title">
+	<h2 id="update-title">Get the new firmware on your radio</h2>
+	<p class="section-lead">You need Chrome or Edge on a desktop computer and the radio's USB programming cable. The flasher walks you through every step and checks the result.</p>
+	<div class="steps-grid">
+		<div class="step-card">
+			<p class="fw-tag">UPDATE</p>
+			<h3>Already on sm00Z Firmware</h3>
+			<ol>
+			<li>Switch the radio on, select an analog FM channel, and stop scanning and dual watch.</li>
+			<li>Connect the programming cable and open the <a href="flash/index.html">Flasher</a>.</li>
+			<li>Make a full backup first with <b>Recovery</b>, in the menu of the Windows program. An update keeps your channels, settings, calibration and codec.</li>
+			<li>Choose <b>Update</b>, then <b>Connect</b>. If the browser lists ports, pick the radio's.</li>
+			<li>Select <b>Update</b> and wait. The radio restarts. If the page says it doesn't respond, turn the radio off and on, then select <b>Check Again</b>.</li>
+			<li>Check the version on the radio: <b>Settings &gt; My radio &gt; About</b>.</li>
+			</ol>
+		</div>
+		<div class="step-card">
+			<p class="fw-tag">FIRST INSTALL</p>
+			<h3>First install, from the Baofeng firmware</h3>
+			<ol>
+			<li>Charge the battery, connect the programming cable and open the <a href="flash/index.html">Flasher</a>.</li>
+			<li>Choose <b>Install</b>. The flasher finds out which radio and firmware you have.</li>
+			<li>Select <b>Choose Cable</b>. Turn the radio off and select <b>Radio Is Off</b>. Then turn it on without holding a key: the screen stays dark and the light blinks yellow.</li>
+			<li>Select <b>Back Up and Verify</b>, and keep the file it saves: it is your way back to the Baofeng firmware.</li>
+			<li>The flasher takes the AMBE voice codec from your radio or your Baofeng firmware file and merges it in the browser.</li>
+			<li>Select <b>Install</b> and wait. If the page says the radio doesn't respond, turn it off and on, then select <b>Check Again</b>.</li>
+			</ol>
+		</div>
+		<div class="step-card step-after">
+			<p class="fw-tag">NEXT</p>
+			<h3>After updating</h3>
+			<ul>
+			<li>Coming from sm00Z v1.2 or older? Select <b>Move my codeplug</b> when the flasher offers it: it saves a copy and moves your codeplug to its new place.</li>
+			<li>Open the <a href="codeplug/index.html">Codeplug editor</a> and choose <b>Read from Radio</b> to see the new settings.</li>
+			<li>For the APRS Map, open the editor's <b>APRS Map</b> tab, build a map of your area and write it to the radio.</li>
+			<li>Something wrong? The Flasher's <b>Troubleshooting</b> recovers a radio, and <b>Restore</b> puts your backup back.</li>
+			</ul>
+		</div>
+	</div>
+</section>
+
+<section class="wrap home-section" aria-labelledby="modes-title">
+	<h2 id="modes-title">Radio modes</h2>
+	<ul class="mode-list">
+		<li><b>P25</b><span>Conventional voice and trunking</span></li>
+		<li><b>DMR</b><span>Digital voice, Tier III and Connect Plus trunking, Capacity Plus (experimental)</span></li>
+		<li><b>NXDN</b><span>Conventional digital voice</span></li>
+		<li><b>M17</b><span>Codec2 digital voice (experimental)</span></li>
+		<li><b>D-STAR</b><span>DV digital voice (experimental)</span></li>
+		<li><b>System Fusion</b><span>DN and VW digital voice (experimental)</span></li>
+		<li><b>FM</b><span>Analog voice</span></li>
+		<li><b>AM</b><span>Airband reception</span></li>
+		<li><b>FM radio</b><span>Broadcast stations, with presets and station names</span></li>
+	</ul>
+</section>
+
+<section class="wrap home-section" aria-labelledby="guides-title" id="guides">
+	<h2 id="guides-title">DM-32UV guides</h2>
+	<p class="muted">Step-by-step help, written from the real screens.</p>
+	<div class="home-tools home-guides">
+		<a class="tool-card" href="guides/sm00z-manual/"><h3>sm00Z Manual</h3><p>Everything about the radio, the editor, the flasher and Recovery, in one place.</p><span class="tool-arrow" aria-hidden="true">→</span></a>
+		<a class="tool-card" href="guides/how-to-flash-dm-32uv/"><h3>How to flash the DM-32UV</h3><p>Back up, install and check, step by step.</p><span class="tool-arrow" aria-hidden="true">→</span></a>
+		<a class="tool-card" href="guides/program-dm-32uv-cps/"><h3>Program it with the free CPS</h3><p>Channels, zones, talkgroups, RadioReference and RadioID imports.</p><span class="tool-arrow" aria-hidden="true">→</span></a>
+		<a class="tool-card" href="guides/dm-32uv-p25-dmr-trunking/"><h3>P25 and DMR trunking</h3><p>Follow a P25 or Connect Plus system from its control channel.</p><span class="tool-arrow" aria-hidden="true">→</span></a>
+		<a class="tool-card" href="guides/dm-32uv-aprs-map/"><h3>APRS street map</h3><p>Every station you hear, on a real map on the radio.</p><span class="tool-arrow" aria-hidden="true">→</span></a>
+		<a class="tool-card" href="guides/dm-32uv-fire-tones-mdc1200/"><h3>Fire tones and MDC-1200</h3><p>Quick Call II paging alerts and MDC-1200 caller ID.</p><span class="tool-arrow" aria-hidden="true">→</span></a>
+		<a class="tool-card" href="compare/"><h3>Firmware compared</h3><p>sm00Z, N2UGS, RadioFoundry, WaveX, OpenDMR and the stock firmware, side by side.</p><span class="tool-arrow" aria-hidden="true">→</span></a>
+	</div>
+	<p><a href="guides/">All guides →</a></p>
+</section>
+
+<section class="wrap home-section" aria-labelledby="faq-title" id="faq">
+	<h2 id="faq-title">Questions</h2>
+	<div class="faq-list">
+		<details class="faq-item" open><summary>Is there free programming software for the Baofeng DM-32UV?</summary><p>Yes. The sm00Z codeplug editor is free. It runs in Chrome or Edge on a computer with nothing to install, and it also comes as a Windows program and an Android app. It reads and writes the radio over its programming cable, opens and saves codeplug files, and works offline.</p></details>
+		<details class="faq-item"><summary>Can sm00Z transmit?</summary><p>No. sm00Z is made for listening. Every channel is receive only, and PTT sends nothing. To talk on the radio, use another firmware, such as N2UGS Firmware or RadioFoundry.</p></details>
+		<details class="faq-item"><summary>Are the DM-32 and the DM-32UV the same radio?</summary><p>Yes. Baofeng sells the same radio as the DM-32 and the DM-32UV, and both work with this site. The UV-32 looks similar but is a different, analog-only radio, and this firmware is not for it.</p></details>
+		<details class="faq-item"><summary>What does sm00Z Firmware add to the DM-32UV?</summary><p>P25 with trunking, DMR with Tier III and Connect Plus trunking, NXDN voice, call recording, talkgroup priorities, zones that follow the site, APRS reception with a street map, AM airband, MDC-1200 caller ID, fire tone alerts, scan lists, roaming, broadcast FM and an alert list. Experimental: P25 Phase 2, Capacity Plus, D-STAR, M17, System Fusion, pagers, boats, aircraft messages and US weather alerts. It only receives: it can't transmit. The radio keeps its calibration.</p></details>
+		<details class="faq-item"><summary>Can I go back to the original Baofeng firmware?</summary><p>Yes. The flasher backs up the radio before the first install, and Restore puts Baofeng's firmware back from that backup, or from Baofeng's own firmware file for your radio. The installer never touches the radio&#x27;s bootloader.</p></details>
+		<details class="faq-item"><summary>Do I need Windows or a special driver?</summary><p>Not for channels and the flasher: Chrome or Edge on macOS, Linux and ChromeOS work as well as on Windows. Recovery, the full backup and restore, needs the Windows program or the Android app. Safari can't talk to the radio because it has no Web Serial. We haven't tried sm00Z with Firefox. Windows may need the driver of your programming cable. The Windows program needs no browser.</p></details>
+		<details class="faq-item"><summary>Where does the AMBE voice codec come from?</summary><p>From your own radio. The site never hosts or uploads the proprietary AMBE codec: the flasher reads it from your radio&#x27;s backup or your Baofeng firmware file and merges it in your browser.</p></details>
+		<details class="faq-item"><summary>Is it open source?</summary><p>Yes. The firmware and the CPS are GPL-3.0-or-later. Each release comes with its source code. sm00Z is a fork of N2UGS CPS and N2UGS Firmware, and builds on RadioFoundry, Open25-DM32, NXDN-P25-DM32 (lyra XE1POC) and RadioWorks (W2WFP).</p></details>
+		<details class="faq-item"><summary>Where can I get help with the DM-32UV firmware or CPS?</summary><p>Start with the Troubleshooting guide on this site. If it doesn't help, save a report with <b>Report a Problem</b> and attach it to a new issue at github.com/sm00z/cps/issues. N2UGS, RadioFoundry and the other projects don't support sm00Z: please don't ask them.</p></details>
+	</div>
+</section>
+
+<section class="wrap home-section home-help" aria-labelledby="codec-title">
+	<div class="setup-card">
+		<h2 id="codec-title">Where the AMBE codec comes from</h2>
+		<p class="muted">This site only hosts the firmware image without the AMBE codec (proprietary to DVSI). The flasher takes the codec from your radio&#x27;s memory (read during the backup) or from the original Baofeng firmware file you pick, and merges it with the image inside the browser. The codec is never uploaded to any server or distributed here.</p>
+		<p class="notice warn"><strong>Experimental firmware.</strong> Keep the full backup. sm00Z comes without a warranty.</p>
+	</div>
+	<div class="setup-card">
+		<h2>Need help?</h2>
+		<p class="muted">The Troubleshooting guide covers cables, stopped installs and radios that don't start.</p>
+		<p><a class="btn btn-primary" href="guides/dm-32uv-troubleshooting/">Troubleshooting guide</a></p>
+	</div>
+	<details class="project-credits">
+		<summary>Credits</summary>
+		<ul>
+			<li><b>sm00Z</b>, by the sm00Z Project: the listen-only firmware, talkgroup priorities, call recording and the call log, zones that follow the site, the larger codeplug, Recovery and the Android app.</li>
+			<li><a href="https://github.com/einsteine77/n2ugs-cps">N2UGS CPS, N2UGS Firmware</a>: the firmware and the editor sm00Z is a fork of: Connect Plus, MDC-1200, the APRS Map, zone colors and the design of this CPS.</li>
+			<li><a href="https://github.com/radiofoundry/radiofoundry">RadioFoundry</a>: the base of the firmware, and the original web flasher and codeplug editor (MIT).</li>
+			<li><a href="https://github.com/tylerwatt12/Open25-DM32">Open25-DM32</a>: P25 on the DM-32UV (MIT).</li>
+			<li><a href="https://github.com/donttellmeimcute/DM32-nxdn-p25">NXDN-P25-DM32 (lyra XE1POC)</a>: P25 and NXDN trunking, D-STAR, the receivers of boats and aircraft, and the site this one grew from.</li>
+			<li><a href="https://github.com/w2wfp/radioworks">RadioWorks (W2WFP)</a>: scan lists, personalities, display styles, audio and the RadioReference importer.</li>
+		</ul>
+		<p><a href="credits/">All credits and licenses →</a></p>
+	</details>
+</section>
+
+</main>
+<footer class="site-footer">
+	<div class="wrap footer-row">
+		<p class="footer-links"><a href="guides/">Guides</a> · <a href="guides/sm00z-manual/">sm00Z Manual</a> · <a href="guides/how-to-flash-dm-32uv/">How to flash</a> · <a href="guides/dm-32uv-troubleshooting/">Troubleshooting</a> · <a href="compare/">Compare firmware</a> · <a href="changelog/">Changelog</a> · <a href="credits/">Credits</a></p>
+		<p class="footer-brand">sm00Z · made by the sm00Z Project for the DM-32UV</p>
+		<p>A fork of N2UGS CPS and N2UGS Firmware, built on RadioFoundry, Open25, NXDN-P25-DM32 and RadioWorks. GPL-3.0-or-later. Not affiliated with Baofeng.</p>
+		<p class="build-stamp">sm00Z CPS v3.8.0 · sm00Z Firmware 2026.12.31-cp29-sm00Z-v3.8.0 · <time datetime="2026-12-31T08:53Z">2026-12-31 08:53 UTC</time></p>
+	</div>
+</footer>
+<script type="module" src="static/js/site.js?v=fc5372e67e"></script>
+<script type="module" src="static/js/whatsnew.js?v=7b5398511c"></script>
+
+<script type="module" src="static/js/pwa.js?v=909897dc9f"></script>
+</body>
+</html>

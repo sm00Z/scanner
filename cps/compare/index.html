@@ -1,0 +1,133 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#162735" media="(prefers-color-scheme: dark)">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baofeng DM-32UV Firmware Compared (December 2026)</title>
+<meta name="description" content="sm00Z, N2UGS, RadioFoundry, NXDN-P25-DM32, OpenDMR, WaveX, RadioWorks and Baofeng&#x27;s own firmware for the DM-32UV: transmit, modes, trunking, recording, license and software.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="sm00Z CPS">
+<meta property="og:title" content="Baofeng DM-32UV Firmware Compared (December 2026)">
+<meta property="og:description" content="sm00Z, N2UGS, RadioFoundry, NXDN-P25-DM32, OpenDMR, WaveX, RadioWorks and Baofeng&#x27;s own firmware for the DM-32UV: transmit, modes, trunking, recording, license and software.">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="../static/img/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="The sm00Z Project">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Baofeng DM-32UV firmware compared","description":"sm00Z, N2UGS, RadioFoundry, NXDN-P25-DM32, OpenDMR, WaveX, RadioWorks and Baofeng's own firmware for the DM-32UV: transmit, modes, trunking, recording, license and software.","inLanguage":"en","dateModified":"2026-12-31","author":{"@type":"Organization","name":"The sm00Z Project"},"about":[{"@type":"Thing","name":"Baofeng DM-32UV"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which one is for listening only?","acceptedAnswer":{"@type":"Answer","text":"sm00Z. Every way to transmit is left out of it. The others are made to transmit; WaveX also offers a listen-only build."}},{"@type":"Question","name":"Which one should I use to talk?","acceptedAnswer":{"@type":"Answer","text":"Any of the others, with the license your area requires. N2UGS's firmware is the closest to sm00Z: sm00Z is made from it."}},{"@type":"Question","name":"Which ones receive P25 trunked systems?","acceptedAnswer":{"@type":"Answer","text":"sm00Z, N2UGS, RadioFoundry, NXDN-P25-DM32, OpenDMR, WaveX and RadioWorks list P25 Phase 1. sm00Z, N2UGS, RadioFoundry, NXDN-P25-DM32 and RadioWorks also list Phase 2. Baofeng's firmware has no P25."}},{"@type":"Question","name":"Can I switch between them?","acceptedAnswer":{"@type":"Answer","text":"Yes. Make a full backup first. Each one keeps channels its own way, so expect to program the radio again with that project's software."}}]}]}</script>
+<style>
+.page-guide .doc-layout > * { min-width: 0; }
+.page-guide .prose img { image-rendering: auto; max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); }
+.page-guide figure { margin: var(--space-4) 0 var(--space-5); }
+.page-guide figcaption { font-size: var(--text-sm); color: var(--muted); margin-top: var(--space-2); }
+.page-guide .prose table { width: 100%; border-collapse: collapse; margin: var(--space-4) 0; display: block; overflow-x: auto; }
+.page-guide .prose th, .page-guide .prose td { border: 1px solid var(--border); padding: 0.5rem 0.65rem; text-align: left; vertical-align: top; }
+.page-guide .prose thead th { background: var(--surface-2, var(--code-bg)); position: sticky; top: 0; }
+.page-guide .prose tr.us td { background: var(--accent-soft); }
+.page-guide .byline { font-size: var(--text-sm); color: var(--muted); margin: var(--space-2) 0 var(--space-4); }
+.page-guide .tldr { background: var(--accent-soft); border-left: 4px solid var(--accent); border-radius: var(--radius-sm); padding: var(--space-3) var(--space-4); margin: var(--space-4) 0; }
+.page-guide .tldr > :last-child { margin-bottom: 0; }
+.page-guide .guide-card { text-decoration: none; color: inherit; display: block; }
+.page-guide .guide-card:hover { border-color: var(--accent); }
+.page-guide .doc-side .eyebrow { margin-top: var(--space-4); }
+.page-guide .doc-side .eyebrow:first-child { margin-top: 0; }
+@media (max-width: 760px) { .page-guide .doc-side { display: none; } }
+.page-guide kbd { font: inherit; font-size: 0.85em; padding: 0.05em 0.4em; border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 4px; background: var(--code-bg); }
+.page-guide ol.steps-big > li { margin-bottom: var(--space-3); }
+</style>
+<meta name="generator" content="sm00Z CPS">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../static/img/icon-96.png?v=7f5766d775" type="image/png" sizes="96x96">
+<link rel="icon" href="../static/img/icon-192.png?v=e6d9700343" type="image/png" sizes="192x192">
+<link rel="icon" href="../static/img/icon.svg?v=a8621be164" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../static/img/apple-touch-icon.png?v=d048d043d7">
+<link rel="stylesheet" href="../static/css/tokens.css?v=4e00799cba">
+<link rel="stylesheet" href="../static/css/site.css?v=7af72269ba">
+<link rel="stylesheet" href="../static/css/station.css?v=f4a482e87e">
+<link rel="stylesheet" href="../static/css/look.css?v=4acf0f7acf">
+<script>try{var t=localStorage.getItem("rfoundry-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+</head>
+<body class="page-guide" data-root="../" data-home="../" data-gl-more="More">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+	<div class="wrap header-row">
+		<a class="brand" href="../index.html" aria-label="sm00Z CPS"><svg class="brand-mark" viewBox="0 0 120 120" width="40" height="40" aria-hidden="true"><path class="bm-band" d="M20 64V56a40 40 0 0 1 80 0v8"/><path class="bm-aerial" d="M80 34V17" transform="rotate(14 80 34)"/><rect class="bm-body" x="27" y="30" width="66" height="84" rx="16"/><rect class="bm-face" x="35" y="38" width="50" height="34" rx="9"/><circle class="bm-ink" cx="50" cy="51" r="5"/><circle class="bm-ink" cx="70" cy="51" r="5"/><path class="bm-smile" d="M51 60q9 8 18 0"/><path class="bm-lines" d="M44 79H76M47 84.5H73"/><path class="bm-face" d="M38 90h12v6H38zM54 90h12v6H54zM70 90h12v6H70zM38 99h12v6H38zM54 99h12v6H54z"/><path class="bm-hi" d="M70 99h12v6H70z"/><rect class="bm-ink" x="11" y="54" width="18" height="30" rx="9"/><rect class="bm-ink" x="91" y="54" width="18" height="30" rx="9"/></svg><span class="brand-word"><span class="brand-call">sm00Z</span><span class="brand-prod">CPS</span></span></a>
+		<div class="header-tools">
+			<button class="theme-toggle" type="button" aria-label="Switch light and dark" title="Switch light and dark">◐</button>
+			<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+		</div>
+		<nav id="site-nav" class="site-nav" aria-label="Main">
+			<a href="../index.html">Home</a><a href="../flash/index.html">Flasher</a><a href="../codeplug/index.html">Codeplug editor</a><a class="nav-guides" aria-current="page" href="../guides/">Guides</a><a class="nav-new" data-whatsnew href="../index.html#whats-new">What's new</a>
+		</nav>
+	</div>
+</header>
+<main id="main">
+<div class="wrap doc-layout">
+<nav class="doc-side" aria-label="Guides"><p class="eyebrow">Guides</p><ul><li><a href="../guides/">All guides</a></li><li><a href="../guides/sm00z-manual/">sm00Z Manual</a></li><li><a href="../guides/sm00z-upgrade/">Install and update</a></li><li><a href="../guides/sm00z-guide/">Using sm00Z</a></li><li><a href="../guides/sm00z-features/">Every feature</a></li><li><a href="../guides/how-to-flash-dm-32uv/">How to flash the DM-32UV</a></li><li><a href="../guides/program-dm-32uv-cps/">Program it with the free CPS</a></li><li><a href="../guides/dm-32uv-p25-dmr-trunking/">P25 and DMR trunking</a></li><li><a href="../guides/dm-32uv-aprs-map/">APRS and the APRS Map</a></li><li><a href="../guides/dm-32uv-fire-tones-mdc1200/">Fire tones and MDC-1200</a></li><li><a href="../guides/dm-32uv-troubleshooting/">Troubleshooting and recovery</a></li><li><a href="../guides/dm-32-vs-dm-32uv-vs-uv-32/">DM-32 vs DM-32UV vs UV-32</a></li></ul><p class="eyebrow">More</p><ul><li><a href="../compare/" aria-current="page">Firmware compared</a></li><li><a href="../changelog/">Changelog</a></li><li><a href="../credits/">Credits</a></li></ul><p class="eyebrow">Tools</p><ul><li><a href="../flash/">Flasher</a></li><li><a href="../codeplug/">Codeplug editor</a></li></ul></nav>
+<article class="prose">
+<p class="small muted"><a href="../">Home</a> › DM-32UV firmware compared</p>
+<h1>Baofeng DM-32UV firmware compared</h1>
+<p class="byline">By the sm00Z Project · Updated <time datetime="2026-12-31">December 31, 2026</time> · 5 min read</p>
+<p class="lead">Several free firmware projects run on the Baofeng DM-32UV. This table shows what each one says it does.</p>
+<div class="tldr"><p><strong>Who wrote this:</strong> the sm00Z Project, which makes sm00Z. Judge accordingly. The facts come from each project's own page, checked on <strong>December 31, 2026</strong>. We didn't test the other projects. "Not listed" means their page doesn't mention it, not that it can't be there. These projects change every few days: follow the source link for the latest.</p></div>
+<h2 id="table">Side by side</h2>
+<table><thead><tr><th>Firmware</th><th>Receive or transmit</th><th>Modes</th><th>Trunking</th><th>Recording</th></tr></thead><tbody>
+<tr class="us"><td><strong>sm00Z v3.8.0</strong></td><td><strong>Receive only</strong></td><td>P25, DMR with text messages, NXDN, FM, AM airband, broadcast FM, APRS; experimental: D-STAR, M17, YSF, POCSAG, AIS, ACARS, weather alerts. Satellites and SSTV pictures only in a firmware you build (experimental)</td><td>P25 Phase 1 with priorities, patches and zone following; DMR Tier III and Connect Plus. Experimental: P25 Phase 2 voice, Capacity Plus, NXDN Type-C</td><td>P25 and DMR calls, about 3½ hours of P25, with a call log; FM and AM channels experimental</td></tr>
+<tr><td><strong>N2UGS Firmware cp37</strong></td><td>Both</td><td>P25, DMR, NXDN, D-STAR, M17 with text messages, YSF with WIRES-X (experimental), FM, AM airband, APRS</td><td>P25 Phase 1; Phase 2 receive only, experimental; DMR Tier III and Connect Plus</td><td>Not listed</td></tr>
+<tr><td><strong>RadioFoundry (no numbered releases)</strong></td><td>Both</td><td>P25, DMR, NXDN, YSF, FM, AM airband, broadcast FM, APRS</td><td>P25 Phase 1 and 2; DMR Tier III. Its table has no radio check of them on the DM-32UV yet</td><td>Not listed</td></tr>
+<tr><td><strong>NXDN-P25-DM32 2026.12.31, by lyra XE1POC</strong></td><td>Both</td><td>P25, DMR, NXDN, M17, YSF with WIRES-X, D-STAR, FM, AM, broadcast FM, APRS, AIS, satellites; experimental: dPMR, ACARS, VDL2, POCSAG</td><td>P25 Phase 1, DMR Tier III, NXDN Type-C; Capacity Plus experimental, not yet tried with a real repeater. Separate builds for P25 Phase 2, and for TETRA with LoRa APRS</td><td>Replay of DMR calls</td></tr>
+<tr><td><strong>OpenDMR 0.13.4</strong></td><td>Both; TETRA receive only</td><td>DMR, P25, NXDN, M17, YSF, D-STAR, TETRA, FM, AM, broadcast FM, APRS, ACARS, weather alerts, satellites, SSTV</td><td>P25 Phase 1, receive only</td><td>Not listed</td></tr>
+<tr><td><strong>WaveX 1.8</strong></td><td>Both; also a listen-only build</td><td>DMR, P25, NXDN, YSF with WIRES-X, M17, D-STAR, dPMR, FM, AM airband, broadcast FM, APRS, POCSAG and FLEX pagers, weather alerts, SSTV</td><td>Receive: P25, DMR Tier III, NXDN. Says not checked on a live system</td><td>Not listed</td></tr>
+<tr><td><strong>RadioWorks P2.5.2, by W2WFP</strong></td><td>Both</td><td>DMR, P25, NXDN, FM, AM airband, broadcast FM, APRS, MDC-1200 and two-tone pages</td><td>P25 Phase 1 and 2, DMR Tier III, Capacity Plus and Linked Capacity Plus; beta: Connect Plus (receive only), Capacity Max</td><td>Not listed</td></tr>
+<tr><td><strong>Baofeng's own firmware</strong></td><td>Both</td><td>DMR Tier I and II, FM, digital APRS; receives AM airband, broadcast FM and NOAA weather with alerts</td><td>Not listed</td><td>Digital recording, 10 hours (Baofeng's figure)</td></tr>
+</tbody></table>
+<h2 id="terms">Software and license</h2>
+<table><thead><tr><th>Firmware</th><th>Programming software</th><th>License</th><th>More</th></tr></thead><tbody>
+<tr class="us"><td><strong>sm00Z v3.8.0</strong></td><td>sm00Z CPS: Windows program, Chrome or Edge, Android app</td><td>GPL-3.0-or-later</td><td><a href="../guides/sm00z-features/">Features</a></td></tr>
+<tr><td><strong>N2UGS Firmware cp37</strong></td><td>N2UGS CPS and flasher in the browser</td><td>Firmware GPL-3.0-or-later, CPS MIT</td><td><a href="https://github.com/einsteine77/n2ugs-cps">Source</a></td></tr>
+<tr><td><strong>RadioFoundry (no numbered releases)</strong></td><td>Web installer and editor; works with qdmr</td><td>MIT</td><td><a href="https://github.com/radiofoundry/radiofoundry">Source</a></td></tr>
+<tr><td><strong>NXDN-P25-DM32 2026.12.31, by lyra XE1POC</strong></td><td>Web CPS and flasher, Spanish and English</td><td>GPL-3.0-or-later</td><td><a href="https://github.com/donttellmeimcute/DM32-nxdn-p25">Source</a></td></tr>
+<tr><td><strong>OpenDMR 0.13.4</strong></td><td>Its own CPS and flasher, an HTML page</td><td>Its own terms, non-commercial</td><td><a href="https://github.com/va3bpf/OpenDMR">Source</a></td></tr>
+<tr><td><strong>WaveX 1.8</strong></td><td>WaveX CPS; installs from the browser</td><td>GPL-3.0</td><td><a href="https://github.com/uv32-wavex/wavex-dm32">Source</a></td></tr>
+<tr><td><strong>RadioWorks P2.5.2, by W2WFP</strong></td><td>RadioWorks CPS for Windows and macOS</td><td>MIT</td><td><a href="https://github.com/w2wfp/radioworks">Source</a></td></tr>
+<tr><td><strong>Baofeng's own firmware</strong></td><td>Baofeng's CPS; NeonPlug, below</td><td>Proprietary</td><td><a href="https://www.baofengradio.com/products/dm-32uv">Source</a></td></tr>
+</tbody></table>
+<h2 id="software">Programming software without a firmware</h2>
+<p><a href="https://github.com/infamy/NeonPlug">NeonPlug</a> (2026.11.0, MIT) is a web editor for the DM-32UV on Baofeng's firmware, and for some other radios. It isn't firmware, and it isn't for sm00Z.</p>
+<h2 id="choose">Which one fits</h2>
+<ul>
+<li><strong>You only want to listen,</strong> mostly to P25 trunked systems on VHF or UHF: sm00Z. It has priorities, recordings and a zone that follows you, and no key can transmit by mistake.</li>
+<li><strong>You want to talk too,</strong> with much the same screens: N2UGS Firmware.</li>
+<li><strong>You have several kinds of radio,</strong> or want to write firmware yourself: RadioFoundry. It runs on many DMR radios.</li>
+<li><strong>You want to try the newest experiments,</strong> such as TETRA receive: NXDN-P25-DM32 or OpenDMR. For satellites and SSTV: WaveX, OpenDMR or NXDN-P25-DM32. To receive only: sm00Z, in a firmware you build (experimental).</li>
+<li><strong>You use WIRES-X rooms:</strong> WaveX, NXDN-P25-DM32 or N2UGS Firmware.</li>
+<li><strong>You want what Baofeng supports:</strong> stay with its firmware.</li>
+</ul>
+<h2 id="same">What they share</h2>
+<p>These projects build on each other. sm00Z is a fork of N2UGS Firmware, which grew from RadioFoundry, Open25-DM32, NXDN-P25-DM32 and RadioWorks. The <a href="../credits/">credits</a> name them all.</p>
+<h2 id="before">Before you change firmware</h2>
+<p>The free ones are made by volunteers and come without a warranty. Make a full backup of the radio first. With one from <strong>Recovery</strong> you can always go back to exactly what you had.</p>
+<p>Found a mistake in this table? Then the project's own page is right.</p>
+
+<h2 id="faq">Questions</h2><div class="faq-list"><details class="faq-item" open><summary>Which one is for listening only?</summary><p>sm00Z. Every way to transmit is left out of it. The others are made to transmit; WaveX also offers a listen-only build.</p></details><details class="faq-item"><summary>Which one should I use to talk?</summary><p>Any of the others, with the license your area requires. N2UGS's firmware is the closest to sm00Z: sm00Z is made from it.</p></details><details class="faq-item"><summary>Which ones receive P25 trunked systems?</summary><p>sm00Z, N2UGS, RadioFoundry, NXDN-P25-DM32, OpenDMR, WaveX and RadioWorks list P25 Phase 1. sm00Z, N2UGS, RadioFoundry, NXDN-P25-DM32 and RadioWorks also list Phase 2. Baofeng's firmware has no P25.</p></details><details class="faq-item"><summary>Can I switch between them?</summary><p>Yes. Make a full backup first. Each one keeps channels its own way, so expect to program the radio again with that project's software.</p></details></div>
+<h2 id="related">Related guides</h2><div class="cards"><a class="card guide-card" href="../guides/how-to-flash-dm-32uv/"><h3>How to flash the DM-32UV</h3><p class="small muted">Install the listen-only sm00Z firmware on a Baofeng DM-32UV: back up, install and check it over the USB programming cable, with a picture of each step.</p></a><a class="card guide-card" href="../guides/dm-32uv-p25-dmr-trunking/"><h3>P25 and DMR trunking</h3><p class="small muted">Listen to P25 trunked systems on VHF and UHF, DMR Tier III, Connect Plus and Capacity Plus with a Baofeng DM-32UV: control channels, sites, priorities, lockouts, patches and zone following.</p></a><a class="card guide-card" href="../changelog/"><h3>Changelog</h3><p class="small muted">What changed in each release of the sm00Z firmware and sm00Z CPS for the Baofeng DM-32UV, newest first.</p></a></div>
+</article>
+<nav class="doc-toc" aria-label="On this page"><p class="eyebrow">On this page</p><ul><li class="l2"><a href="#table">Side by side</a></li><li class="l2"><a href="#terms">Software and license</a></li><li class="l2"><a href="#software">Programming software without a firmware</a></li><li class="l2"><a href="#choose">Which one fits</a></li><li class="l2"><a href="#same">What they share</a></li><li class="l2"><a href="#before">Before you change firmware</a></li><li class="l2"><a href="#faq">Questions</a></li></ul></nav>
+</div>
+</main>
+<footer class="site-footer">
+	<div class="wrap footer-row">
+		<p class="footer-links"><a href="../guides/">Guides</a> · <a href="../guides/sm00z-manual/">sm00Z Manual</a> · <a href="../guides/how-to-flash-dm-32uv/">How to flash</a> · <a href="../guides/dm-32uv-troubleshooting/">Troubleshooting</a> · <a href="../compare/">Compare firmware</a> · <a href="../changelog/">Changelog</a> · <a href="../credits/">Credits</a></p>
+		<p class="footer-brand">sm00Z · made by the sm00Z Project for the DM-32UV</p>
+		<p>A fork of N2UGS CPS and N2UGS Firmware, built on RadioFoundry, Open25, NXDN-P25-DM32 and RadioWorks. GPL-3.0-or-later. Not affiliated with Baofeng.</p>
+		<p class="build-stamp">sm00Z CPS v3.8.0 · sm00Z Firmware 2026.12.31-cp29-sm00Z-v3.8.0 · <time datetime="2026-12-31T08:53Z">2026-12-31 08:53 UTC</time></p>
+	</div>
+</footer>
+<script type="module" src="../static/js/site.js?v=fc5372e67e"></script>
+
+</body>
+</html>

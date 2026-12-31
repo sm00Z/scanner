@@ -1,0 +1,135 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#162735" media="(prefers-color-scheme: dark)">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Program the Baofeng DM-32UV with sm00Z CPS</title>
+<meta name="description" content="Program a Baofeng DM-32UV running sm00Z: channels, zones, talkgroups, priorities, scan lists, trunked systems, settings, recordings and the RadioReference import.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="sm00Z CPS">
+<meta property="og:title" content="How to Program the Baofeng DM-32UV with sm00Z CPS">
+<meta property="og:description" content="Program a Baofeng DM-32UV running sm00Z: channels, zones, talkgroups, priorities, scan lists, trunked systems, settings, recordings and the RadioReference import.">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="../../static/img/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="The sm00Z Project">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"How to program the DM-32UV with sm00Z CPS","description":"Program a Baofeng DM-32UV running sm00Z: channels, zones, talkgroups, priorities, scan lists, trunked systems, settings, recordings and the RadioReference import.","inLanguage":"en","dateModified":"2026-12-31","author":{"@type":"Organization","name":"The sm00Z Project"},"about":[{"@type":"Thing","name":"Baofeng DM-32UV"}],"isBasedOn":{"@type":"CreativeWork","name":"N2UGS CPS guides","author":{"@type":"Person","name":"N2UGS"},"url":"https://github.com/einsteine77/n2ugs-cps"},"proficiencyLevel":"Beginner"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need Windows?","acceptedAnswer":{"@type":"Answer","text":"No. The editor runs in Chrome or Edge on Windows, macOS, Linux and ChromeOS. There is also a Windows program and an Android app."}},{"@type":"Question","name":"Which languages does it have?","acceptedAnswer":{"@type":"Answer","text":"Twelve: English, Spanish, German, Greek, Filipino, French, Italian, Malay, Polish, Portuguese, Russian and Serbian. The radio's own menus are in English or Spanish."}},{"@type":"Question","name":"Can I import channels from CHIRP or a spreadsheet?","acceptedAnswer":{"@type":"Answer","text":"Yes. The editor opens CSV files, CHIRP CSV and qdmr YAML, and saves CSV and YAML too. A qdmr file holds FM and DMR channels only. sm00Z never transmits, whatever an imported channel says."}},{"@type":"Question","name":"Can I keep my codeplug as a file?","acceptedAnswer":{"@type":"Answer","text":"Yes. Open and save .bin files. The editor page also offers a .zip that works offline, for files only: it can't reach a radio."}},{"@type":"Question","name":"Can it program the stock firmware?","acceptedAnswer":{"@type":"Answer","text":"It is made for sm00Z. When you install sm00Z over Baofeng's firmware, the flasher brings your channels over."}}]}]}</script>
+<style>
+.page-guide .doc-layout > * { min-width: 0; }
+.page-guide .prose img { image-rendering: auto; max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); }
+.page-guide figure { margin: var(--space-4) 0 var(--space-5); }
+.page-guide figcaption { font-size: var(--text-sm); color: var(--muted); margin-top: var(--space-2); }
+.page-guide .prose table { width: 100%; border-collapse: collapse; margin: var(--space-4) 0; display: block; overflow-x: auto; }
+.page-guide .prose th, .page-guide .prose td { border: 1px solid var(--border); padding: 0.5rem 0.65rem; text-align: left; vertical-align: top; }
+.page-guide .prose thead th { background: var(--surface-2, var(--code-bg)); position: sticky; top: 0; }
+.page-guide .prose tr.us td { background: var(--accent-soft); }
+.page-guide .byline { font-size: var(--text-sm); color: var(--muted); margin: var(--space-2) 0 var(--space-4); }
+.page-guide .tldr { background: var(--accent-soft); border-left: 4px solid var(--accent); border-radius: var(--radius-sm); padding: var(--space-3) var(--space-4); margin: var(--space-4) 0; }
+.page-guide .tldr > :last-child { margin-bottom: 0; }
+.page-guide .guide-card { text-decoration: none; color: inherit; display: block; }
+.page-guide .guide-card:hover { border-color: var(--accent); }
+.page-guide .doc-side .eyebrow { margin-top: var(--space-4); }
+.page-guide .doc-side .eyebrow:first-child { margin-top: 0; }
+@media (max-width: 760px) { .page-guide .doc-side { display: none; } }
+.page-guide kbd { font: inherit; font-size: 0.85em; padding: 0.05em 0.4em; border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 4px; background: var(--code-bg); }
+.page-guide ol.steps-big > li { margin-bottom: var(--space-3); }
+</style>
+<meta name="generator" content="sm00Z CPS">
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../static/img/icon-96.png?v=7f5766d775" type="image/png" sizes="96x96">
+<link rel="icon" href="../../static/img/icon-192.png?v=e6d9700343" type="image/png" sizes="192x192">
+<link rel="icon" href="../../static/img/icon.svg?v=a8621be164" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../static/img/apple-touch-icon.png?v=d048d043d7">
+<link rel="stylesheet" href="../../static/css/tokens.css?v=4e00799cba">
+<link rel="stylesheet" href="../../static/css/site.css?v=7af72269ba">
+<link rel="stylesheet" href="../../static/css/station.css?v=f4a482e87e">
+<link rel="stylesheet" href="../../static/css/look.css?v=4acf0f7acf">
+<script>try{var t=localStorage.getItem("rfoundry-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+</head>
+<body class="page-guide" data-root="../../" data-home="../../" data-gl-more="More">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+	<div class="wrap header-row">
+		<a class="brand" href="../../index.html" aria-label="sm00Z CPS"><svg class="brand-mark" viewBox="0 0 120 120" width="40" height="40" aria-hidden="true"><path class="bm-band" d="M20 64V56a40 40 0 0 1 80 0v8"/><path class="bm-aerial" d="M80 34V17" transform="rotate(14 80 34)"/><rect class="bm-body" x="27" y="30" width="66" height="84" rx="16"/><rect class="bm-face" x="35" y="38" width="50" height="34" rx="9"/><circle class="bm-ink" cx="50" cy="51" r="5"/><circle class="bm-ink" cx="70" cy="51" r="5"/><path class="bm-smile" d="M51 60q9 8 18 0"/><path class="bm-lines" d="M44 79H76M47 84.5H73"/><path class="bm-face" d="M38 90h12v6H38zM54 90h12v6H54zM70 90h12v6H70zM38 99h12v6H38zM54 99h12v6H54z"/><path class="bm-hi" d="M70 99h12v6H70z"/><rect class="bm-ink" x="11" y="54" width="18" height="30" rx="9"/><rect class="bm-ink" x="91" y="54" width="18" height="30" rx="9"/></svg><span class="brand-word"><span class="brand-call">sm00Z</span><span class="brand-prod">CPS</span></span></a>
+		<div class="header-tools">
+			<button class="theme-toggle" type="button" aria-label="Switch light and dark" title="Switch light and dark">◐</button>
+			<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+		</div>
+		<nav id="site-nav" class="site-nav" aria-label="Main">
+			<a href="../../index.html">Home</a><a href="../../flash/index.html">Flasher</a><a href="../../codeplug/index.html">Codeplug editor</a><a class="nav-guides" aria-current="page" href="../../guides/">Guides</a><a class="nav-new" data-whatsnew href="../../index.html#whats-new">What's new</a>
+		</nav>
+	</div>
+</header>
+<main id="main">
+<div class="wrap doc-layout">
+<nav class="doc-side" aria-label="Guides"><p class="eyebrow">Guides</p><ul><li><a href="../../guides/">All guides</a></li><li><a href="../../guides/sm00z-manual/">sm00Z Manual</a></li><li><a href="../../guides/sm00z-upgrade/">Install and update</a></li><li><a href="../../guides/sm00z-guide/">Using sm00Z</a></li><li><a href="../../guides/sm00z-features/">Every feature</a></li><li><a href="../../guides/how-to-flash-dm-32uv/">How to flash the DM-32UV</a></li><li><a href="../../guides/program-dm-32uv-cps/" aria-current="page">Program it with the free CPS</a></li><li><a href="../../guides/dm-32uv-p25-dmr-trunking/">P25 and DMR trunking</a></li><li><a href="../../guides/dm-32uv-aprs-map/">APRS and the APRS Map</a></li><li><a href="../../guides/dm-32uv-fire-tones-mdc1200/">Fire tones and MDC-1200</a></li><li><a href="../../guides/dm-32uv-troubleshooting/">Troubleshooting and recovery</a></li><li><a href="../../guides/dm-32-vs-dm-32uv-vs-uv-32/">DM-32 vs DM-32UV vs UV-32</a></li></ul><p class="eyebrow">More</p><ul><li><a href="../../compare/">Firmware compared</a></li><li><a href="../../changelog/">Changelog</a></li><li><a href="../../credits/">Credits</a></li></ul><p class="eyebrow">Tools</p><ul><li><a href="../../flash/">Flasher</a></li><li><a href="../../codeplug/">Codeplug editor</a></li></ul></nav>
+<article class="prose">
+<p class="small muted"><a href="../../">Home</a> › <a href="../../guides/">Guides</a> › Program the DM-32UV</p>
+<h1>How to program the DM-32UV with sm00Z CPS</h1>
+<p class="byline">From <a href="https://github.com/einsteine77/n2ugs-cps">N2UGS's guide</a>, changed for sm00Z by the sm00Z Project · Updated <time datetime="2026-12-31">December 31, 2026</time> · 8 min read</p>
+<p class="lead">sm00Z CPS is a free codeplug editor. A codeplug is everything you program into the radio: channels, zones, talkgroups and systems. The editor reads it from the radio, changes it, and writes it back, or works on files. Your codeplug stays on your computer.</p>
+<div class="tldr"><p><strong>Short version:</strong> open the <a href="../../codeplug/">codeplug editor</a> → <strong>Read from Radio</strong> → change what you want → look at <strong>Problems</strong> → save a file → <strong>Write to Radio</strong>.</p></div>
+<figure><img src="../../static/img/guides/editor-dark.webp" width="1280" height="800" alt="The sm00Z codeplug editor with the Channels page open" loading="lazy" decoding="async"><figcaption>The editor. Every mode has its own color.</figcaption></figure>
+<h2 id="read">1. Read from Radio</h2>
+<p>Connect the cable, turn the radio on and open the <a href="../../codeplug/">editor</a>. Select <strong>Read from Radio</strong> and pick the cable's port if a list opens. Always read first, so changes made on the radio aren't lost. Then save the file: it is your copy.</p>
+<h2 id="tabs">2. Find your way around</h2>
+<table><thead><tr><th>Group</th><th>What it holds</th></tr></thead><tbody>
+<tr><td>Radio</td><td>The radio's settings in nine pages: Sound, Display, Buttons &amp; keys, Listening, Alerts, Scanning, Power, Location &amp; clock, Start screen &amp; name</td></tr>
+<tr><td>Memory</td><td>Channels, zones and scan lists</td></tr>
+<tr><td>Talk groups</td><td>Talkgroups, contacts, RX group lists, ID ranges, MDC units, the DMR ID database and fire tones</td></tr>
+<tr><td>Trunking</td><td>Trunked systems with their sites and control channels, the talk groups a channel follows, and priorities</td></tr>
+<tr><td>APRS</td><td>What the radio does with APRS, and the street map you build and write to it</td></tr>
+<tr><td>Calls</td><td>Recordings and the call log from the radio, and what it records</td></tr>
+<tr><td>Check</td><td>Problems: everything that isn't right, found before you write. Room: how full the codeplug is</td></tr>
+</tbody></table>
+<p>For fire tone departments see <a href="../../guides/dm-32uv-fire-tones-mdc1200/">Fire tones and MDC-1200</a>.</p>
+<h2 id="channels">3. Add or edit a channel</h2>
+<p>Open a channel to set its frequency, mode, tone or talkgroup. For FM, enter a CTCSS tone such as <code>88.5</code> or a DCS code such as <code>D023N</code>. There are no power or PTT fields: sm00Z never transmits. TX MHz on a DMR channel only tells the radio that it is a repeater.</p>
+<figure><img src="../../static/img/guides/channel-dialog.webp" width="1280" height="800" alt="The channel form" loading="lazy" decoding="async"><figcaption>The channel form shows only the fields of the chosen mode.</figcaption></figure>
+<h2 id="import">4. Import instead of typing</h2>
+<ul>
+<li><strong>RadioReference:</strong> copy a page and paste it. The editor adds the talkgroups, or a whole P25 trunked system with its sites, control channels and a zone for each heading. A DMR trunked system (Tier III, Connect Plus, or Capacity Plus of one site) comes in one site at a time.</li>
+<li><strong>Files:</strong> CHIRP CSV adds its channels. A CSV table of this editor asks before it removes entries that aren't in it. A qdmr YAML file replaces your channels, zones, contacts and lists, so save first.</li>
+</ul>
+<h2 id="priorities">5. Set priorities</h2>
+<p>On <strong>Priorities</strong> choose which talkgroups matter most. A Priority 1 call interrupts lower ones. A locked out talkgroup is skipped. See <a href="../../guides/dm-32uv-p25-dmr-trunking/">P25 and DMR trunking</a>.</p>
+<h2 id="settings">6. Change the radio's settings</h2>
+<p>Most settings start as <strong>Radio's own</strong> or <strong>Not set</strong>: the radio keeps what is set on it. Choose a value and the radio takes it when you write. You can still change it on the radio. The next write that changes any of these settings sets all the values chosen here again.</p>
+<h2 id="problems">7. Check, save and write</h2>
+<ol class="steps-big">
+<li>Open <strong>Problems</strong>. It lists what won't work, such as a trunked system without a control channel or a tone that isn't valid.</li>
+<li>Save a .bin file.</li>
+<li>Select <strong>Write to Radio</strong>, and again in the summary that opens. The radio uses the new codeplug at once, without a restart.</li>
+</ol>
+<p>The radio keeps the old codeplug until the new one is complete, so a pulled cable does no harm.</p>
+<h2 id="recordings">8. Listen to the recordings</h2>
+<p>sm00Z records the P25 and DMR calls it plays, and the FM and AM channels you choose (experimental). On <strong>Recordings</strong> the editor reads them from the radio, plays them, and saves them as WAV files. It can save the call log as well. <strong>What to record</strong> chooses the talkgroups when the radio is set to Manual.</p>
+<h2 id="limits">How much fits</h2>
+<p>4,000 channels, 500 zones and 10,000 contacts. The <strong>Room</strong> page shows what is used.</p>
+<h2 id="offline">Use it offline</h2>
+<p>The Windows program and the Android app work without a connection. In Chrome or Edge, install the site as an app from the address bar.</p>
+<figure><img src="../../static/img/guides/editor-light.webp" width="1280" height="800" alt="The sm00Z codeplug editor in its light theme" loading="lazy" decoding="async"><figcaption>The ◐ button switches between dark and light.</figcaption></figure>
+
+<h2 id="faq">Questions</h2><div class="faq-list"><details class="faq-item" open><summary>Do I need Windows?</summary><p>No. The editor runs in Chrome or Edge on Windows, macOS, Linux and ChromeOS. There is also a Windows program and an Android app.</p></details><details class="faq-item"><summary>Which languages does it have?</summary><p>Twelve: English, Spanish, German, Greek, Filipino, French, Italian, Malay, Polish, Portuguese, Russian and Serbian. The radio's own menus are in English or Spanish.</p></details><details class="faq-item"><summary>Can I import channels from CHIRP or a spreadsheet?</summary><p>Yes. The editor opens CSV files, CHIRP CSV and qdmr YAML, and saves CSV and YAML too. A qdmr file holds FM and DMR channels only. sm00Z never transmits, whatever an imported channel says.</p></details><details class="faq-item"><summary>Can I keep my codeplug as a file?</summary><p>Yes. Open and save .bin files. The editor page also offers a .zip that works offline, for files only: it can't reach a radio.</p></details><details class="faq-item"><summary>Can it program the stock firmware?</summary><p>It is made for sm00Z. When you install sm00Z over Baofeng's firmware, the flasher brings your channels over.</p></details></div>
+<h2 id="related">Related guides</h2><div class="cards"><a class="card guide-card" href="../../guides/how-to-flash-dm-32uv/"><h3>How to flash the DM-32UV</h3><p class="small muted">Install the listen-only sm00Z firmware on a Baofeng DM-32UV: back up, install and check it over the USB programming cable, with a picture of each step.</p></a><a class="card guide-card" href="../../guides/dm-32uv-p25-dmr-trunking/"><h3>P25 and DMR trunking</h3><p class="small muted">Listen to P25 trunked systems on VHF and UHF, DMR Tier III, Connect Plus and Capacity Plus with a Baofeng DM-32UV: control channels, sites, priorities, lockouts, patches and zone following.</p></a><a class="card guide-card" href="../../guides/dm-32uv-aprs-map/"><h3>APRS and the APRS Map</h3><p class="small muted">A street map on your Baofeng DM-32UV with every APRS station you hear. Build it from OpenStreetMap in the free editor and write it to the radio.</p></a></div>
+</article>
+<nav class="doc-toc" aria-label="On this page"><p class="eyebrow">On this page</p><ul><li class="l2"><a href="#read">1. Read from Radio</a></li><li class="l2"><a href="#tabs">2. Find your way around</a></li><li class="l2"><a href="#channels">3. Add or edit a channel</a></li><li class="l2"><a href="#import">4. Import instead of typing</a></li><li class="l2"><a href="#priorities">5. Set priorities</a></li><li class="l2"><a href="#settings">6. Change the radio's settings</a></li><li class="l2"><a href="#problems">7. Check, save and write</a></li><li class="l2"><a href="#recordings">8. Listen to the recordings</a></li><li class="l2"><a href="#limits">How much fits</a></li><li class="l2"><a href="#offline">Use it offline</a></li><li class="l2"><a href="#faq">Questions</a></li></ul></nav>
+</div>
+</main>
+<footer class="site-footer">
+	<div class="wrap footer-row">
+		<p class="footer-links"><a href="../../guides/">Guides</a> · <a href="../../guides/sm00z-manual/">sm00Z Manual</a> · <a href="../../guides/how-to-flash-dm-32uv/">How to flash</a> · <a href="../../guides/dm-32uv-troubleshooting/">Troubleshooting</a> · <a href="../../compare/">Compare firmware</a> · <a href="../../changelog/">Changelog</a> · <a href="../../credits/">Credits</a></p>
+		<p class="footer-brand">sm00Z · made by the sm00Z Project for the DM-32UV</p>
+		<p>A fork of N2UGS CPS and N2UGS Firmware, built on RadioFoundry, Open25, NXDN-P25-DM32 and RadioWorks. GPL-3.0-or-later. Not affiliated with Baofeng.</p>
+		<p class="build-stamp">sm00Z CPS v3.8.0 · sm00Z Firmware 2026.12.31-cp29-sm00Z-v3.8.0 · <time datetime="2026-12-31T08:53Z">2026-12-31 08:53 UTC</time></p>
+	</div>
+</footer>
+<script type="module" src="../../static/js/site.js?v=fc5372e67e"></script>
+
+</body>
+</html>

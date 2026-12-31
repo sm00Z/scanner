@@ -1,0 +1,68 @@
+sm00Z CPS and sm00Z Rescue: the codeplug editor, flasher and recovery program for the Baofeng DM-32UV
+
+Copyright (c) 2026 The sm00Z Authors, and the authors below for their work.
+As a whole they are under the GNU General Public License, version 3 or later (LICENSE), because parts of them are.
+Most files are under the MIT License and stay so; each file's header names its license. The texts are in LICENSES/ and,
+for the firmware, in firmware/LICENSES/. There is no warranty.
+
+THE EDITOR, FLASHER AND SITE
+
+RadioFoundry, by The RadioFoundry Authors
+  The web flasher, the codeplug editor and the site they came from. MIT. https://github.com/radiofoundry/radiofoundry
+
+DM32 Web CPS & Flasher (the Open25-DM32 site), by lyra XE1POC
+  DM-32UV only, the firmware on the site itself, P25 and NXDN. MIT (static/js/codeplug/mode_m17.js:
+  GPL-3.0-or-later). https://github.com/donttellmeimcute/dm32-web-cps-flasher
+
+RadioWorks, by W2WFP
+  Scan lists, personalities, talk groups and folders, the RadioReference importer, key assignment, display styles, audio.
+  MIT. https://github.com/w2wfp/radioworks
+
+N2UGS CPS, by N2UGS
+  The program sm00Z CPS was forked from: its design, Connect Plus, MDC-1200, the APRS map, the Windows program. MIT.
+  https://github.com/einsteine77/n2ugs-cps
+
+WaveX, by the WaveX authors (uv32-wavex)
+  The look of the WaveX display style, drawn with other code. GPL-3.0. https://github.com/uv32-wavex/wavex-dm32
+
+mbelib, by the mbelib author
+  The P25 voice decoder that plays recordings (static/js/codeplug/imbe.js) is based on it. ISC (LICENSES/ISC-mbelib.txt).
+  https://github.com/szechyjs/mbelib
+
+The sm00Z Authors
+  The listen-only editor, priorities, recordings and the call log, zone following, the larger codeplug and its store, the
+  radio's settings by page, Recovery and sm00Z Rescue, the Android app's pages, new texts, translations and pictures.
+  MIT or GPL-3.0-or-later, as each file says.
+
+Fonts: Figtree, Geist (Cyrillic) and Roboto (Greek). SIL Open Font License 1.1 (static/fonts/OFL-*.txt).
+
+Electron and Chromium, in the Windows programs
+  MIT, BSD and others: LICENSE.electron.txt and LICENSES.chromium.html beside the program.
+
+GCC 14.2.0, GNU Binutils 2.42 and newlib 4.4.0, in the Windows program (resources/builder)
+  The compiler behind Build your own firmware, built for C-SKY by the firmware's tools/build-csky-toolchain.sh, unchanged.
+  GCC and Binutils: GPL-3.0-or-later (GCC's own library with the GCC Runtime Library Exception 3.1); newlib: BSD and
+  other permissive licenses. https://gcc.gnu.org, https://www.gnu.org/software/binutils, https://sourceware.org/newlib
+  The compiler's source is in the release too (sm00Z-Compiler-Sources-3.8.0.tar).
+  The firmware's source, from which the builder works, is the sm00Z source of the same version. GPL-3.0-or-later.
+
+Map data: (c) OpenStreetMap contributors, Open Database License, https://www.openstreetmap.org/copyright
+  The maps you build for the radio, and the map in the pictures.
+
+THE FIRMWARE FILES (firmware/dm32/)
+
+sm00Z firmware (sm00z-dm32-scanner-*.bin), by The sm00Z Authors
+  N2UGS Firmware changed into a receive-only scanner. GPL-3.0-or-later as a whole. Its corresponding source comes with
+  each sm00Z release, where its own NOTICE names everyone whose work is in it.
+
+data/releases.json names the file's version and SHA-256. sm00Z is the only firmware the flasher offers. Any other file is one the user picks.
+downloads/n2ugs-flash-tool.zip is N2UGS's flash tool: RadioFoundry's command-line tool (MIT), renamed, with its
+reports to RadioFoundry turned off.
+
+NOT INCLUDED
+  No AMBE codec (DVSI), no Baofeng firmware and no key is part of this. The flasher reads the codec from the user's own
+  radio, or from a stock file the user picks, and puts it in place on the user's computer.
+
+NAMES
+  sm00Z is not affiliated with or endorsed by Baofeng, Motorola Solutions, DVSI, RadioReference, or any project named
+  above. Their names are used only to say what sm00Z works with or comes from.

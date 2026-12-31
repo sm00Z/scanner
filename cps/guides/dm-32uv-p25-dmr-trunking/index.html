@@ -1,0 +1,150 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#162735" media="(prefers-color-scheme: dark)">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P25 and DMR Trunking on the Baofeng DM-32UV with sm00Z</title>
+<meta name="description" content="Listen to P25 trunked systems on VHF and UHF, DMR Tier III, Connect Plus and Capacity Plus with a Baofeng DM-32UV: control channels, sites, priorities, lockouts, patches and zone following.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="sm00Z CPS">
+<meta property="og:title" content="P25 and DMR Trunking on the Baofeng DM-32UV with sm00Z">
+<meta property="og:description" content="Listen to P25 trunked systems on VHF and UHF, DMR Tier III, Connect Plus and Capacity Plus with a Baofeng DM-32UV: control channels, sites, priorities, lockouts, patches and zone following.">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="../../static/img/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="The sm00Z Project">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"P25 and DMR trunking on the DM-32UV","description":"Listen to P25 trunked systems on VHF and UHF, DMR Tier III, Connect Plus and Capacity Plus with a Baofeng DM-32UV: control channels, sites, priorities, lockouts, patches and zone following.","inLanguage":"en","dateModified":"2026-12-31","author":{"@type":"Organization","name":"The sm00Z Project"},"about":[{"@type":"Thing","name":"Baofeng DM-32UV"}],"isBasedOn":{"@type":"CreativeWork","name":"N2UGS CPS guides","author":{"@type":"Person","name":"N2UGS"},"url":"https://github.com/einsteine77/n2ugs-cps"},"proficiencyLevel":"Intermediate"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the DM-32UV do P25 trunking?","acceptedAnswer":{"@type":"Answer","text":"With sm00Z, yes: it follows P25 trunked systems on VHF and UHF. Baofeng's own firmware has no P25."}},{"@type":"Question","name":"Can it follow 700 or 800 MHz systems?","acceptedAnswer":{"@type":"Answer","text":"700 and 800 MHz are experimental. Turn on RX past bands (Settings > Advanced), and the radio tunes 761 to 824 and 849 to 869 MHz. It isn't made for these bands, so reception may be weak. No real system has been confirmed yet."}},{"@type":"Question","name":"Does it follow P25 Phase 2?","acceptedAnswer":{"@type":"Answer","text":"Yes, since v3.7.0, on systems whose control channel is Phase 1. It is experimental, and needs a better signal than Phase 1."}},{"@type":"Question","name":"Is Connect Plus supported?","acceptedAnswer":{"@type":"Answer","text":"Yes, listening only, from its control channel. So are DMR Tier III and Motorola Capacity Plus of one site (experimental). Linked Capacity Plus and Hytera XPT are not."}},{"@type":"Question","name":"Does the radio register on the system?","acceptedAnswer":{"@type":"Answer","text":"No. sm00Z never transmits, so the system doesn't know it is there. A talkgroup that no registered radio on a site needs may not be sent from that site."}},{"@type":"Question","name":"Can it hear encrypted calls?","acceptedAnswer":{"@type":"Answer","text":"No. sm00Z has no decryption."}}]}]}</script>
+<style>
+.page-guide .doc-layout > * { min-width: 0; }
+.page-guide .prose img { image-rendering: auto; max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); }
+.page-guide figure { margin: var(--space-4) 0 var(--space-5); }
+.page-guide figcaption { font-size: var(--text-sm); color: var(--muted); margin-top: var(--space-2); }
+.page-guide .prose table { width: 100%; border-collapse: collapse; margin: var(--space-4) 0; display: block; overflow-x: auto; }
+.page-guide .prose th, .page-guide .prose td { border: 1px solid var(--border); padding: 0.5rem 0.65rem; text-align: left; vertical-align: top; }
+.page-guide .prose thead th { background: var(--surface-2, var(--code-bg)); position: sticky; top: 0; }
+.page-guide .prose tr.us td { background: var(--accent-soft); }
+.page-guide .byline { font-size: var(--text-sm); color: var(--muted); margin: var(--space-2) 0 var(--space-4); }
+.page-guide .tldr { background: var(--accent-soft); border-left: 4px solid var(--accent); border-radius: var(--radius-sm); padding: var(--space-3) var(--space-4); margin: var(--space-4) 0; }
+.page-guide .tldr > :last-child { margin-bottom: 0; }
+.page-guide .guide-card { text-decoration: none; color: inherit; display: block; }
+.page-guide .guide-card:hover { border-color: var(--accent); }
+.page-guide .doc-side .eyebrow { margin-top: var(--space-4); }
+.page-guide .doc-side .eyebrow:first-child { margin-top: 0; }
+@media (max-width: 760px) { .page-guide .doc-side { display: none; } }
+.page-guide kbd { font: inherit; font-size: 0.85em; padding: 0.05em 0.4em; border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 4px; background: var(--code-bg); }
+.page-guide ol.steps-big > li { margin-bottom: var(--space-3); }
+</style>
+<meta name="generator" content="sm00Z CPS">
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../static/img/icon-96.png?v=7f5766d775" type="image/png" sizes="96x96">
+<link rel="icon" href="../../static/img/icon-192.png?v=e6d9700343" type="image/png" sizes="192x192">
+<link rel="icon" href="../../static/img/icon.svg?v=a8621be164" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../static/img/apple-touch-icon.png?v=d048d043d7">
+<link rel="stylesheet" href="../../static/css/tokens.css?v=4e00799cba">
+<link rel="stylesheet" href="../../static/css/site.css?v=7af72269ba">
+<link rel="stylesheet" href="../../static/css/station.css?v=f4a482e87e">
+<link rel="stylesheet" href="../../static/css/look.css?v=4acf0f7acf">
+<script>try{var t=localStorage.getItem("rfoundry-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+</head>
+<body class="page-guide" data-root="../../" data-home="../../" data-gl-more="More">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+	<div class="wrap header-row">
+		<a class="brand" href="../../index.html" aria-label="sm00Z CPS"><svg class="brand-mark" viewBox="0 0 120 120" width="40" height="40" aria-hidden="true"><path class="bm-band" d="M20 64V56a40 40 0 0 1 80 0v8"/><path class="bm-aerial" d="M80 34V17" transform="rotate(14 80 34)"/><rect class="bm-body" x="27" y="30" width="66" height="84" rx="16"/><rect class="bm-face" x="35" y="38" width="50" height="34" rx="9"/><circle class="bm-ink" cx="50" cy="51" r="5"/><circle class="bm-ink" cx="70" cy="51" r="5"/><path class="bm-smile" d="M51 60q9 8 18 0"/><path class="bm-lines" d="M44 79H76M47 84.5H73"/><path class="bm-face" d="M38 90h12v6H38zM54 90h12v6H54zM70 90h12v6H70zM38 99h12v6H38zM54 99h12v6H54z"/><path class="bm-hi" d="M70 99h12v6H70z"/><rect class="bm-ink" x="11" y="54" width="18" height="30" rx="9"/><rect class="bm-ink" x="91" y="54" width="18" height="30" rx="9"/></svg><span class="brand-word"><span class="brand-call">sm00Z</span><span class="brand-prod">CPS</span></span></a>
+		<div class="header-tools">
+			<button class="theme-toggle" type="button" aria-label="Switch light and dark" title="Switch light and dark">◐</button>
+			<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+		</div>
+		<nav id="site-nav" class="site-nav" aria-label="Main">
+			<a href="../../index.html">Home</a><a href="../../flash/index.html">Flasher</a><a href="../../codeplug/index.html">Codeplug editor</a><a class="nav-guides" aria-current="page" href="../../guides/">Guides</a><a class="nav-new" data-whatsnew href="../../index.html#whats-new">What's new</a>
+		</nav>
+	</div>
+</header>
+<main id="main">
+<div class="wrap doc-layout">
+<nav class="doc-side" aria-label="Guides"><p class="eyebrow">Guides</p><ul><li><a href="../../guides/">All guides</a></li><li><a href="../../guides/sm00z-manual/">sm00Z Manual</a></li><li><a href="../../guides/sm00z-upgrade/">Install and update</a></li><li><a href="../../guides/sm00z-guide/">Using sm00Z</a></li><li><a href="../../guides/sm00z-features/">Every feature</a></li><li><a href="../../guides/how-to-flash-dm-32uv/">How to flash the DM-32UV</a></li><li><a href="../../guides/program-dm-32uv-cps/">Program it with the free CPS</a></li><li><a href="../../guides/dm-32uv-p25-dmr-trunking/" aria-current="page">P25 and DMR trunking</a></li><li><a href="../../guides/dm-32uv-aprs-map/">APRS and the APRS Map</a></li><li><a href="../../guides/dm-32uv-fire-tones-mdc1200/">Fire tones and MDC-1200</a></li><li><a href="../../guides/dm-32uv-troubleshooting/">Troubleshooting and recovery</a></li><li><a href="../../guides/dm-32-vs-dm-32uv-vs-uv-32/">DM-32 vs DM-32UV vs UV-32</a></li></ul><p class="eyebrow">More</p><ul><li><a href="../../compare/">Firmware compared</a></li><li><a href="../../changelog/">Changelog</a></li><li><a href="../../credits/">Credits</a></li></ul><p class="eyebrow">Tools</p><ul><li><a href="../../flash/">Flasher</a></li><li><a href="../../codeplug/">Codeplug editor</a></li></ul></nav>
+<article class="prose">
+<p class="small muted"><a href="../../">Home</a> › <a href="../../guides/">Guides</a> › P25 and DMR trunking</p>
+<h1>P25 and DMR trunking on the DM-32UV</h1>
+<p class="byline">From <a href="https://github.com/einsteine77/n2ugs-cps">N2UGS's guide</a>, changed for sm00Z by the sm00Z Project · Updated <time datetime="2026-12-31">December 31, 2026</time> · 8 min read</p>
+<p class="lead">On a trunked system, calls move between frequencies. sm00Z listens to the control channel, which announces each call, and goes to the frequency where the call is. It never registers or transmits.</p>
+<figure><img src="../../static/img/guides/radio-screens.webp" width="1726" height="492" alt="Five sm00Z screens on the radio" loading="lazy" decoding="async"><figcaption>From left: waiting for a call, a Priority 1 call, the menu, the recordings, and APRS without a map.</figcaption></figure>
+<h2 id="kinds">What it follows</h2>
+<ul>
+<li><strong>P25 Phase 1</strong> on VHF and UHF, with several sites.</li>
+<li><strong>P25 Phase 2</strong> voice on such a system. Experimental.</li>
+<li><strong>DMR Tier III</strong> and <strong>Connect Plus</strong>.</li>
+<li><strong>Motorola Capacity Plus</strong>, one site. Experimental.</li>
+</ul>
+<h2 id="setup">Set up a P25 system in the editor</h2>
+<ol class="steps-big">
+<li><strong>Add the system.</strong> In the <a href="../../codeplug/">editor</a> open <strong>Trunking</strong> and add a P25 system. Or copy its page from RadioReference and import it: that brings the sites, the control channels and the talkgroups.</li>
+<li><strong>Enter the control channels</strong>, in MHz, separated by commas. Up to 250 fit in one system. A system without one can't be used.</li>
+<li><strong>Add the talkgroups</strong> you want to hear, and choose which ones the channel follows.</li>
+<li><strong>Create a trunked channel</strong> that uses the system and put it in a zone.</li>
+<li>Set <strong>priorities</strong> and lockouts.</li>
+<li>Look at <strong>Problems</strong>, then <strong>Write to Radio</strong>.</li>
+</ol>
+<div class="notice info"><p><strong>A big system:</strong> make a zone for each county with that county's sites, and one roaming channel for the whole system. Then the radio's zone can follow you.</p></div>
+<h2 id="home">What Home shows</h2>
+<figure><img src="../../static/img/guides/trunk-screens.webp" width="1384" height="492" alt="Four Home screens on a trunked channel" loading="lazy" decoding="async"><figcaption>Hearing a site, looking for one, no site in range, and a patched call.</figcaption></figure>
+<table><thead><tr><th>You see</th><th>It means</th></tr></thead><tbody>
+<tr><td>SITE and a number</td><td>The radio hears that site's control channel</td></tr>
+<tr><td>FINDING</td><td>It looks for a control channel</td></tr>
+<tr><td>ROAMING</td><td>It looks at other sites</td></tr>
+<tr><td>NO SITE</td><td>None of the channel's sites is heard here</td></tr>
+<tr><td>PATCH and a number</td><td>The call is on a patch that holds one of your Priority 1 talkgroups</td></tr>
+<tr><td>PHASE 1, PHASE 2 (or PH 1, PH 2)</td><td>How the call is sent</td></tr>
+</tbody></table>
+<p>During a call, Home shows the talkgroup, who is talking, the call's priority and the signal.</p>
+<h2 id="strongest">It stays on the strongest site</h2>
+<p>The radio compares the sites when it starts, and looks for a stronger one between calls. It moves only when the other is over 6 dB stronger: twice, or once when the site it has is weak. So it doesn't jump between two alike.</p>
+<h2 id="priorities">Priorities, lockouts and patches</h2>
+<ul>
+<li><strong>Priority 1, 2 and 3:</strong> a Priority 1 call interrupts lower ones and turns the light red.</li>
+<li><strong>Lock out:</strong> the talkgroup is skipped.</li>
+<li><strong>Patches:</strong> when a dispatcher joins talkgroups and one of them is your Priority 1, the radio follows the patch.</li>
+</ul>
+<p>Set them in the editor under <strong>Priorities</strong>, or on the radio in the menu, <kbd>9</kbd> Priority.</p>
+<h2 id="talkgroups">Hear only one talkgroup</h2>
+<p>Hold <kbd>#</kbd> on Home, choose the talkgroup and press <kbd>OK</kbd>. <strong>All talkgroups</strong> brings the rest back. The last row, <strong>Every talk group</strong>, also plays the ones that aren't in the channel's list.</p>
+<h2 id="zone">The zone follows the site</h2>
+<p>The radio can go to the zone whose site it hears. On the radio: <strong>Systems › Zone follow</strong>.</p>
+<table><thead><tr><th>Setting</th><th>What it does</th></tr></thead><tbody>
+<tr><td>Off</td><td>You choose the zone</td></tr>
+<tr><td>Power-on</td><td>Once, a few seconds after it finds the first site</td></tr>
+<tr><td>Driving</td><td>Also later, when it hears another zone's site for 30 seconds</td></tr>
+</tbody></table>
+<p>A zone you pick by hand stays. <strong>Zones › Resume following</strong>, or turning the radio off and on, goes back to automatic.</p>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>Made for VHF and UHF. 700 and 800 MHz are experimental. Turn on RX past bands (Settings › Advanced), and the radio tunes 761 to 824 and 849 to 869 MHz. It isn't made for these bands, so reception may be weak. No real system has been confirmed yet.</li>
+<li>P25 systems with a Phase 2 control channel aren't followed.</li>
+<li>No encrypted calls.</li>
+<li>One call at a time: the radio has one receiver.</li>
+<li>In some places the law limits what you may listen to, or having a scanner in a vehicle. Know your local rules.</li>
+</ul>
+
+<h2 id="faq">Questions</h2><div class="faq-list"><details class="faq-item" open><summary>Does the DM-32UV do P25 trunking?</summary><p>With sm00Z, yes: it follows P25 trunked systems on VHF and UHF. Baofeng's own firmware has no P25.</p></details><details class="faq-item"><summary>Can it follow 700 or 800 MHz systems?</summary><p>700 and 800 MHz are experimental. Turn on RX past bands (Settings > Advanced), and the radio tunes 761 to 824 and 849 to 869 MHz. It isn't made for these bands, so reception may be weak. No real system has been confirmed yet.</p></details><details class="faq-item"><summary>Does it follow P25 Phase 2?</summary><p>Yes, since v3.7.0, on systems whose control channel is Phase 1. It is experimental, and needs a better signal than Phase 1.</p></details><details class="faq-item"><summary>Is Connect Plus supported?</summary><p>Yes, listening only, from its control channel. So are DMR Tier III and Motorola Capacity Plus of one site (experimental). Linked Capacity Plus and Hytera XPT are not.</p></details><details class="faq-item"><summary>Does the radio register on the system?</summary><p>No. sm00Z never transmits, so the system doesn't know it is there. A talkgroup that no registered radio on a site needs may not be sent from that site.</p></details><details class="faq-item"><summary>Can it hear encrypted calls?</summary><p>No. sm00Z has no decryption.</p></details></div>
+<h2 id="related">Related guides</h2><div class="cards"><a class="card guide-card" href="../../guides/how-to-flash-dm-32uv/"><h3>How to flash the DM-32UV</h3><p class="small muted">Install the listen-only sm00Z firmware on a Baofeng DM-32UV: back up, install and check it over the USB programming cable, with a picture of each step.</p></a><a class="card guide-card" href="../../guides/program-dm-32uv-cps/"><h3>Program it with the free CPS</h3><p class="small muted">Program a Baofeng DM-32UV running sm00Z: channels, zones, talkgroups, priorities, scan lists, trunked systems, settings, recordings and the RadioReference import.</p></a><a class="card guide-card" href="../../compare/"><h3>Firmware compared</h3><p class="small muted">sm00Z, N2UGS, RadioFoundry, NXDN-P25-DM32, OpenDMR, WaveX, RadioWorks and Baofeng&#x27;s own firmware for the DM-32UV: transmit, modes, trunking, recording, license and software.</p></a></div>
+</article>
+<nav class="doc-toc" aria-label="On this page"><p class="eyebrow">On this page</p><ul><li class="l2"><a href="#kinds">What it follows</a></li><li class="l2"><a href="#setup">Set up a P25 system in the editor</a></li><li class="l2"><a href="#home">What Home shows</a></li><li class="l2"><a href="#strongest">It stays on the strongest site</a></li><li class="l2"><a href="#priorities">Priorities, lockouts and patches</a></li><li class="l2"><a href="#talkgroups">Hear only one talkgroup</a></li><li class="l2"><a href="#zone">The zone follows the site</a></li><li class="l2"><a href="#limits">Limits</a></li><li class="l2"><a href="#faq">Questions</a></li></ul></nav>
+</div>
+</main>
+<footer class="site-footer">
+	<div class="wrap footer-row">
+		<p class="footer-links"><a href="../../guides/">Guides</a> · <a href="../../guides/sm00z-manual/">sm00Z Manual</a> · <a href="../../guides/how-to-flash-dm-32uv/">How to flash</a> · <a href="../../guides/dm-32uv-troubleshooting/">Troubleshooting</a> · <a href="../../compare/">Compare firmware</a> · <a href="../../changelog/">Changelog</a> · <a href="../../credits/">Credits</a></p>
+		<p class="footer-brand">sm00Z · made by the sm00Z Project for the DM-32UV</p>
+		<p>A fork of N2UGS CPS and N2UGS Firmware, built on RadioFoundry, Open25, NXDN-P25-DM32 and RadioWorks. GPL-3.0-or-later. Not affiliated with Baofeng.</p>
+		<p class="build-stamp">sm00Z CPS v3.8.0 · sm00Z Firmware 2026.12.31-cp29-sm00Z-v3.8.0 · <time datetime="2026-12-31T08:53Z">2026-12-31 08:53 UTC</time></p>
+	</div>
+</footer>
+<script type="module" src="../../static/js/site.js?v=fc5372e67e"></script>
+
+</body>
+</html>

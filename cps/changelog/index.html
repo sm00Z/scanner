@@ -1,0 +1,227 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#162735" media="(prefers-color-scheme: dark)">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changelog · sm00Z for the Baofeng DM-32UV</title>
+<meta name="description" content="What changed in each release of the sm00Z firmware and sm00Z CPS for the Baofeng DM-32UV, newest first.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="sm00Z CPS">
+<meta property="og:title" content="Changelog · sm00Z for the Baofeng DM-32UV">
+<meta property="og:description" content="What changed in each release of the sm00Z firmware and sm00Z CPS for the Baofeng DM-32UV, newest first.">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="../static/img/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="The sm00Z Project">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Changelog","description":"What changed in each release of the sm00Z firmware and sm00Z CPS for the Baofeng DM-32UV, newest first.","inLanguage":"en","dateModified":"2026-12-31","author":{"@type":"Organization","name":"The sm00Z Project"},"about":[{"@type":"Thing","name":"Baofeng DM-32UV"}]}]}</script>
+<style>
+.page-guide .doc-layout > * { min-width: 0; }
+.page-guide .prose img { image-rendering: auto; max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); }
+.page-guide figure { margin: var(--space-4) 0 var(--space-5); }
+.page-guide figcaption { font-size: var(--text-sm); color: var(--muted); margin-top: var(--space-2); }
+.page-guide .prose table { width: 100%; border-collapse: collapse; margin: var(--space-4) 0; display: block; overflow-x: auto; }
+.page-guide .prose th, .page-guide .prose td { border: 1px solid var(--border); padding: 0.5rem 0.65rem; text-align: left; vertical-align: top; }
+.page-guide .prose thead th { background: var(--surface-2, var(--code-bg)); position: sticky; top: 0; }
+.page-guide .prose tr.us td { background: var(--accent-soft); }
+.page-guide .byline { font-size: var(--text-sm); color: var(--muted); margin: var(--space-2) 0 var(--space-4); }
+.page-guide .tldr { background: var(--accent-soft); border-left: 4px solid var(--accent); border-radius: var(--radius-sm); padding: var(--space-3) var(--space-4); margin: var(--space-4) 0; }
+.page-guide .tldr > :last-child { margin-bottom: 0; }
+.page-guide .guide-card { text-decoration: none; color: inherit; display: block; }
+.page-guide .guide-card:hover { border-color: var(--accent); }
+.page-guide .doc-side .eyebrow { margin-top: var(--space-4); }
+.page-guide .doc-side .eyebrow:first-child { margin-top: 0; }
+@media (max-width: 760px) { .page-guide .doc-side { display: none; } }
+.page-guide kbd { font: inherit; font-size: 0.85em; padding: 0.05em 0.4em; border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 4px; background: var(--code-bg); }
+.page-guide ol.steps-big > li { margin-bottom: var(--space-3); }
+</style>
+<meta name="generator" content="sm00Z CPS">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../static/img/icon-96.png?v=7f5766d775" type="image/png" sizes="96x96">
+<link rel="icon" href="../static/img/icon-192.png?v=e6d9700343" type="image/png" sizes="192x192">
+<link rel="icon" href="../static/img/icon.svg?v=a8621be164" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../static/img/apple-touch-icon.png?v=d048d043d7">
+<link rel="stylesheet" href="../static/css/tokens.css?v=4e00799cba">
+<link rel="stylesheet" href="../static/css/site.css?v=7af72269ba">
+<link rel="stylesheet" href="../static/css/station.css?v=f4a482e87e">
+<link rel="stylesheet" href="../static/css/look.css?v=4acf0f7acf">
+<script>try{var t=localStorage.getItem("rfoundry-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+</head>
+<body class="page-guide" data-root="../" data-home="../" data-gl-more="More">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+	<div class="wrap header-row">
+		<a class="brand" href="../index.html" aria-label="sm00Z CPS"><svg class="brand-mark" viewBox="0 0 120 120" width="40" height="40" aria-hidden="true"><path class="bm-band" d="M20 64V56a40 40 0 0 1 80 0v8"/><path class="bm-aerial" d="M80 34V17" transform="rotate(14 80 34)"/><rect class="bm-body" x="27" y="30" width="66" height="84" rx="16"/><rect class="bm-face" x="35" y="38" width="50" height="34" rx="9"/><circle class="bm-ink" cx="50" cy="51" r="5"/><circle class="bm-ink" cx="70" cy="51" r="5"/><path class="bm-smile" d="M51 60q9 8 18 0"/><path class="bm-lines" d="M44 79H76M47 84.5H73"/><path class="bm-face" d="M38 90h12v6H38zM54 90h12v6H54zM70 90h12v6H70zM38 99h12v6H38zM54 99h12v6H54z"/><path class="bm-hi" d="M70 99h12v6H70z"/><rect class="bm-ink" x="11" y="54" width="18" height="30" rx="9"/><rect class="bm-ink" x="91" y="54" width="18" height="30" rx="9"/></svg><span class="brand-word"><span class="brand-call">sm00Z</span><span class="brand-prod">CPS</span></span></a>
+		<div class="header-tools">
+			<button class="theme-toggle" type="button" aria-label="Switch light and dark" title="Switch light and dark">◐</button>
+			<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+		</div>
+		<nav id="site-nav" class="site-nav" aria-label="Main">
+			<a href="../index.html">Home</a><a href="../flash/index.html">Flasher</a><a href="../codeplug/index.html">Codeplug editor</a><a class="nav-guides" aria-current="page" href="../guides/">Guides</a><a class="nav-new" data-whatsnew href="../index.html#whats-new">What's new</a>
+		</nav>
+	</div>
+</header>
+<main id="main">
+<div class="wrap doc-layout">
+<nav class="doc-side" aria-label="Guides"><p class="eyebrow">Guides</p><ul><li><a href="../guides/">All guides</a></li><li><a href="../guides/sm00z-manual/">sm00Z Manual</a></li><li><a href="../guides/sm00z-upgrade/">Install and update</a></li><li><a href="../guides/sm00z-guide/">Using sm00Z</a></li><li><a href="../guides/sm00z-features/">Every feature</a></li><li><a href="../guides/how-to-flash-dm-32uv/">How to flash the DM-32UV</a></li><li><a href="../guides/program-dm-32uv-cps/">Program it with the free CPS</a></li><li><a href="../guides/dm-32uv-p25-dmr-trunking/">P25 and DMR trunking</a></li><li><a href="../guides/dm-32uv-aprs-map/">APRS and the APRS Map</a></li><li><a href="../guides/dm-32uv-fire-tones-mdc1200/">Fire tones and MDC-1200</a></li><li><a href="../guides/dm-32uv-troubleshooting/">Troubleshooting and recovery</a></li><li><a href="../guides/dm-32-vs-dm-32uv-vs-uv-32/">DM-32 vs DM-32UV vs UV-32</a></li></ul><p class="eyebrow">More</p><ul><li><a href="../compare/">Firmware compared</a></li><li><a href="../changelog/" aria-current="page">Changelog</a></li><li><a href="../credits/">Credits</a></li></ul><p class="eyebrow">Tools</p><ul><li><a href="../flash/">Flasher</a></li><li><a href="../codeplug/">Codeplug editor</a></li></ul></nav>
+<article class="prose">
+<p class="small muted"><a href="../">Home</a> › Changelog</p>
+<h1>Changelog</h1>
+<p class="byline">By the sm00Z Project · Updated <time datetime="2026-12-31">December 31, 2026</time></p>
+<p class="lead">What changed in each sm00Z release, newest first. To see your version, on the radio: <kbd>OK</kbd>, <kbd>7</kbd> Settings, <kbd>8</kbd> My radio, <strong>About</strong>.</p>
+<h2 id="v3-8-0">v3.8.0</h2>
+<p class="small muted"><time datetime="2026-12-31">December 31, 2026</time> · Satellites and pictures by radio for a firmware of your own, names that are no longer cut off, and corrected documents.</p>
+<ul>
+<li>Satellites: when the space station and up to 9 others pass over you, a reminder before a pass, and the frequency followed during it. Only in a firmware you build. Experimental.</li>
+<li>SSTV pictures: 10 formats, drawn on the screen as they come in, the last 10 kept on the radio. Only in a firmware you build. Experimental.</li>
+<li>No name or setting is cut in the middle on the radio's screen any more, in English or Spanish, in any display style.</li>
+<li>Fixed: the time of recordings goes on when GPS is lost, and is no longer a day off around midnight.</li>
+<li>Fixed: Record calls set to Priority only kept no P25 Phase 2 call, and Manual looked for the wrong talk groups in them.</li>
+<li>sm00Z CPS: two radio settings are new there. Trunk for NXDN channels follows an NXDN Type-C trunked system (experimental), and Reply window for DMR is how long the radio stays with a call's talkgroup.</li>
+<li>Fixed: on a trunked NXDN channel that wasn't marked RX Only, the radio kept trying to register, which it can't: nothing was ever sent, but it interrupted what it heard.</li>
+<li>sm00Z CPS: opening a CSV table with fewer rows asks whether to keep or remove the other entries. Before, it removed them.</li>
+<li>sm00Z CPS: a codeplug saved for qdmr holds FM and DMR channels only, and says how many others it left out. Before, they were saved wrongly.</li>
+<li>Recovery and sm00Z Rescue also recognize RT Systems and AIOC cables, as the flasher does.</li>
+<li>Flasher and Recovery say when the computer answered the radio too late, instead of blaming the cable. The flasher no longer gives steps for a USB network mode this radio doesn't have.</li>
+<li>The manual, the guides, the comparison and the website were checked line by line against the firmware. Corrected, among others: 700 and 800 MHz (experimental, not impossible), Receive sensitivity, what a startup PIN protects, and what an import replaces.</li>
+<li>The remaining English texts of the CPS and the app are translated.</li>
+</ul>
+<h2 id="v3-7-0">v3.7.0</h2>
+<p class="small muted"><time datetime="2026-12-30">December 30, 2026</time> · The biggest update so far: more to listen to, an alert list, and a firmware you can put together yourself.</p>
+<ul>
+<li>P25 Phase 2 calls on trunked systems are heard, recorded and logged. Experimental.</li>
+<li>System Fusion (YSF) on ham repeaters, both kinds of voice. Motorola Capacity Plus, one site. Both experimental.</li>
+<li>Boats (AIS), aircraft's messages (ACARS) and pagers (POCSAG), each with a page under Tools. Experimental.</li>
+<li>An FM radio page with 20 presets, station names, texts and traffic news.</li>
+<li>Tools › Alerts keeps pages, P25 and DMR emergencies and US weather alerts. Each kind has its own sound, color and time on the screen.</li>
+<li>US weather alerts on the NOAA channels. After the update they are on for watches and warnings: Settings › Alerts. Experimental.</li>
+<li>Pages sent as touch tones, pages in digital voice, channels that stay quiet until their page, and pager tones the radio learns.</li>
+<li>One scan over several zones, P25 trunked channels in a scan, a spectrum page, and Monitor that opens a quiet P25 channel.</li>
+<li>FM and air band channels can be recorded. Off at first. Experimental.</li>
+<li>10-codes, MGRS positions, miles and feet, a red theme for the night, softer key sounds, an APRS frequency of your own.</li>
+<li>A codeplug password for reading, writing or both. It replaces the CPS read PIN.</li>
+<li>A safe start after two crashes in a row, or by holding the lower side key while turning on.</li>
+<li>Build your own firmware: the CPS builds one with only the features you choose.</li>
+<li>sm00Z CPS: search everything, edit with one click, right-click menus, CHIRP files, RadioReference import of DMR trunked systems.</li>
+<li>Fixed: P25 calls announced while the radio is busy, or in packet form with their own channel numbers, are no longer missed.</li>
+<li>Fixed: clear DMR calls are no longer muted as encrypted, and a call on the other time slot is no longer played.</li>
+<li>Fixed: loud voices no longer close the FM squelch, and DCS opens sooner.</li>
+<li>Fixed: the codeplugs of two radios can no longer be mixed, and unsaved work is never replaced without asking.</li>
+<li>The radio's menus are in English and Spanish only. The CPS and the app keep all 12 languages.</li>
+<li>The APRS map follows the Units setting, metric at first. It always showed miles in the North America region.</li>
+<li>Lists from RadioReference and CHIRP bring in every mode the radio receives. AM, D-STAR, M17 and System Fusion channels were left out.</li>
+<li>The US cellular bands can no longer be tuned.</li>
+<li>Settings › Talk &amp; listen is called Listening. The last 16 KB of the recordings' space now hold the list of boats.</li>
+</ul>
+<h2 id="v3-6-10">v3.6.10</h2>
+<p class="small muted"><time datetime="2026-12-27">December 27, 2026</time> · Better reception. The fixes come from RadioFoundry, the project sm00Z is built on.</p>
+<ul>
+<li>FM: on a channel with a tone, long transmissions no longer pull the receiver off frequency.</li>
+<li>DMR: strong signals no longer overload the receiver.</li>
+<li>P25 and NXDN: the start of a weak or disturbed call is found more often.</li>
+<li>P25 trunking: a dropout of up to 3 seconds no longer makes the radio search for the control channel. It was 1 second.</li>
+<li>DMR: a call that follows one cut off in the middle is no longer missed.</li>
+<li>DMR: a channel saved with the wide 25 kHz filter now works, and a disturbed call no longer raises a false emergency alert.</li>
+<li>P25 and NXDN: a channel that did not open at once is tried again every second.</li>
+<li>DMR Tier III: the radio remembers 16 neighbor sites. It was 4.</li>
+<li>RX past bands: the radio refuses what it cannot receive, 628 to 761 MHz and above 880 MHz. From 761 MHz up it hears better.</li>
+<li>Radios with the newer receiver chip: better P25 and NXDN reception. This was not tested on such a radio.</li>
+<li>A setting changed while the radio is very busy is no longer lost.</li>
+<li>sm00Z CPS and the app: What's new shows everything sm00Z can do on a first visit, and what changed after an update.</li>
+</ul>
+<h2 id="v3-6-9">v3.6.9</h2>
+<p class="small muted"><time datetime="2026-12-26">December 26, 2026</time> · The first public version: firmware, sm00Z CPS, sm00Z Rescue and the Android app. Earlier versions were private.</p>
+<ul>
+<li>One version number for everything.</li>
+<li>sm00Z for Android: the CPS, the flasher, Recovery and the recordings on a phone or tablet.</li>
+<li>The CPS, sm00Z Rescue and the app are in 12 languages. The translations were not checked by native speakers.</li>
+<li>A safer first installation: a checked backup is required, and the flasher stops at a radio it doesn't know.</li>
+<li>A guided start for the first channels, and step-by-step help for a radio that won't start.</li>
+<li>The programs can look for a newer version, if you allow it.</li>
+<li>The flasher installs sm00Z. Any other firmware file can be picked by hand.</li>
+<li>Morse is read from beeps too, not only from taps.</li>
+</ul>
+<h2 id="v2-0-3">v2.0.3</h2>
+<p class="small muted"><time datetime="2026-12-24">December 24, 2026</time> · Private test: firmware v2.0.3, sm00Z CPS 2.0.3.</p>
+<ul>
+<li>DMR text messages are received and shown, never answered.</li>
+<li>Callers get names from the DMR ID database and the MDC units page.</li>
+<li>New under Tools, both experimental: Monitor Scan and Morse.</li>
+<li>A startup PIN. French and Italian menus. Memory readings in Diagnostics.</li>
+<li>System Fusion (YSF) and menu rows only a transmitter uses are removed.</li>
+</ul>
+<h2 id="v2-0-2">v2.0.2</h2>
+<p class="small muted"><time datetime="2026-12-24">December 24, 2026</time> · sm00Z CPS 2.0.2, sm00Z Rescue 0.3.0. The firmware is v2.0.1, unchanged.</p>
+<ul>
+<li>Recovery, the full backup and restore, is in the program's menu.</li>
+<li>Each radio has its own backup folder with a name. Older backups can be added.</li>
+<li>The forms offer only what a listen-only radio uses.</li>
+<li>A complete manual under Guides. New texts and pictures on every page.</li>
+<li>The programs no longer send statistics to N2UGS.</li>
+</ul>
+<h2 id="v2-0-1">v2.0.1</h2>
+<p class="small muted"><time datetime="2026-12-24">December 24, 2026</time> · Firmware v2.0.1, sm00Z CPS 2.0.1.</p>
+<ul>
+<li>The radio stays on the strongest P25 site. It compares the sites after power-on, goes back to one it lost for a moment, and looks for a stronger one between calls.</li>
+</ul>
+<h2 id="v2-0">v2.0</h2>
+<p class="small muted"><time datetime="2026-12-23">December 23, 2026</time> · Firmware v2.0, sm00Z CPS 2.0.0, sm00Z Rescue 0.2.0.</p>
+<ul>
+<li>P25 and DMR calls are recorded, about 3½ hours of P25. A call log keeps about 10,000 calls.</li>
+<li>The zone can follow the site you hear. P25 sites are remembered while the radio is off.</li>
+<li>Room for 4,000 channels, 500 zones and 10,000 contacts.</li>
+<li>Nearly every setting can be made in the editor.</li>
+<li>A cable pulled during a codeplug write does no harm: the old codeplug stays in use.</li>
+<li>Move my codeplug brings a v1.2 radio over with one button.</li>
+<li>sm00Z Rescue: a full backup and restore of the radio.</li>
+</ul>
+<h2 id="v1-2">v1.2</h2>
+<p class="small muted"><time datetime="2026-12-20">December 20, 2026</time> · Firmware v1.2, sm00Z CPS 1.2.0.</p>
+<ul>
+<li>The flasher installs sm00Z by default. Other firmware is in a menu and marked as not sm00Z.</li>
+</ul>
+<h2 id="v1-1-1">v1.1.1</h2>
+<p class="small muted"><time datetime="2026-12-20">December 20, 2026</time> · sm00Z CPS 1.1.1. The firmware is v1.1, unchanged.</p>
+<ul>
+<li>The Windows program starts even when its port is taken.</li>
+</ul>
+<h2 id="v1-1">v1.1</h2>
+<p class="small muted"><time datetime="2026-12-20">December 20, 2026</time> · Firmware v1.1, sm00Z CPS 1.1.0.</p>
+<ul>
+<li>Patched calls of Priority 1 talkgroups are followed.</li>
+<li>Home shows the frequency in use on a trunked channel.</li>
+<li>Every talk group can be turned on from the radio.</li>
+<li>Fixes from RadioWorks, RadioFoundry and lyra XE1POC, and faster loading of trunked channels.</li>
+</ul>
+<h2 id="v1-0">v1.0</h2>
+<p class="small muted"><time datetime="2026-12-18">December 18, 2026</time> · Firmware v1.0, sm00Z CPS 1.0.0. The first version.</p>
+<ul>
+<li>Receive only: every way to transmit is left out of the firmware.</li>
+<li>P25 Phase 1 trunking with priorities 1 to 3, lockouts and roaming between sites.</li>
+<li>An editor without transmit settings, with the RadioReference import for P25 systems.</li>
+</ul>
+<h2 id="before">Before sm00Z</h2>
+<p>sm00Z started from N2UGS Firmware cp29. Its earlier history is in <a href="https://github.com/einsteine77/n2ugs-cps">N2UGS's repository</a>.</p>
+
+
+<h2 id="related">Related guides</h2><div class="cards"><a class="card guide-card" href="../guides/how-to-flash-dm-32uv/"><h3>How to flash the DM-32UV</h3><p class="small muted">Install the listen-only sm00Z firmware on a Baofeng DM-32UV: back up, install and check it over the USB programming cable, with a picture of each step.</p></a><a class="card guide-card" href="../compare/"><h3>Firmware compared</h3><p class="small muted">sm00Z, N2UGS, RadioFoundry, NXDN-P25-DM32, OpenDMR, WaveX, RadioWorks and Baofeng&#x27;s own firmware for the DM-32UV: transmit, modes, trunking, recording, license and software.</p></a></div>
+</article>
+<nav class="doc-toc" aria-label="On this page"><p class="eyebrow">On this page</p><ul><li class="l2"><a href="#v3-8-0">v3.8.0</a></li><li class="l2"><a href="#v3-7-0">v3.7.0</a></li><li class="l2"><a href="#v3-6-10">v3.6.10</a></li><li class="l2"><a href="#v3-6-9">v3.6.9</a></li><li class="l2"><a href="#v2-0-3">v2.0.3</a></li><li class="l2"><a href="#v2-0-2">v2.0.2</a></li><li class="l2"><a href="#v2-0-1">v2.0.1</a></li><li class="l2"><a href="#v2-0">v2.0</a></li><li class="l2"><a href="#v1-2">v1.2</a></li><li class="l2"><a href="#v1-1-1">v1.1.1</a></li><li class="l2"><a href="#v1-1">v1.1</a></li><li class="l2"><a href="#v1-0">v1.0</a></li><li class="l2"><a href="#before">Before sm00Z</a></li></ul></nav>
+</div>
+</main>
+<footer class="site-footer">
+	<div class="wrap footer-row">
+		<p class="footer-links"><a href="../guides/">Guides</a> · <a href="../guides/sm00z-manual/">sm00Z Manual</a> · <a href="../guides/how-to-flash-dm-32uv/">How to flash</a> · <a href="../guides/dm-32uv-troubleshooting/">Troubleshooting</a> · <a href="../compare/">Compare firmware</a> · <a href="../changelog/">Changelog</a> · <a href="../credits/">Credits</a></p>
+		<p class="footer-brand">sm00Z · made by the sm00Z Project for the DM-32UV</p>
+		<p>A fork of N2UGS CPS and N2UGS Firmware, built on RadioFoundry, Open25, NXDN-P25-DM32 and RadioWorks. GPL-3.0-or-later. Not affiliated with Baofeng.</p>
+		<p class="build-stamp">sm00Z CPS v3.8.0 · sm00Z Firmware 2026.12.31-cp29-sm00Z-v3.8.0 · <time datetime="2026-12-31T08:53Z">2026-12-31 08:53 UTC</time></p>
+	</div>
+</footer>
+<script type="module" src="../static/js/site.js?v=fc5372e67e"></script>
+
+</body>
+</html>

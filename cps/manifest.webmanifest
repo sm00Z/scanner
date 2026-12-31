@@ -1,0 +1,29 @@
+{
+ "name": "sm00Z CPS \u00b7 Baofeng DM-32UV firmware and codeplug editor",
+ "short_name": "sm00Z CPS",
+ "description": "Install the listen-only sm00Z firmware on the Baofeng DM-32UV and edit its codeplug: P25 and DMR trunking, priorities, call recordings, scan lists and APRS maps. Works without a connection once installed.",
+ "lang": "en",
+ "categories": [
+  "utilities",
+  "productivity"
+ ],
+ "start_url": "codeplug/",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#d6ebf9",
+ "theme_color": "#d6ebf9",
+ "icons": [
+  {
+   "src": "static/img/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "static/img/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}

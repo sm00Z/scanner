@@ -1,0 +1,363 @@
+/* SPDX-License-Identifier: MIT */
+/* Copyright (c) 2026 The sm00Z Authors */
+/* The sm00Z Android app's look: its own pages (app-*), and what the shared pages change inside it (.in-app, set by
+   static/js/phone/early.js). Nothing here applies on a computer. Colors and fonts are the site's (station.css). */
+.app-main, .app-main *, .app-bar, .app-nav, .app-nav * { box-sizing: border-box; }
+.app-page { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.45 var(--font-sans); }
+.app-main { max-width: 46rem; margin: 0 auto; padding: 1rem; }
+.app-main h2 { font: 600 1.35rem/1.2 var(--font-display); margin: 1.5rem 0 .4rem; }
+.app-main h2:first-child { margin-top: .25rem; }
+.app-main p { color: var(--muted); margin: .4rem 0; }
+.app-main svg, .app-bar svg, .app-nav svg { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.app-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: .9rem 1rem; }
+.app-card-head { display: flex; align-items: center; gap: .6rem; font-size: 1.05rem; }
+.app-card p { font-size: .9rem; margin: .35rem 0 0; }
+.app-chip { margin-left: auto; font-size: .8rem; font-weight: 600; padding: .15rem .55rem; border: 1px solid var(--border); border-radius: 5px; color: var(--muted); }
+.app-card.is-ready svg, .app-card.is-ready .app-chip { color: var(--ok); }
+.app-card.is-ready .app-chip { border-color: var(--ok); }
+.app-main .app-warn { color: var(--warn); }
+.app-jobs { display: grid; gap: .75rem; margin: .85rem 0; }
+.app-job { display: flex; align-items: center; gap: 1rem; width: 100%; padding: .85rem 1rem; min-height: 76px; text-align: left; text-decoration: none; font: inherit;
+	color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 16px; cursor: pointer; }
+.app-job > svg { box-sizing: border-box; width: 46px; height: 46px; padding: 11px; border-radius: 12px; background: var(--surface-2); color: var(--accent); }
+.app-job strong { display: block; letter-spacing: -.02em; font: 700 1.25rem/1.2 var(--font-display); }
+.app-job small { font-size: .9rem; color: var(--muted); }
+.app-job.is-main { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+.app-job.is-main > svg { background: rgb(255 255 255 / 18%); color: inherit; }
+.app-job.is-main small { color: inherit; opacity: .9; }
+.app-job.is-later { border-style: dashed; background: transparent; color: var(--faint); cursor: default; }
+.app-job.is-later > svg, .app-job.is-later small { color: var(--faint); }
+.app-job.is-update { border-color: var(--accent); margin: .75rem 0; }
+.app-main h2[id] { scroll-margin-top: 90px; }
+.app-job.is-update[hidden] { display: none; }
+.app-card + .app-card, .is-update + .app-card { margin-top: .75rem; }
+.app-main .app-news { white-space: pre-line; overflow-wrap: anywhere; }
+.app-card progress { width: 100%; }
+.app-row { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .8rem; }
+.app-row .btn { flex: 1 1 auto; min-height: 48px; border: 1px solid var(--border); border-radius: 9px; }
+.app-theme .btn { flex: 1 1 6rem; }
+.app-theme .btn[aria-checked="true"] { background: var(--accent-soft); border-color: var(--accent); }
+.app-main .app-note { font-size: .88rem; }
+.app-text { white-space: pre-wrap; overflow-wrap: anywhere; font: .82rem/1.5 var(--font-mono, monospace); margin: .5rem 0; }
+.app-main summary { min-height: 2.75rem; display: flex; align-items: center; cursor: pointer; }
+
+/* The frame (shell.js) */
+.app-bar { position: sticky; top: 0; z-index: 30; box-sizing: border-box; display: flex; align-items: center; gap: .75rem; height: 60px; padding: 0 1rem; margin: 0; background: var(--chrome); color: var(--chrome-text); border-bottom: 1px solid var(--chrome-line); }
+.app-bar .app-logo { width: 38px; height: 38px; stroke-width: 0; }
+.app-logo .bm-band, .app-logo .bm-aerial { stroke-width: 8; }
+.app-logo .bm-smile { stroke-width: 4; }
+.app-logo .bm-lines { stroke-width: 3; }
+.app-back { flex: none; display: grid; place-items: center; width: 48px; height: 48px; margin-left: -.8rem; color: inherit; }
+.app-title { letter-spacing: -.02em; font: 700 1.45rem/1 var(--font-display); }
+.app-practice { margin-left: auto; font-size: .85rem; font-weight: 600; padding: .2rem .6rem; border-radius: 5px; background: var(--signal-soft); color: var(--link); }
+.app-nav { position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; display: flex; background: var(--chrome); border-top: 1px solid var(--chrome-line); }
+.app-nav a { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; height: 66px; font: 13px/1.2 var(--font-sans); color: var(--chrome-muted); text-decoration: none; }
+.app-nav a.is-here { color: var(--accent); box-shadow: inset 0 3px var(--accent); }
+.in-app body { padding-bottom: 78px; }
+.in-app.is-busy .app-nav, .in-app.is-busy .app-back { display: none; }
+.in-app.is-busy body { padding-bottom: 0; }
+@media (min-width: 840px) {
+	.app-nav { top: 0; right: auto; width: 92px; flex-direction: column; border-top: 0; border-right: 1px solid var(--chrome-line); padding-top: 60px; }
+	.app-nav a { flex: 0 1 78px; height: auto; min-height: 0; }	/* a phone held sideways: all five still fit */
+	.app-nav a.is-here { box-shadow: inset 3px 0 var(--accent); }
+	.in-app body { padding-bottom: 0; padding-left: 92px; }
+	.in-app.is-busy body { padding-left: 0; }
+}
+
+/* The codeplug editor inside the app: only the editor, no website around it */
+.in-app .page-codeplug > .site-header, .in-app .page-codeplug > .site-footer, .in-app .page-codeplug > .skip, .in-app .page-codeplug .page-head,
+.in-app .page-codeplug main > details, .in-app .support-bar { display: none; }
+.in-app .page-codeplug main > .section { padding: .6rem; margin: 0; max-width: none; }
+.in-app .page-codeplug .btn { min-height: 44px; }
+.in-app .page-codeplug .ed-tabs [role="tab"] { min-height: 44px; }
+.in-app .editor input, .in-app .editor select, .in-app dialog input, .in-app dialog select, .in-app dialog textarea { font-size: 16px; }	/* smaller: the page zooms in on a tap */
+/* A phone: the sections as a menu, then one section over the whole screen (data-place, app.js) */
+.in-app body.page-codeplug, .in-app .page-codeplug main, .in-app .page-codeplug .editor { background-image: none; }
+.in-app .page-codeplug main > .section { padding: 0; }
+.in-app .page-codeplug .editor { height: calc(100dvh - 60px - 66px); min-height: 0; }
+@media (max-width: 959px) {
+	.in-app .page-codeplug .editor { display: flex; flex-direction: column; gap: .75rem; padding: .75rem; box-sizing: border-box; }
+	.in-app[data-place="menu"] .page-codeplug .editor { overflow-y: auto; }
+	.in-app[data-place="menu"] .page-codeplug .ed-view, .in-app[data-place="section"] .page-codeplug .ed-head, .in-app[data-place="section"] .page-codeplug .ed-rail { display: none; }
+	.in-app .page-codeplug .ed-head, .in-app .page-codeplug .ed-messages, .in-app .page-codeplug .ed-rail { flex: none; }
+	.in-app .page-codeplug .ed-head { padding: .9rem; }
+	.in-app .page-codeplug .ed-toolbar { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); width: 100%; gap: .5rem; }
+	.in-app .page-codeplug .ed-group { display: contents; }
+	.in-app .page-codeplug .ed-toolbar .btn { width: 100%; padding-inline: .3rem; justify-content: center; }
+	.in-app .page-codeplug .ed-group > * { grid-column: span 2; }
+	.in-app .page-codeplug .ed-group:nth-child(2) > *, .in-app .page-codeplug .ed-group:nth-child(3) > * { grid-column: span 3; }
+	.in-app .page-codeplug .ed-group:nth-child(2) { order: -1; }
+	.in-app .page-codeplug .ed-group:nth-child(2) > * { order: -1; }
+	.in-app .page-codeplug .ed-rail { overflow: visible; padding: .25rem; }
+	.in-app .page-codeplug .ed-tabs { flex-direction: column; flex-wrap: nowrap; width: auto; }
+	.in-app .page-codeplug .ed-rail-label { display: block; font-size: .85rem; padding: 1rem .75rem .3rem; }
+	.in-app .page-codeplug .ed-tabs [role="tab"] { grid-template-columns: 24px minmax(0, 1fr) auto; min-height: 52px; font-size: 1.02rem; color: var(--text); background: none; box-shadow: none; }
+	.in-app .page-codeplug .ed-tabs [role="tab"]::before { display: none; }
+	.in-app .page-codeplug .ed-tab-icon { width: 22px; height: 22px; stroke: var(--accent); opacity: 1; }
+	.in-app .page-codeplug .ed-count { font-size: .9rem; }
+	.in-app .page-codeplug .ed-view { flex: 1; min-height: 0; overflow-y: auto; padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; }
+}
+@media (min-width: 840px) { .in-app .page-codeplug .editor { height: calc(100dvh - 60px); } }
+@media (min-width: 960px) {
+	.in-app .page-codeplug .editor { padding: .6rem; box-sizing: border-box; }
+	.in-app.has-form .page-codeplug .ed-view { margin-right: 25.5rem; }	/* the form is beside it */
+}
+@media (max-width: 839px) and (max-height: 480px) {	/* the keyboard is up: its room goes to the page */
+	.app-nav { display: none; }
+	.in-app body { padding-bottom: 0; }
+	.in-app .page-codeplug .editor { height: calc(100dvh - 60px); }
+}
+.in-app .page-codeplug .ed-messages .notice { padding-right: 3rem; }
+
+/* The title bar's buttons */
+.app-bar .app-title { min-width: 0; max-height: 52px; line-height: 1.25; overflow: hidden; overflow-wrap: anywhere; }
+.app-title.is-long { font-size: 1.08rem; line-height: 1.2; }	/* two lines (shell.js) */
+.app-title.is-dirty::after { content: ""; display: inline-block; width: 9px; height: 9px; margin-left: .5rem; border-radius: 50%; background: var(--accent); vertical-align: middle; }
+.app-acts { margin-left: auto; display: flex; margin-right: -.6rem; }
+.app-practice + .app-acts { margin-left: 0; }
+.app-icon { display: grid; place-items: center; width: 48px; height: 48px; flex: none; padding: 0; background: none; border: 0; color: inherit; cursor: pointer; }
+.app-icon svg, .row svg, .app-sheet svg, .app-member svg, .calls-play svg { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+
+/* The list (phoneui.js RowList): every row the same height, which its drawing counts on */
+.rows-page { display: flex; flex-direction: column; gap: .6rem; height: 100%; min-height: 0; }
+.in-app .editor .rows-page .ed-filter, .in-app .phone-calls .ed-filter, .in-app .app-sheet .ed-filter { width: 100%; min-width: 0; min-height: 48px; height: 48px; flex: none; box-sizing: border-box; }
+.rows { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.rows-empty { padding: 2rem 0; text-align: center; }
+.page-codeplug .row { display: flex; align-items: center; gap: .5rem; height: 68px; box-sizing: border-box; border-bottom: 1px solid var(--wb-line); }
+.row-main { flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; gap: .75rem; padding: 0; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer;
+	user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: pan-y; }
+.row-main.is-flat { cursor: default; }
+.row-main > svg { width: 18px; height: 18px; color: var(--faint); }
+.row-num { flex: none; min-width: 2.2rem; color: var(--faint); font-size: .88rem; font-variant-numeric: tabular-nums; }
+.row-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.row-text strong, .row-text small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row-text strong { font-size: 1.02rem; font-weight: 600; }
+.row-text small { font-size: .88rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.row.is-on { background: var(--wb-sel); }
+.row.is-found { animation: row-found 1.6s; }
+@keyframes row-found { 0%, 60% { background: var(--wb-sel); } }
+.row-tick { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 7px; border: 2px solid var(--faint); }
+.row.is-on .row-tick { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+.row.is-on .row-tick svg { width: 18px; height: 18px; stroke-width: 3; }
+.row-prio { flex: none; width: 52px; height: 46px; border-radius: 8px; border: 1px solid var(--wb-line-2); background: var(--wb-raised); color: var(--faint); font: 600 1rem var(--font-sans); }
+.row-prio.p1 { color: var(--bad); }
+.row-prio.p2 { color: var(--warn); }
+.row-prio.p3 { color: var(--link); }
+.row-prio.px { color: var(--faint); text-decoration: line-through; }
+.rows-picks { display: flex; flex-wrap: wrap; gap: .5rem; flex: none; padding: .6rem 0 .1rem; border-top: 1px solid var(--wb-line-2); }
+.rows-picks[hidden] { display: none; }
+.rows-picks .btn { flex: 1 1 auto; }
+.app-chips { display: flex; gap: .5rem; overflow-x: auto; flex: none; scrollbar-width: none; }
+.app-chips::-webkit-scrollbar { display: none; }
+.app-chip-btn { flex: none; min-height: 40px; padding: 0 1rem; border-radius: 999px; border: 1px solid var(--wb-line-2); background: none; color: var(--text); font: 500 .92rem var(--font-sans); white-space: nowrap; }
+.app-chip-btn.is-on { border-color: var(--accent); color: var(--accent); background: var(--wb-amber-soft); }
+.app-line { flex: none; min-height: 36px; padding: 0; border: 0; background: none; color: var(--muted); font: .92rem var(--font-sans); text-align: left; }
+.app-line strong { color: var(--text); font-weight: 600; }
+.in-app .page-codeplug .ed-messages .notice.app-undo { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .4rem .5rem .4rem 1rem; }
+
+/* Sheets from the bottom; in the middle on a tablet */
+.app-sheet { box-sizing: border-box; width: 100%; max-width: 100%; max-height: 85dvh; margin: auto 0 0; padding: 1rem 1rem 1.2rem; border: 0; border-radius: 16px 16px 0 0; background: var(--wb-sheet); color: var(--text);
+	font: 1rem/1.4 var(--font-sans); overflow: hidden; }
+.app-sheet[open] { display: flex; flex-direction: column; gap: .6rem; }
+.app-sheet.is-tall { height: 85dvh; }
+.app-sheet::backdrop { background: rgb(8 12 16 / 62%); }
+.app-sheet h2 { font: 600 1.3rem/1.2 var(--font-display); margin: 0; }
+.app-sheet p { margin: 0; }
+.app-sheet p:empty { display: none; }
+.app-sheet-list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.app-sheet-item { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; box-sizing: border-box; min-height: 56px; padding: .4rem .2rem; border: 0; border-bottom: 1px solid var(--wb-line); background: none; color: var(--text); font: inherit; text-align: left; }
+.app-sheet-item:last-child { border-bottom: 0; }
+.app-sheet-item small { display: block; color: var(--muted); font-size: .86rem; }
+.app-sheet-item:disabled { opacity: .45; }
+.app-sheet-item.is-danger { color: var(--bad); }
+.app-sheet-item > svg { color: var(--accent); }
+.app-sheet-item input { width: 24px; height: 24px; flex: none; accent-color: var(--accent); }
+.app-sheet-acts { display: flex; align-items: center; justify-content: flex-end; gap: .6rem; }
+.app-sheet-acts > .small { margin-right: auto; }
+.app-sheet .btn { min-height: 48px; border-radius: 9px; }
+.app-sheet h2:focus { outline: none; }
+@media (min-width: 840px) { .app-sheet { width: 30rem; margin: auto; border-radius: 16px; } }
+
+/* A record's form: the whole screen; beside the list on a tablet. Other dialogs keep their size but fit the screen */
+.in-app dialog.app-form { box-sizing: border-box; width: 100%; max-width: 100%; height: 100dvh; max-height: 100dvh; margin: 0; padding: 0; border: 0; border-radius: 0; overflow: hidden; }
+.in-app dialog.app-form[open] { display: flex; flex-direction: column; }
+.app-form-head { flex: none; display: flex; align-items: center; gap: .3rem; height: 60px; padding: 0 1rem 0 .2rem; background: var(--chrome); border-bottom: 1px solid var(--chrome-line); }
+.in-app dialog.app-form h2 { flex: 1; min-width: 0; margin: 0; font: 600 1.55rem/1.2 var(--font-display); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.in-app dialog.app-form > .form-grid { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 1rem; align-items: stretch; padding: 1rem; margin: 0; }
+.in-app dialog.app-form > .form-grid > * { flex: none; width: 100%; max-width: none; box-sizing: border-box; }
+.in-app dialog.app-form > .form-grid > [hidden] { display: none; }
+.in-app dialog.app-form > .notice { flex: none; margin: .5rem 1rem 0; }
+.in-app dialog.app-form > .confirm-actions { flex: none; display: flex; gap: .6rem; margin: 0; padding: .75rem 1rem; }
+.in-app dialog.app-form > .confirm-actions .btn { min-height: 50px; font-size: 1.02rem; justify-content: center; }
+.in-app dialog.app-form > .confirm-actions .btn-primary { flex: 1; }
+.in-app dialog.app-form .form-row { display: flex; flex-direction: column; align-items: stretch; gap: .35rem; }
+.in-app dialog.app-form .form-row[hidden] { display: none; }
+.in-app dialog.app-form .form-row > label { font-size: .88rem; }
+.in-app dialog.app-form .form-row input[type="text"], .in-app dialog.app-form .form-row select, .app-pick { width: 100%; min-height: 50px; box-sizing: border-box; }
+.app-pick { padding: 0 .7rem; border: 1px solid var(--wb-line); border-radius: 9px; background: var(--wb-raised); color: var(--text); font: 1rem var(--font-sans); text-align: left; }
+.in-app dialog.app-form .form-pair { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: .5rem; align-items: end; }
+.in-app dialog.app-form .form-pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.in-app dialog.app-form .pair-tools { grid-row: 2; grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+.in-app dialog.app-form .pair-tools .btn { min-width: 0; }
+.in-app dialog.app-form .form-row input[type="text"], .in-app dialog.app-form .form-row select { max-width: none; }
+/* a system's channels and sites: a card for each row */
+.in-app dialog.app-form .table-wrap { overflow: visible; border: 0; }
+.in-app dialog.app-form table.data, .in-app dialog.app-form table.data tbody { display: block; border: 0; }
+.in-app dialog.app-form table.data thead { display: none; }
+.in-app dialog.app-form table.data tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem .75rem; align-items: end; padding: .8rem 0; border-bottom: 1px solid var(--wb-line); }
+.in-app dialog.app-form table.data td { display: block; padding: 0; border: 0; height: auto; min-width: 0; }
+.in-app dialog.app-form table.data td[data-label]::before { content: attr(data-label); display: block; font-size: .8rem; color: var(--faint); margin-bottom: .2rem; }
+.in-app dialog.app-form table.data td input:not([type="checkbox"]), .in-app dialog.app-form table.data td select { width: 100%; min-width: 0; min-height: 46px; box-sizing: border-box; }
+.in-app dialog.app-form table.data td input[type="checkbox"] { width: 26px; height: 26px; }
+/* yes or no: a switch, the words on its left */
+.in-app dialog.app-form .form-check { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: .6rem .8rem; border: 1px solid var(--wb-line); border-radius: 9px; }
+.in-app dialog.app-form .form-check > label { flex: 1; order: 0; font-size: 1rem; color: var(--text); }
+.in-app dialog.app-form .form-check > input { order: 1; flex: none; }
+.in-app dialog.app-form .form-check > .small { order: 2; }
+.in-app dialog.app-form .form-check > .small { flex-basis: 100%; }
+.in-app dialog.app-form .form-check input[type="checkbox"] { appearance: none; position: relative; width: 52px; height: 30px; margin: 0; border-radius: 999px; border: 0; background: var(--wb-line-2); }
+.in-app dialog.app-form .form-check input[type="checkbox"]::after { content: ""; position: absolute; top: 4px; left: 4px; width: 22px; height: 22px; border-radius: 50%; background: var(--wb-sheet); transition: transform .12s; }
+.in-app dialog.app-form .form-check input[type="checkbox"]:checked { background: var(--accent); }
+.in-app dialog.app-form .form-check input[type="checkbox"]:checked::after { transform: translateX(22px); }
+.in-app dialog.app-form .form-check input[type="checkbox"]:disabled { opacity: .5; }
+.app-members-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.app-member { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; min-height: 52px; padding: 0; border: 0; border-bottom: 1px solid var(--wb-line); background: none; color: var(--text); font: 1rem var(--font-sans); text-align: left; }
+.app-member svg { color: var(--faint); }
+.in-app dialog.editor-dialog:not(.app-form) { box-sizing: border-box; width: calc(100vw - 1.5rem); max-width: 34rem; max-height: calc(100dvh - 1.5rem); overflow-y: auto; padding: 1.1rem 1rem; }
+.in-app dialog.editor-dialog .btn, .in-app dialog.confirm .btn { min-height: 46px; }
+@media (min-width: 960px) {
+	.in-app dialog.app-form { width: 25rem; height: calc(100dvh - 60px); max-height: none; margin: 60px 0 0 auto; border-left: 1px solid var(--wb-line-2); box-shadow: none; }
+	.in-app dialog.app-form::backdrop { background: none; backdrop-filter: none; }
+}
+
+/* The sections made of rows and tables: one thing under the other, a table's row as a card */
+.in-app .editor .form-row:not(dialog *) { min-width: 0; }
+.in-app .editor .form-row select, .in-app .editor .form-row input { max-width: 100%; }
+.in-app .editor .form-grid > .form-row { grid-template-columns: minmax(0, 1fr); }
+.in-app .editor .systems-table, .in-app .editor .systems-table tbody { display: block; border: 0; }
+.in-app .editor .systems-table thead { display: none; }
+.in-app .editor .systems-table tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .5rem .75rem; padding: 1rem; margin-bottom: .75rem; border: 1px solid var(--wb-line); border-radius: 12px; background: var(--wb-sheet); }
+.in-app .editor .systems-table td { display: block; padding: 0; border: 0; height: auto; }
+.in-app .editor .systems-table td[data-label]::before { content: attr(data-label); display: block; font-size: .8rem; color: var(--faint); }
+.in-app .editor .systems-table td:nth-child(1) { display: none; }
+.in-app .editor .systems-table td:nth-child(2) { grid-column: 1 / -1; font: 600 1.2rem var(--font-display); }
+.in-app .editor .systems-table td:nth-child(2)::before { display: none; }
+.in-app .editor .systems-table td:last-child { grid-column: 1 / -1; }
+@media (max-width: 959px) {
+	.in-app .editor .form-grid { display: flex; flex-direction: column; gap: 1rem; }
+	.in-app .editor .form-row { display: flex; flex-direction: column; align-items: stretch; flex-wrap: nowrap; gap: .35rem; width: 100%; max-width: none; margin: 0 0 1rem; }
+	.in-app .editor .ed-view > div > h2:first-child { display: none; }	/* the title bar says it */
+	.in-app .editor .form-grid .form-row { margin: 0; }
+	.in-app .editor .form-row select, .in-app .editor .form-row input:not([type="checkbox"]), .in-app .editor .ed-unit { width: 100%; max-width: 100%; box-sizing: border-box; min-height: 48px; }
+	.in-app .editor .ed-unit { display: flex; align-items: center; gap: .5rem; white-space: nowrap; }
+	.in-app .editor .form-row progress { width: 100%; }
+	.in-app .editor input[type="checkbox"] { width: 24px; height: 24px; vertical-align: middle; }
+	.in-app .editor .ed-scanner .ed-filter, .in-app .editor .ed-radio-top .ed-filter, .in-app .editor .w2-btns .ed-filter { width: 100%; min-height: 48px; box-sizing: border-box; }
+	.in-app .editor .table-wrap, .in-app .editor .ed-scanner-table, .in-app .editor .ed-scanner-pick { max-height: none; overflow: visible; }
+	.in-app .editor .ed-scanner-pick { grid-template-columns: minmax(0, 1fr); gap: 0; border: 0; padding: 0; }
+	.in-app .editor .ed-scanner-item { min-height: 48px; display: flex; align-items: center; gap: .6rem; border-bottom: 1px solid var(--wb-line); }
+	.in-app .editor .ed-scanner-table table.grid tr { display: grid; grid-template-columns: minmax(0, 1fr) 7.5rem auto; align-items: center; gap: .1rem .75rem; padding: .6rem 0; border-bottom: 1px solid var(--wb-line); }
+	.in-app .editor .ed-scanner-table table.grid td { display: block; padding: 0; border: 0; height: auto; min-width: 0; }
+	.in-app .editor .ed-scanner-table table.grid td:nth-child(1) { font-weight: 600; }
+	.in-app .editor .ed-scanner-table table.grid td:nth-child(2) { grid-row: 2; grid-column: 1; color: var(--muted); font-size: .88rem; }
+	.in-app .editor .ed-scanner-table table.grid td:nth-child(3) { grid-row: 1 / 3; grid-column: 2; }
+	.in-app .editor .ed-scanner-table table.grid td:nth-child(3) select { width: 100%; min-height: 46px; }
+	.in-app .editor .ed-scanner-table table.grid td:nth-child(4) { grid-row: 1 / 3; grid-column: 3; text-align: center; font-size: .75rem; color: var(--muted); }
+	.in-app .editor .ed-scanner-table table.grid td:nth-child(4)::after { content: "Off"; display: block; }
+	.in-app .editor .ed-scanner-table table.grid td:nth-child(5) { grid-column: 1 / -1; }
+	.in-app .editor .ed-scanner-table table.grid td:nth-child(5) button { min-height: 40px; padding: 0; border: 0; background: none; color: var(--link); font: .9rem var(--font-sans); }
+	.in-app .editor .ed-scanner-table table.grid td:nth-child(5) button:disabled { color: var(--faint); }
+	.in-app .editor .ed-scanner-table table.grid, .in-app .editor .ed-scanner-table table.grid tbody { display: block; border: 0; }
+	.in-app .editor .ed-scanner-table table.grid thead { display: none; }
+	.in-app .editor .keys-table, .in-app .editor .keys-table tbody { display: block; border: 0; }
+	.in-app .editor .keys-table thead { display: none; }
+	.in-app .editor .keys-table tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .4rem .75rem; padding: .8rem 0; border-bottom: 1px solid var(--wb-line); }
+	.in-app .editor .keys-table tr > * { display: block; padding: 0; border: 0; min-width: 0; background: none; }
+	.in-app .editor .keys-table tr > :first-child { grid-column: 1 / -1; font-weight: 600; }
+	.in-app .editor .keys-table tr > :not(:first-child)::before { content: attr(data-label); display: block; font-size: .8rem; color: var(--faint); }
+	.in-app .editor .keys-table select { width: 100%; min-height: 48px; }
+	.in-app .editor .w2-kpg { flex-direction: column; flex-wrap: nowrap; }
+	.in-app .editor .w2-col, .in-app .editor .w2-col.w2-narrow { flex: none; width: 100%; }
+	.in-app .editor .w2-list th, .in-app .editor .w2-list td { padding: .7rem .5rem; white-space: normal; }
+	.in-app .editor .w2-tree-row { min-height: 46px; }
+	.in-app .editor .w2-twisty { width: 2.2em; line-height: 2.4; text-align: center; }
+	.in-app .editor .w2-btns select { flex: 1 1 100%; min-width: 0; min-height: 48px; }
+	.in-app .editor table.data:not(.systems-table) tr { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; padding: .75rem 0; border-bottom: 1px solid var(--wb-line); }
+	.in-app .editor table.data:not(.systems-table) td { display: block; padding: 0; border: 0; }
+	.in-app .editor table.data:not(.systems-table) td:nth-child(3) { flex-basis: 100%; }
+}
+
+/* Recordings (phonecalls.js) */
+.phone-calls { display: flex; flex-direction: column; gap: .6rem; min-height: 100%; }
+.calls-start { padding: 1.5rem 0; }
+.calls-start .btn { width: 100%; justify-content: center; margin-top: 1rem; }
+.in-app .editor .calls-day { margin: .8rem 0 0; padding: 0 0 .3rem; font-size: .92rem; color: var(--muted); }
+.in-app .editor .calls-sum { margin: 0; }
+.phone-calls .row { flex: none; }
+.phone-calls .row + .row { margin-top: -.6rem; }
+.phone-calls > .rows-picks { position: sticky; bottom: 0; background: var(--bg); margin-top: auto; }
+.calls-play { flex: none; display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 0; border-radius: 50%; background: var(--wb-raised); color: var(--accent); }
+.calls-play.is-now { background: var(--accent); color: var(--accent-text); }
+.calls-play svg { width: 20px; height: 20px; }
+.calls-len { flex: none; color: var(--muted); font-size: .92rem; font-variant-numeric: tabular-nums; }
+.calls-lock { flex: none; color: var(--accent); display: grid; }
+.calls-lock svg { width: 18px; height: 18px; }
+.calls-sos { color: var(--bad); font-style: normal; }
+.calls-card { position: sticky; bottom: 0; margin-top: auto; padding: .8rem; border: 1px solid var(--wb-line-2); border-radius: 12px; background: var(--wb-sheet); box-shadow: 0 -10px 24px -12px rgb(0 0 0 / 60%); }
+.calls-card-top { display: flex; align-items: center; gap: .75rem; }
+.calls-card-top strong { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.calls-card-top .small { font-variant-numeric: tabular-nums; }
+.calls-card input[type="range"] { width: 100%; height: 32px; margin: .3rem 0; accent-color: var(--accent); }
+.calls-card-acts { display: grid; grid-template-columns: repeat(4, auto); gap: .5rem; }
+.in-app .page-codeplug .calls-card-acts .btn { padding: 0 .1rem; justify-content: center; font-size: clamp(.72rem, 3.3vw, .9rem); letter-spacing: -.01em; }
+.calls-room { margin: .5rem 0; }
+.calls-room summary { min-height: 44px; display: flex; align-items: center; color: var(--muted); }
+
+/* sm00Z Rescue's page inside the app */
+.in-app .app-rescue > header:not(.app-bar) { display: none; }
+.in-app .app-rescue main, .in-app .app-rescue .log { padding-left: 1rem; padding-right: 1rem; }
+.in-app .app-rescue button { min-height: 48px; }
+/* the other buttons are outlined: a gray one looks as if it couldn't be used */
+.in-app .app-rescue button:not(.main, .danger) { background: none; border-color: var(--accent); color: var(--accent); }
+.in-app .app-rescue .row > button { flex: 1 1 auto; }
+.in-app .app-rescue .app-lead { margin: 0; color: var(--muted); }
+.in-app .app-rescue progress { height: 1.2rem; }
+.in-app .app-rescue .bar-percent { font: 600 4rem/1.1 var(--font-display); color: var(--accent); text-align: center; margin: 1rem 0 .4rem; }
+
+/* the file's name, whether it's saved and the radio it's connected to: on as many lines as they need */
+.in-app .page-codeplug .ed-doc, .in-app .page-codeplug .ed-status { flex-wrap: wrap; }
+
+/* The firmware flasher inside the app */
+.in-app .page-flash > .site-header, .in-app .page-flash > .site-footer, .in-app .page-flash > .skip, .in-app .page-flash .page-head { display: none; }
+.in-app .page-flash main > .section { padding: 1rem; margin: 0 auto; max-width: 46rem; }
+.in-app .page-flash .flasher { grid-template-columns: minmax(0, 1fr); }	/* a long firmware name doesn't widen the page */
+.in-app .page-flash .form-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: .35rem; margin-bottom: .75rem; }
+.in-app .page-flash .form-row select { width: 100%; min-height: 48px; text-overflow: ellipsis; }
+.in-app .page-flash .btn { min-height: 48px; }
+.in-app .page-flash select, .in-app .page-flash input { font-size: 16px; max-width: 100%; }
+.in-app .page-flash .nav-bar { bottom: 66px; flex-wrap: nowrap; justify-content: space-between; gap: .5rem; }
+.in-app .page-flash .nav-report { display: none; }	/* on an error the step offers it itself */
+.in-app.is-busy .page-flash .nav-bar { display: none; }
+@media (min-width: 840px) { .in-app .page-flash .nav-bar { bottom: 0; } }
+/* a step's news first (what went wrong, then the progress), then what to do, then the picture of the radio, small */
+.in-app .page-flash .c7-grid > div { display: flex; flex-direction: column; gap: .6rem; min-width: 0; }
+.in-app .page-flash .c7-grid > div > * { margin: 0; }
+.in-app .page-flash .c7-grid > div > :has(> .notice.bad, > .notice.ok, > .error) { order: -3; }
+.in-app .page-flash .c7-grid > div > :has(> .progress) { order: -2; }
+.in-app .page-flash .c7-grid > div > .last-backup:not(:empty) { order: -1; }
+.in-app .page-flash .c7-grid .cable-warning { order: 9; font-size: .88rem; }
+.in-app .page-flash .c7-grid .progress { height: 1.2rem; margin-bottom: .35rem; }
+.in-app .page-flash .c7-grid :has(> .progress) > .small { font-size: 1rem; color: var(--text); }
+.in-app .page-flash .progress-stay { display: none; }	/* said at the top of the page already */
+@media (max-width: 839px) {
+	.in-app .page-flash .c7-grid .radio-top { order: 1; }
+	.in-app .page-flash .rt-pic { --rt-h: 170px; }
+}
+/* More: the app's language */
+.app-select { width: 100%; min-height: 50px; padding: 0 .8rem; font: inherit; font-size: 16px; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 9px; }
+
+/* What's new */
+.app-whatsnew h3 { font: 600 1.1rem/1.3 var(--font-display); color: var(--link); margin: 1.25rem 0 .4rem; }
+.app-whatsnew #swap { width: 100%; min-height: 3rem; white-space: normal; }
+.app-whatsnew ul { margin: 0; padding-inline-start: 1.2rem; display: grid; gap: .45rem; }
+.app-whatsnew #ok { display: flex; justify-content: center; align-items: center; min-height: 3rem; margin-top: 1.5rem; }

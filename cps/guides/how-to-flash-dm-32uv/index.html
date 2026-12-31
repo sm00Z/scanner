@@ -1,0 +1,145 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#162735" media="(prefers-color-scheme: dark)">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Flash the Baofeng DM-32UV with sm00Z, Step by Step</title>
+<meta name="description" content="Install the listen-only sm00Z firmware on a Baofeng DM-32UV: back up, install and check it over the USB programming cable, with a picture of each step.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="sm00Z CPS">
+<meta property="og:title" content="How to Flash the Baofeng DM-32UV with sm00Z, Step by Step">
+<meta property="og:description" content="Install the listen-only sm00Z firmware on a Baofeng DM-32UV: back up, install and check it over the USB programming cable, with a picture of each step.">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="../../static/img/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="The sm00Z Project">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"How to flash the Baofeng DM-32UV with sm00Z","description":"Install the listen-only sm00Z firmware on a Baofeng DM-32UV: back up, install and check it over the USB programming cable, with a picture of each step.","inLanguage":"en","dateModified":"2026-12-31","author":{"@type":"Organization","name":"The sm00Z Project"},"about":[{"@type":"Thing","name":"Baofeng DM-32UV"}],"isBasedOn":{"@type":"CreativeWork","name":"N2UGS CPS guides","author":{"@type":"Person","name":"N2UGS"},"url":"https://github.com/einsteine77/n2ugs-cps"},"proficiencyLevel":"Beginner"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I still transmit with sm00Z?","acceptedAnswer":{"@type":"Answer","text":"No. sm00Z only receives, and PTT sends nothing. To talk again, restore your backup or install a firmware that transmits."}},{"@type":"Question","name":"Can flashing brick my DM-32UV?","acceptedAnswer":{"@type":"Answer","text":"The installer never writes the radio's bootloader. A radio that stops working can be connected again and installed once more, or restored from your backup. An install that stopped partway can be run again. The newer DM-32UVs (Baofeng's version NRFB.01.050 or later) are an exception: sm00Z has never been tested on them, and nobody has tried going back."}},{"@type":"Question","name":"Do I lose my channels?","acceptedAnswer":{"@type":"Answer","text":"An update keeps your channels, settings, calibration and voice codec. Coming from Baofeng's firmware, the flasher brings your channels over after the install. Keep the backup in any case."}},{"@type":"Question","name":"Does it work on a Mac or Chromebook?","acceptedAnswer":{"@type":"Answer","text":"The flasher and the editor run in Chrome or Edge on Windows, macOS, Linux and ChromeOS. Recovery, the full backup and restore, needs the Windows program or the Android app."}},{"@type":"Question","name":"Where does the AMBE voice codec come from?","acceptedAnswer":{"@type":"Answer","text":"From your own radio, or from a Baofeng firmware file you pick. The flasher adds it on your computer. It is never part of the download and is never uploaded."}},{"@type":"Question","name":"How do I go back to Baofeng's firmware?","acceptedAnswer":{"@type":"Answer","text":"Restore the backup you made before the first install. See Troubleshooting."}}]}]}</script>
+<style>
+.page-guide .doc-layout > * { min-width: 0; }
+.page-guide .prose img { image-rendering: auto; max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); }
+.page-guide figure { margin: var(--space-4) 0 var(--space-5); }
+.page-guide figcaption { font-size: var(--text-sm); color: var(--muted); margin-top: var(--space-2); }
+.page-guide .prose table { width: 100%; border-collapse: collapse; margin: var(--space-4) 0; display: block; overflow-x: auto; }
+.page-guide .prose th, .page-guide .prose td { border: 1px solid var(--border); padding: 0.5rem 0.65rem; text-align: left; vertical-align: top; }
+.page-guide .prose thead th { background: var(--surface-2, var(--code-bg)); position: sticky; top: 0; }
+.page-guide .prose tr.us td { background: var(--accent-soft); }
+.page-guide .byline { font-size: var(--text-sm); color: var(--muted); margin: var(--space-2) 0 var(--space-4); }
+.page-guide .tldr { background: var(--accent-soft); border-left: 4px solid var(--accent); border-radius: var(--radius-sm); padding: var(--space-3) var(--space-4); margin: var(--space-4) 0; }
+.page-guide .tldr > :last-child { margin-bottom: 0; }
+.page-guide .guide-card { text-decoration: none; color: inherit; display: block; }
+.page-guide .guide-card:hover { border-color: var(--accent); }
+.page-guide .doc-side .eyebrow { margin-top: var(--space-4); }
+.page-guide .doc-side .eyebrow:first-child { margin-top: 0; }
+@media (max-width: 760px) { .page-guide .doc-side { display: none; } }
+.page-guide kbd { font: inherit; font-size: 0.85em; padding: 0.05em 0.4em; border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 4px; background: var(--code-bg); }
+.page-guide ol.steps-big > li { margin-bottom: var(--space-3); }
+</style>
+<meta name="generator" content="sm00Z CPS">
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../static/img/icon-96.png?v=7f5766d775" type="image/png" sizes="96x96">
+<link rel="icon" href="../../static/img/icon-192.png?v=e6d9700343" type="image/png" sizes="192x192">
+<link rel="icon" href="../../static/img/icon.svg?v=a8621be164" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../static/img/apple-touch-icon.png?v=d048d043d7">
+<link rel="stylesheet" href="../../static/css/tokens.css?v=4e00799cba">
+<link rel="stylesheet" href="../../static/css/site.css?v=7af72269ba">
+<link rel="stylesheet" href="../../static/css/station.css?v=f4a482e87e">
+<link rel="stylesheet" href="../../static/css/look.css?v=4acf0f7acf">
+<script>try{var t=localStorage.getItem("rfoundry-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+</head>
+<body class="page-guide" data-root="../../" data-home="../../" data-gl-more="More">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+	<div class="wrap header-row">
+		<a class="brand" href="../../index.html" aria-label="sm00Z CPS"><svg class="brand-mark" viewBox="0 0 120 120" width="40" height="40" aria-hidden="true"><path class="bm-band" d="M20 64V56a40 40 0 0 1 80 0v8"/><path class="bm-aerial" d="M80 34V17" transform="rotate(14 80 34)"/><rect class="bm-body" x="27" y="30" width="66" height="84" rx="16"/><rect class="bm-face" x="35" y="38" width="50" height="34" rx="9"/><circle class="bm-ink" cx="50" cy="51" r="5"/><circle class="bm-ink" cx="70" cy="51" r="5"/><path class="bm-smile" d="M51 60q9 8 18 0"/><path class="bm-lines" d="M44 79H76M47 84.5H73"/><path class="bm-face" d="M38 90h12v6H38zM54 90h12v6H54zM70 90h12v6H70zM38 99h12v6H38zM54 99h12v6H54z"/><path class="bm-hi" d="M70 99h12v6H70z"/><rect class="bm-ink" x="11" y="54" width="18" height="30" rx="9"/><rect class="bm-ink" x="91" y="54" width="18" height="30" rx="9"/></svg><span class="brand-word"><span class="brand-call">sm00Z</span><span class="brand-prod">CPS</span></span></a>
+		<div class="header-tools">
+			<button class="theme-toggle" type="button" aria-label="Switch light and dark" title="Switch light and dark">◐</button>
+			<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+		</div>
+		<nav id="site-nav" class="site-nav" aria-label="Main">
+			<a href="../../index.html">Home</a><a href="../../flash/index.html">Flasher</a><a href="../../codeplug/index.html">Codeplug editor</a><a class="nav-guides" aria-current="page" href="../../guides/">Guides</a><a class="nav-new" data-whatsnew href="../../index.html#whats-new">What's new</a>
+		</nav>
+	</div>
+</header>
+<main id="main">
+<div class="wrap doc-layout">
+<nav class="doc-side" aria-label="Guides"><p class="eyebrow">Guides</p><ul><li><a href="../../guides/">All guides</a></li><li><a href="../../guides/sm00z-manual/">sm00Z Manual</a></li><li><a href="../../guides/sm00z-upgrade/">Install and update</a></li><li><a href="../../guides/sm00z-guide/">Using sm00Z</a></li><li><a href="../../guides/sm00z-features/">Every feature</a></li><li><a href="../../guides/how-to-flash-dm-32uv/" aria-current="page">How to flash the DM-32UV</a></li><li><a href="../../guides/program-dm-32uv-cps/">Program it with the free CPS</a></li><li><a href="../../guides/dm-32uv-p25-dmr-trunking/">P25 and DMR trunking</a></li><li><a href="../../guides/dm-32uv-aprs-map/">APRS and the APRS Map</a></li><li><a href="../../guides/dm-32uv-fire-tones-mdc1200/">Fire tones and MDC-1200</a></li><li><a href="../../guides/dm-32uv-troubleshooting/">Troubleshooting and recovery</a></li><li><a href="../../guides/dm-32-vs-dm-32uv-vs-uv-32/">DM-32 vs DM-32UV vs UV-32</a></li></ul><p class="eyebrow">More</p><ul><li><a href="../../compare/">Firmware compared</a></li><li><a href="../../changelog/">Changelog</a></li><li><a href="../../credits/">Credits</a></li></ul><p class="eyebrow">Tools</p><ul><li><a href="../../flash/">Flasher</a></li><li><a href="../../codeplug/">Codeplug editor</a></li></ul></nav>
+<article class="prose">
+<p class="small muted"><a href="../../">Home</a> › <a href="../../guides/">Guides</a> › How to flash the DM-32UV</p>
+<h1>How to flash the Baofeng DM-32UV with sm00Z</h1>
+<p class="byline">From <a href="https://github.com/einsteine77/n2ugs-cps">N2UGS's guide</a>, changed for sm00Z by the sm00Z Project · Updated <time datetime="2026-12-31">December 31, 2026</time> · 6 min read</p>
+<p class="lead">This guide puts sm00Z on a Baofeng DM-32UV with the <a href="../../flash/">flasher</a>. It backs up the radio first and checks the result. Plan about 15 minutes, and up to 25 more for a full backup.</p>
+<div class="notice warn"><p><strong>sm00Z only receives.</strong> After the install the radio can't transmit, not even in an emergency. Keep another radio if you need to talk.</p></div>
+<div class="tldr"><p><strong>First install in short:</strong> open the <a href="../../flash/">flasher</a> → <strong>Install</strong> → <strong>Baofeng DM-32UV</strong> → <strong>Next</strong> → <strong>Choose Cable</strong> → turn the radio off, then on → <strong>Back Up and Verify</strong> → <strong>Next</strong> → tick the boxes → <strong>Install</strong> → turn the radio off and on → <strong>Check Again</strong>.</p></div>
+<p><strong>Install or Update?</strong> Turn the radio on. If it shows sm00Z, you want <a href="#update">Update</a>: about 2 minutes, and your channels stay. If it has Baofeng's firmware or another project's, or no longer starts, you want <strong>Install</strong>: this guide.</p>
+<h2 id="need">What you need</h2>
+<ul>
+<li><strong>The sm00Z CPS program for Windows</strong>, or <strong>Chrome or Edge</strong> on Windows, macOS, Linux or ChromeOS. An Android phone works with the sm00Z app. Firefox and Safari can't talk to the radio.</li>
+<li><strong>The DM-32UV's USB programming cable</strong>, the one that plugs into the speaker-mic jack. Use a USB port of the computer itself, not a hub.</li>
+<li><strong>A full battery.</strong> Don't start below half.</li>
+</ul>
+<p>Close every other radio program first. Only one can use the cable.</p>
+<div class="notice info"><p><strong>Want to try it without a radio?</strong> The flasher has a practice mode with a simulated radio. The pictures below were taken in it.</p></div>
+<h2 id="backup-first">Make a full backup first</h2>
+<p>In the Windows program or the Android app, open <strong>Recovery</strong> and make a full backup. It saves everything in the radio, and restoring it puts the radio back exactly as it was. It takes up to about 25 minutes. The <a href="../../guides/sm00z-upgrade/">upgrade guide</a> has the steps.</p>
+<p>In a browser there is no Recovery. In step 5 below also tick <strong>All channels and settings</strong>: the file is then a full backup, and Recovery in the Windows program or the Android app can put the whole radio back from it. Without that tick it holds only the firmware, the codec and the calibration.</p>
+<h2 id="steps">First install, step by step</h2>
+<h3 id="step-1">1. Read the notes and choose Install</h3>
+<p>Open the <a href="../../flash/">flasher</a>. It first says what can go wrong. The important line: the installer never writes the radio's bootloader, so the radio can be recovered.</p>
+<figure><img src="../../static/img/guides/flash-warning.webp" width="1280" height="720" alt="The flasher's notice before the first use" loading="lazy" decoding="async"><figcaption>The notice before you start.</figcaption></figure>
+<p>Then choose <strong>Install</strong>. If the radio already runs sm00Z, see <a href="#update">Update</a> instead.</p>
+<figure><img src="../../static/img/guides/flash-tasks.webp" width="1280" height="720" alt="The flasher's task list" loading="lazy" decoding="async"><figcaption>Choose a task.</figcaption></figure>
+<h3 id="step-2">2. Select the radio and check the firmware</h3>
+<p>Select <strong>Baofeng DM-32UV</strong>. A green box says which sm00Z version it installs. The page shows the version, the size and the SHA-256 checksum. Then select <strong>Next</strong>.</p>
+<figure><img src="../../static/img/guides/flash-firmware.webp" width="1280" height="720" alt="The firmware to install, with its version, size and checksum" loading="lazy" decoding="async"><figcaption>What will be installed, shown before anything is written.</figcaption></figure>
+<h3 id="step-3">3. Connect the cable</h3>
+<p>Plug the cable into the radio's speaker-mic jack and into the computer, then select <strong>Choose Cable</strong>. If a list opens, pick the cable. If it isn't there, use <em>Show All Serial Ports</em>.</p>
+<figure><img src="../../static/img/guides/flash-connect.webp" width="1280" height="920" alt="Connect the DM-32UV, with the Choose Cable button" loading="lazy" decoding="async"><figcaption>Choose Cable opens the list of ports when it is needed.</figcaption></figure>
+<h3 id="step-4">4. Turn the radio off, then on</h3>
+<p>Turn the radio off and select <strong>Radio Is Off</strong>. Then turn it on <em>without holding any key</em>. The screen stays dark and the light on top blinks yellow. That is normal: the radio is in update mode.</p>
+<figure><img src="../../static/img/guides/flash-power.webp" width="1280" height="920" alt="Turn the radio on: the page catches it as it starts" loading="lazy" decoding="async"><figcaption>No key combination is needed.</figcaption></figure>
+<h3 id="step-5">5. Back up and verify</h3>
+<p>Select <strong>Back Up and Verify</strong>. The flasher reads the radio's program memory (the firmware and its codec) and the factory calibration, saves them and compares the saved file with what it read. This step can't be skipped. In a browser, pick the file that was just saved when the page asks for it. <strong>Keep that file.</strong></p>
+<p>If the flasher doesn't know the radio's firmware, it stops here and writes nothing. If yours is one of the <strong>newer DM-32UVs (NRFB.01.050)</strong>, it says so: sm00Z has never been tested on them, and you need a full backup and a typed sentence to go on.</p>
+<figure><img src="../../static/img/guides/flash-backup.webp" width="1280" height="920" alt="Back Up and Verify, reading the program memory" loading="lazy" decoding="async"><figcaption>Each part takes up to two minutes.</figcaption></figure>
+<h3 id="step-6">6. Install</h3>
+<p>Select <strong>Next</strong>. Read the boxes and tick each one: the radio can't transmit afterward, there is no warranty, and listening and recording laws are yours to follow. A radio with another project's firmware has a fourth box. Then select <strong>Install</strong>. Every block is checked as it is written. Don't unplug the cable or turn the radio off while the bar moves.</p>
+<figure><img src="../../static/img/guides/flash-install.webp" width="1280" height="1000" alt="Installation complete and verified" loading="lazy" decoding="async"><figcaption>Three green flashes on the radio mean it is done.</figcaption></figure>
+<h3 id="step-7">7. Turn the radio off and on, then Check Again</h3>
+<p>The page now says the radio doesn't respond. That is normal on the DM-32UV. Turn the radio <strong>off and on</strong>, wait for its Home screen, and select <strong>Check Again</strong>. You should see "sm00Z is running". Coming from Baofeng's firmware, the flasher then brings your channels over.</p>
+<figure><img src="../../static/img/guides/flash-check.webp" width="1280" height="920" alt="Verify Installation, with the Check Again button" loading="lazy" decoding="async"><figcaption>Normal on this radio: turn it off and on, then Check Again.</figcaption></figure>
+<h3 id="step-8">8. Check the version</h3>
+<p>On the radio: <strong>OK</strong>, <kbd>7</kbd> Settings, <kbd>8</kbd> My radio, <strong>About</strong>. Then select <strong>Get Your First Channels</strong> on the flasher's last page: it helps you keep the ones you had, paste a RadioReference page, search, type some in, or add the US weather channels. More in <a href="../../guides/program-dm-32uv-cps/">programming your channels</a>.</p>
+<h2 id="update">Update a radio that already runs sm00Z</h2>
+<ol class="steps-big">
+<li>On the radio choose an FM channel. Stop any scan and turn dual watch off.</li>
+<li>In the flasher choose <strong>Update</strong>, then <strong>Connect</strong>.</li>
+<li>Check that the <strong>Firmware</strong> line shows the new sm00Z version, then select <strong>Update</strong>. If the page says there's no recent full backup, make one, or select <strong>Install</strong> to go on.</li>
+<li>Turn the radio off and on, wait for its Home screen, and select <strong>Check Again</strong>.</li>
+<li>Coming from v1.2 or older, select <strong>Move my codeplug</strong>. It saves a copy, moves the codeplug to its new, larger place, and checks it. Then leave the radio on for 5 minutes.</li>
+</ol>
+<h2 id="other-firmware">Another firmware file</h2>
+<p>The flasher offers sm00Z only. To install something else, such as your own build, an older sm00Z or another project's firmware, open <strong>Pick a firmware file yourself</strong> in <strong>Install</strong> and choose the .bin. A file that isn't sm00Z gets a red warning and a box to tick: <strong>it may transmit</strong>, and you need a license to use it that way. Make a full backup first. See how the projects <a href="../../compare/">compare</a>. To come back, install sm00Z again.</p>
+
+<h2 id="faq">Questions</h2><div class="faq-list"><details class="faq-item" open><summary>Can I still transmit with sm00Z?</summary><p>No. sm00Z only receives, and PTT sends nothing. To talk again, restore your backup or install a firmware that transmits.</p></details><details class="faq-item"><summary>Can flashing brick my DM-32UV?</summary><p>The installer never writes the radio's bootloader. A radio that stops working can be connected again and installed once more, or restored from your backup. An install that stopped partway can be run again. The newer DM-32UVs (Baofeng's version NRFB.01.050 or later) are an exception: sm00Z has never been tested on them, and nobody has tried going back.</p></details><details class="faq-item"><summary>Do I lose my channels?</summary><p>An update keeps your channels, settings, calibration and voice codec. Coming from Baofeng's firmware, the flasher brings your channels over after the install. Keep the backup in any case.</p></details><details class="faq-item"><summary>Does it work on a Mac or Chromebook?</summary><p>The flasher and the editor run in Chrome or Edge on Windows, macOS, Linux and ChromeOS. Recovery, the full backup and restore, needs the Windows program or the Android app.</p></details><details class="faq-item"><summary>Where does the AMBE voice codec come from?</summary><p>From your own radio, or from a Baofeng firmware file you pick. The flasher adds it on your computer. It is never part of the download and is never uploaded.</p></details><details class="faq-item"><summary>How do I go back to Baofeng&#x27;s firmware?</summary><p>Restore the backup you made before the first install. See <a href='../dm-32uv-troubleshooting/#restore'>Troubleshooting</a>.</p></details></div>
+<h2 id="related">Related guides</h2><div class="cards"><a class="card guide-card" href="../../guides/program-dm-32uv-cps/"><h3>Program it with the free CPS</h3><p class="small muted">Program a Baofeng DM-32UV running sm00Z: channels, zones, talkgroups, priorities, scan lists, trunked systems, settings, recordings and the RadioReference import.</p></a><a class="card guide-card" href="../../guides/dm-32uv-troubleshooting/"><h3>Troubleshooting and recovery</h3><p class="small muted">Fix a Baofeng DM-32UV that won&#x27;t connect or whose install stopped, restore it with Recovery, and go back to Baofeng&#x27;s firmware.</p></a><a class="card guide-card" href="../../compare/"><h3>Firmware compared</h3><p class="small muted">sm00Z, N2UGS, RadioFoundry, NXDN-P25-DM32, OpenDMR, WaveX, RadioWorks and Baofeng&#x27;s own firmware for the DM-32UV: transmit, modes, trunking, recording, license and software.</p></a></div>
+</article>
+<nav class="doc-toc" aria-label="On this page"><p class="eyebrow">On this page</p><ul><li class="l2"><a href="#need">What you need</a></li><li class="l2"><a href="#backup-first">Make a full backup first</a></li><li class="l2"><a href="#steps">First install, step by step</a></li><li class="l3"><a href="#step-1">1. Read the notes and choose Install</a></li><li class="l3"><a href="#step-2">2. Select the radio and check the firmware</a></li><li class="l3"><a href="#step-3">3. Connect the cable</a></li><li class="l3"><a href="#step-4">4. Turn the radio off, then on</a></li><li class="l3"><a href="#step-5">5. Back up and verify</a></li><li class="l3"><a href="#step-6">6. Install</a></li><li class="l3"><a href="#step-7">7. Turn the radio off and on, then Check Again</a></li><li class="l3"><a href="#step-8">8. Check the version</a></li><li class="l2"><a href="#update">Update a radio that already runs sm00Z</a></li><li class="l2"><a href="#other-firmware">Another firmware file</a></li><li class="l2"><a href="#faq">Questions</a></li></ul></nav>
+</div>
+</main>
+<footer class="site-footer">
+	<div class="wrap footer-row">
+		<p class="footer-links"><a href="../../guides/">Guides</a> · <a href="../../guides/sm00z-manual/">sm00Z Manual</a> · <a href="../../guides/how-to-flash-dm-32uv/">How to flash</a> · <a href="../../guides/dm-32uv-troubleshooting/">Troubleshooting</a> · <a href="../../compare/">Compare firmware</a> · <a href="../../changelog/">Changelog</a> · <a href="../../credits/">Credits</a></p>
+		<p class="footer-brand">sm00Z · made by the sm00Z Project for the DM-32UV</p>
+		<p>A fork of N2UGS CPS and N2UGS Firmware, built on RadioFoundry, Open25, NXDN-P25-DM32 and RadioWorks. GPL-3.0-or-later. Not affiliated with Baofeng.</p>
+		<p class="build-stamp">sm00Z CPS v3.8.0 · sm00Z Firmware 2026.12.31-cp29-sm00Z-v3.8.0 · <time datetime="2026-12-31T08:53Z">2026-12-31 08:53 UTC</time></p>
+	</div>
+</footer>
+<script type="module" src="../../static/js/site.js?v=fc5372e67e"></script>
+
+</body>
+</html>

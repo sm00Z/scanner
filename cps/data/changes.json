@@ -1,0 +1,2814 @@
+{
+  "about": "What's new, newest first. The site shows the first entry once to each visitor (static/js/whatsnew.js); the What's new button shows it again. Add an entry with each firmware or CPS release, in all languages.",
+  "releases": [
+    {
+      "id": "sm00Z-3.8.0",
+      "date": "2026-12-31",
+      "firmware": "sm00Z v3.8.0",
+      "cps": "3.8.0",
+      "en": {
+        "title": "What's new in sm00Z v3.8.0",
+        "lead": "Satellites and pictures by radio for a firmware of your own, and names that are no longer cut off.",
+        "groups": [
+          {
+            "title": "New in Build your own firmware",
+            "items": [
+              "Satellites: when the space station and others pass over you, a reminder before a pass, and the frequency followed during it. Experimental.",
+              "SSTV pictures: pictures sent as sound, drawn on the screen as they come in. The last 10 stay on the radio. Experimental.",
+              "Both are choices in Flasher > Build your own firmware. The CPS and the app have pages for them. The ready-made firmware doesn't have them."
+            ]
+          },
+          {
+            "title": "Better in every firmware",
+            "items": [
+              "No name or setting is cut in the middle on the screen any more, in English or Spanish, in any display style.",
+              "The time of recordings goes on when GPS is lost. Before, it could stand still for up to a minute, or be a day off around midnight.",
+              "Record calls: Priority only and Manual now also work for P25 Phase 2 calls."
+            ]
+          },
+          {
+            "title": "CPS and app",
+            "items": [
+              "Two radio settings are new in the CPS: Trunk for NXDN channels, which follows an NXDN Type-C trunked system (experimental), and Reply window for DMR.",
+              "Opening a CSV table with fewer rows asks whether to keep or remove the other entries. Before, it removed them.",
+              "A codeplug saved for qdmr holds FM and DMR channels only, and says how many others it left out. Before, they were saved wrongly.",
+              "Recovery and sm00Z Rescue also recognize RT Systems and AIOC cables.",
+              "Flasher and Recovery say when the computer answered the radio too late, instead of blaming the cable.",
+              "The remaining English texts are translated, and outdated translations corrected."
+            ]
+          },
+          {
+            "title": "Corrected in the manual and on the website",
+            "items": [
+              "We checked every page against the firmware and corrected what was wrong or out of date.",
+              "700 and 800 MHz: we had called them impossible. With RX past bands on, the radio can tune them. It is experimental, and reception may be weak.",
+              "Receive sensitivity only keeps weak signals silent. We had said it helps near a strong transmitter, but it doesn't.",
+              "The startup PIN keeps people from using the radio casually. It doesn't protect against someone with a cable and a computer."
+            ]
+          }
+        ]
+      },
+      "es": {
+        "title": "Novedades de sm00Z v3.8.0",
+        "lead": "Satélites e imágenes por radio para un firmware propio, y nombres que ya no se cortan.",
+        "groups": [
+          {
+            "title": "Nuevo en Haga su propio firmware",
+            "items": [
+              "Satélites: cuándo pasan sobre usted la estación espacial y otros, un aviso antes de un paso y la frecuencia seguida durante él. Experimental.",
+              "Imágenes SSTV: imágenes enviadas como sonido, que se dibujan en la pantalla a medida que llegan. Las últimas 10 se quedan en la radio. Experimental.",
+              "Ambas son opciones de Flasher > Haga su propio firmware. El CPS y la aplicación tienen páginas para ellas. El firmware ya hecho no las tiene."
+            ]
+          },
+          {
+            "title": "Mejor en todos los firmwares",
+            "items": [
+              "Ningún nombre ni ajuste se corta ya por la mitad en la pantalla, ni en inglés ni en español, en ningún estilo de pantalla.",
+              "La hora de las grabaciones sigue corriendo cuando se pierde el GPS. Antes podía quedarse parada hasta un minuto, o equivocarse de día cerca de la medianoche.",
+              "Grabar llamadas: Solo prioridad y Manual funcionan ahora también con las llamadas P25 Phase 2."
+            ]
+          },
+          {
+            "title": "CPS y aplicación",
+            "items": [
+              "Dos ajustes de la radio son nuevos en el CPS: Troncal para canales NXDN, que sigue un sistema troncalizado NXDN Type-C (experimental), y Ventana de respuesta para DMR.",
+              "Al abrir una tabla CSV con menos filas, se pregunta si conservar o quitar las demás entradas. Antes se quitaban.",
+              "Un codeplug guardado para qdmr contiene solo canales FM y DMR, y dice cuántos otros dejó fuera. Antes se guardaban mal.",
+              "Recuperación y sm00Z Rescue reconocen también los cables de RT Systems y AIOC.",
+              "Flasher y Recuperación dicen cuándo el ordenador respondió demasiado tarde a la radio, en lugar de culpar al cable.",
+              "Se tradujeron los textos que quedaban en inglés y se corrigieron las traducciones anticuadas."
+            ]
+          },
+          {
+            "title": "Corregido en el manual y en el sitio web",
+            "items": [
+              "Comparamos cada página con el firmware y corregimos lo que era incorrecto o estaba anticuado.",
+              "700 y 800 MHz: habíamos dicho que eran imposibles. Con RX fuera de banda activado, la radio puede sintonizarlos. Es experimental, y la recepción puede ser débil.",
+              "Sensibilidad de recepción solo mantiene en silencio las señales débiles. Habíamos dicho que ayuda cerca de un transmisor potente, pero no es así.",
+              "El PIN de inicio evita que otros usen la radio sin más. No protege contra alguien con un cable y un ordenador."
+            ]
+          }
+        ]
+      },
+      "de": {
+        "title": "Neu in sm00Z v3.8.0",
+        "lead": "Satelliten und Bilder per Funk für Ihre eigene Firmware, und Namen, die nicht mehr abgeschnitten sind.",
+        "groups": [
+          {
+            "title": "Neu in „Eigene Firmware erstellen“",
+            "items": [
+              "Satelliten: wann die Raumstation und andere über Sie hinwegfliegen, eine Erinnerung vor einem Überflug und die nachgeführte Frequenz währenddessen. Experimentell.",
+              "SSTV-Bilder: als Ton gesendete Bilder, die beim Eintreffen auf der Anzeige entstehen. Die letzten 10 bleiben auf dem Funkgerät. Experimentell.",
+              "Beides steht unter Flasher > Eigene Firmware erstellen zur Wahl. Die CPS und die App haben Seiten dafür. Die fertige Firmware enthält sie nicht."
+            ]
+          },
+          {
+            "title": "Besser in jeder Firmware",
+            "items": [
+              "Kein Name und keine Einstellung ist auf der Anzeige mehr mittendrin abgeschnitten, auf Englisch oder Spanisch, in jedem Anzeigestil.",
+              "Die Uhrzeit der Aufnahmen läuft weiter, wenn GPS verloren geht. Vorher konnte sie bis zu eine Minute stehen bleiben oder um Mitternacht einen Tag falsch sein.",
+              "„Rufe aufnehmen“: „Nur Priorität“ und „Manuell“ funktionieren jetzt auch bei P25-Phase-2-Rufen."
+            ]
+          },
+          {
+            "title": "CPS und App",
+            "items": [
+              "Zwei Einstellungen des Funkgeräts sind neu in der CPS: „Bündelfunk“ für NXDN-Kanäle, womit das Funkgerät einem NXDN-Bündelfunksystem nach Type-C folgt (experimentell), und „Antwortfenster“ für DMR.",
+              "Beim Öffnen einer CSV-Tabelle mit weniger Zeilen wird gefragt, ob die anderen Einträge bleiben oder entfernt werden sollen. Vorher wurden sie entfernt.",
+              "Ein für qdmr gespeicherter Codeplug enthält nur FM- und DMR-Kanäle, und es wird gesagt, wie viele andere weggelassen wurden. Vorher wurden sie falsch gespeichert.",
+              "„Wiederherstellung“ und sm00Z Rescue erkennen auch Kabel von RT Systems und AIOC.",
+              "Flasher und „Wiederherstellung“ sagen, wenn der Computer dem Funkgerät zu spät geantwortet hat, statt dem Kabel die Schuld zu geben.",
+              "Die restlichen englischen Texte sind übersetzt und veraltete Übersetzungen korrigiert."
+            ]
+          },
+          {
+            "title": "Korrigiert im Handbuch und auf der Website",
+            "items": [
+              "Wir haben jede Seite mit der Firmware verglichen und korrigiert, was falsch oder veraltet war.",
+              "700 und 800 MHz: Wir hatten sie als unmöglich bezeichnet. Ist „RX außerhalb der Bänder“ (RX past bands) eingeschaltet, kann das Funkgerät sie empfangen. Das ist experimentell, und der Empfang kann schwach sein.",
+              "„Empfangsempfindlichkeit“ hält nur schwache Signale stumm. Wir hatten gesagt, sie helfe nahe an einem starken Sender, aber das tut sie nicht.",
+              "Die Start-PIN hält andere davon ab, das Funkgerät mal eben zu benutzen. Sie schützt nicht vor jemandem mit Kabel und Computer."
+            ]
+          }
+        ]
+      },
+      "el": {
+        "title": "Τι νέο υπάρχει στο sm00Z v3.8.0",
+        "lead": "Δορυφόροι και εικόνες με ασύρματο για ένα δικό σας firmware, και ονόματα που δεν κόβονται πια.",
+        "groups": [
+          {
+            "title": "Νέα στο Φτιάξτε το δικό σας firmware",
+            "items": [
+              "Δορυφόροι: πότε περνούν από πάνω σας ο διαστημικός σταθμός και άλλοι, υπενθύμιση πριν από μια διέλευση, και παρακολούθηση της συχνότητας όσο διαρκεί. Πειραματικό.",
+              "Εικόνες SSTV: εικόνες που στέλνονται ως ήχος και σχεδιάζονται στην οθόνη καθώς έρχονται. Οι τελευταίες 10 μένουν στον ασύρματο. Πειραματικό.",
+              "Και τα δύο είναι επιλογές στο Εγγραφή firmware > Φτιάξτε το δικό σας firmware. Το CPS και η εφαρμογή έχουν σελίδες για αυτά. Το έτοιμο firmware δεν τα έχει."
+            ]
+          },
+          {
+            "title": "Καλύτερα σε κάθε firmware",
+            "items": [
+              "Κανένα όνομα και καμία ρύθμιση δεν κόβεται πια στη μέση στην οθόνη, στα αγγλικά ή στα ισπανικά, σε κανένα στυλ οθόνης.",
+              "Η ώρα των ηχογραφήσεων συνεχίζει όταν χάνεται το GPS. Πριν, μπορούσε να μείνει ακίνητη έως ένα λεπτό ή να πέσει έξω μια μέρα γύρω στα μεσάνυχτα.",
+              "Ηχογράφηση κλήσεων: τα «Μόνο προτεραιότητας» και «Χειροκίνητα» λειτουργούν τώρα και για κλήσεις P25 Phase 2."
+            ]
+          },
+          {
+            "title": "CPS και εφαρμογή",
+            "items": [
+              "Δύο ρυθμίσεις του ασυρμάτου είναι νέες στο CPS: το Trunk για κανάλια NXDN, που παρακολουθεί ένα trunked σύστημα NXDN Type-C (πειραματικό), και το Περιθώριο απάντησης για το DMR.",
+              "Όταν ανοίγετε πίνακα CSV με λιγότερες γραμμές, ερωτάστε αν θα μείνουν ή θα αφαιρεθούν οι άλλες εγγραφές. Πριν, αφαιρούνταν.",
+              "Ένα codeplug που αποθηκεύεται για το qdmr περιέχει μόνο κανάλια FM και DMR, και λέει πόσα άλλα έμειναν έξω. Πριν, αποθηκεύονταν λάθος.",
+              "Η Ανάκτηση και το sm00Z Rescue αναγνωρίζουν και καλώδια RT Systems και AIOC.",
+              "Η Εγγραφή firmware και η Ανάκτηση λένε πότε ο υπολογιστής απάντησε πολύ αργά στον ασύρματο, αντί να κατηγορούν το καλώδιο.",
+              "Τα υπόλοιπα αγγλικά κείμενα μεταφράστηκαν και οι παλιές μεταφράσεις διορθώθηκαν."
+            ]
+          },
+          {
+            "title": "Διορθώσεις στο εγχειρίδιο και στον ιστότοπο",
+            "items": [
+              "Ελέγξαμε κάθε σελίδα σε σχέση με το firmware και διορθώσαμε ό,τι ήταν λάθος ή παλιό.",
+              "700 και 800 MHz: τα είχαμε πει αδύνατα. Με ενεργό το RX εκτός ζωνών, ο ασύρματος μπορεί να συντονιστεί σε αυτά. Είναι πειραματικό, και η λήψη μπορεί να είναι ασθενής.",
+              "Η Ευαισθησία λήψης μόνο κρατά σιωπηλά τα αδύναμα σήματα. Είχαμε πει ότι βοηθά κοντά σε ισχυρό πομπό, αλλά δεν βοηθά.",
+              "Το PIN εκκίνησης αποτρέπει την πρόχειρη χρήση του ασυρμάτου από άλλους. Δεν προστατεύει από κάποιον με καλώδιο και υπολογιστή."
+            ]
+          }
+        ]
+      },
+      "fil": {
+        "title": "Ano ang bago sa sm00Z v3.8.0",
+        "lead": "Mga satellite at larawan sa radyo para sa sarili ninyong firmware, at mga pangalang hindi na napuputol.",
+        "groups": [
+          {
+            "title": "Bago sa Gumawa ng sarili ninyong firmware",
+            "items": [
+              "Mga satellite: kung kailan dadaan sa itaas ninyo ang space station at iba pa, paalala bago ang pagdaan, at pagsunod sa frequency habang dumadaan. Sinusubukan pa.",
+              "Mga larawang SSTV: mga larawang ipinapadala bilang tunog, iginuguhit sa screen habang dumarating. Nananatili sa radyo ang huling 10. Sinusubukan pa.",
+              "Parehong mapipili sa Flasher > Gumawa ng sarili ninyong firmware. May mga page para sa mga ito ang CPS at ang app. Wala ang mga ito sa nakahandang firmware."
+            ]
+          },
+          {
+            "title": "Mas mahusay sa bawat firmware",
+            "items": [
+              "Wala nang pangalan o setting na napuputol sa gitna sa screen, sa English man o Spanish, sa anumang estilo ng display.",
+              "Tuloy na ang oras ng mga recording kapag nawala ang GPS. Dati, puwede itong huminto nang hanggang isang minuto, o magkamali nang isang araw bandang hatinggabi.",
+              "I-record ang mga call: gumagana na rin ang Priority lang at Manual sa mga P25 Phase 2 call."
+            ]
+          },
+          {
+            "title": "CPS at app",
+            "items": [
+              "Dalawang setting ng radyo ang bago sa CPS: Trunk para sa mga NXDN channel, na sumusunod sa isang NXDN Type-C trunked system (sinusubukan pa), at Palugit sa sagot para sa DMR.",
+              "Kapag nagbukas ng CSV table na mas kaunti ang row, itinatanong kung pananatilihin o aalisin ang ibang entry. Dati, inaalis ang mga ito.",
+              "Mga FM at DMR channel lang ang laman ng codeplug na sine-save para sa qdmr, at sinasabi kung ilang iba pa ang hindi isinama. Dati, mali ang pagka-save sa mga ito.",
+              "Nakikilala na rin ng Pag-recover at ng sm00Z Rescue ang mga cable ng RT Systems at AIOC.",
+              "Sinasabi na ng Flasher at Pag-recover kapag masyadong huli nang sumagot ang computer sa radyo, sa halip na sisihin ang cable.",
+              "Naisalin na ang natitirang mga tekstong Ingles, at naitama ang mga lumang salin."
+            ]
+          },
+          {
+            "title": "Mga itinama sa manual at sa website",
+            "items": [
+              "Inihambing namin ang bawat page sa firmware at itinama ang mali o luma na.",
+              "700 at 800 MHz: sinabi namin noon na imposible ang mga ito. Kapag naka-on ang RX lampas sa mga band, kaya ng radyong mag-tune sa mga ito. Sinusubukan pa ito, at maaaring mahina ang pagtanggap.",
+              "Pinananatili lang ng Sensitivity sa pagtanggap na tahimik ang mahihinang signal. Sinabi namin noon na nakakatulong ito malapit sa malakas na transmitter, pero hindi pala.",
+              "Pinipigilan ng startup PIN ang basta-bastang paggamit ng iba sa radyo. Hindi ito proteksyon laban sa taong may cable at computer."
+            ]
+          }
+        ]
+      },
+      "fr": {
+        "title": "Les nouveautés de sm00Z v3.8.0",
+        "lead": "Les satellites et les images reçues par radio pour un firmware à vous, et des noms qui ne sont plus coupés.",
+        "groups": [
+          {
+            "title": "Nouveau dans « Composez votre propre firmware »",
+            "items": [
+              "Satellites : quand la station spatiale et d'autres passent au-dessus de vous, un rappel avant un passage, et la fréquence suivie pendant celui-ci. Expérimental.",
+              "Images SSTV : des images envoyées sous forme de son, dessinées à l'écran à mesure qu'elles arrivent. Les 10 dernières restent sur la radio. Expérimental.",
+              "Les deux sont des options dans Flasheur > Composez votre propre firmware. Le CPS et l'application ont des pages pour elles. Le firmware tout prêt ne les a pas."
+            ]
+          },
+          {
+            "title": "Mieux dans tous les firmwares",
+            "items": [
+              "Plus aucun nom ni réglage n'est coupé au milieu à l'écran, en anglais ou en espagnol, dans tous les styles d'affichage.",
+              "L'heure des enregistrements continue d'avancer quand le GPS est perdu. Avant, elle pouvait s'arrêter jusqu'à une minute, ou se tromper d'un jour autour de minuit.",
+              "« Enregistrer les appels » : « Priorités seules » et « Manuel » fonctionnent maintenant aussi pour les appels P25 Phase 2."
+            ]
+          },
+          {
+            "title": "CPS et application",
+            "items": [
+              "Deux réglages de la radio sont nouveaux dans le CPS : « Trunking » pour les canaux NXDN, qui suit un système trunking NXDN Type-C (expérimental), et « Fenêtre de réponse » pour le DMR.",
+              "À l'ouverture d'une table CSV avec moins de lignes, le CPS demande s'il faut garder ou supprimer les autres entrées. Avant, il les supprimait.",
+              "Un codeplug enregistré pour qdmr ne contient que les canaux FM et DMR, et indique combien d'autres ont été laissés de côté. Avant, ils étaient mal enregistrés.",
+              "« Récupération » et sm00Z Rescue reconnaissent aussi les câbles RT Systems et AIOC.",
+              "Le Flasheur et la page Récupération indiquent quand l'ordinateur a répondu trop tard à la radio, au lieu d'accuser le câble.",
+              "Les textes encore en anglais sont traduits, et les traductions dépassées corrigées."
+            ]
+          },
+          {
+            "title": "Corrigé dans le manuel et sur le site web",
+            "items": [
+              "Nous avons comparé chaque page avec le firmware et corrigé ce qui était faux ou dépassé.",
+              "700 et 800 MHz : nous les avions dits impossibles. Avec « RX hors bandes » (RX past bands) activé, la radio peut les recevoir. C'est expérimental, et la réception peut être faible.",
+              "« Sensibilité de réception » ne fait que garder les signaux faibles muets. Nous avions dit que ce réglage aide près d'un émetteur puissant, mais ce n'est pas le cas.",
+              "Le code PIN de démarrage évite que n'importe qui utilise la radio en passant. Il ne protège pas contre quelqu'un qui a un câble et un ordinateur."
+            ]
+          }
+        ]
+      },
+      "it": {
+        "title": "Novità di sm00Z v3.8.0",
+        "lead": "Satelliti e immagini via radio per un firmware tutto tuo, e nomi che non vengono più tagliati.",
+        "groups": [
+          {
+            "title": "Nuovo in Crea il tuo firmware",
+            "items": [
+              "Satelliti: quando la stazione spaziale e altri passano sopra di te, un promemoria prima di un passaggio e la frequenza seguita mentre dura. Sperimentale.",
+              "Immagini SSTV: immagini inviate come suono, disegnate sullo schermo man mano che arrivano. Le ultime 10 restano sulla radio. Sperimentale.",
+              "Entrambe sono scelte in Flasher > Crea il tuo firmware. Il CPS e l'app hanno pagine apposite. Il firmware già pronto non le ha."
+            ]
+          },
+          {
+            "title": "Migliorato in ogni firmware",
+            "items": [
+              "Nessun nome e nessuna impostazione viene più tagliato a metà sullo schermo, in inglese o in spagnolo, in nessuno stile di schermata.",
+              "L'ora delle registrazioni continua a scorrere quando si perde il GPS. Prima poteva restare ferma fino a un minuto, o sbagliare giorno intorno a mezzanotte.",
+              "Registra chiamate: Solo priorità e Manuale ora funzionano anche per le chiamate P25 Phase 2."
+            ]
+          },
+          {
+            "title": "CPS e app",
+            "items": [
+              "Due impostazioni della radio sono nuove nel CPS: Trunking per i canali NXDN, che segue un sistema trunked NXDN Type-C (sperimentale), e Finestra di risposta per DMR.",
+              "Quando apri una tabella CSV con meno righe, ti viene chiesto se tenere o rimuovere le altre voci. Prima venivano rimosse.",
+              "Un codeplug salvato per qdmr contiene solo canali FM e DMR, e dice quanti altri ne ha esclusi. Prima venivano salvati in modo sbagliato.",
+              "Ripristino e sm00Z Rescue riconoscono anche i cavi RT Systems e AIOC.",
+              "Flasher e Ripristino dicono quando il computer ha risposto troppo tardi alla radio, invece di dare la colpa al cavo.",
+              "I testi rimasti in inglese sono stati tradotti, e le traduzioni non aggiornate corrette."
+            ]
+          },
+          {
+            "title": "Corretto nel manuale e sul sito",
+            "items": [
+              "Abbiamo confrontato ogni pagina con il firmware e corretto ciò che era sbagliato o non aggiornato.",
+              "700 e 800 MHz: li avevamo definiti impossibili. Con RX oltre le bande attivo, la radio può sintonizzarli. È sperimentale, e la ricezione può essere debole.",
+              "Sensibilità di ricezione tiene solo muti i segnali deboli. Avevamo detto che aiuta vicino a un trasmettitore forte, ma non è così.",
+              "Il PIN di avvio impedisce che altri usino la radio così, per caso. Non protegge da chi ha un cavo e un computer."
+            ]
+          }
+        ]
+      },
+      "ms": {
+        "title": "Apa yang baharu dalam sm00Z v3.8.0",
+        "lead": "Satelit dan gambar melalui radio untuk firmware binaan anda sendiri, dan nama yang tidak lagi terpotong.",
+        "groups": [
+          {
+            "title": "Baharu dalam Bina firmware anda sendiri",
+            "items": [
+              "Satelit: bila stesen angkasa dan satelit lain melintas di atas anda, peringatan sebelum lintasan, dan frekuensinya diikuti semasa lintasan. Eksperimen.",
+              "Gambar SSTV: gambar yang dihantar sebagai bunyi, dilukis pada skrin semasa ia diterima. 10 yang terakhir kekal pada radio. Eksperimen.",
+              "Kedua-duanya ialah pilihan di Pemasang > Bina firmware anda sendiri. CPS dan aplikasi mempunyai halaman untuknya. Firmware sedia ada tidak memilikinya."
+            ]
+          },
+          {
+            "title": "Lebih baik dalam setiap firmware",
+            "items": [
+              "Tiada lagi nama atau tetapan yang terpotong di tengah pada skrin, dalam bahasa Inggeris atau Sepanyol, dalam mana-mana gaya paparan.",
+              "Masa rakaman terus berjalan apabila GPS terputus. Sebelum ini, ia boleh terhenti sehingga seminit, atau tersasar sehari sekitar tengah malam.",
+              "Rakam panggilan: Keutamaan sahaja dan Manual kini turut berfungsi untuk panggilan P25 Phase 2."
+            ]
+          },
+          {
+            "title": "CPS dan aplikasi",
+            "items": [
+              "Dua tetapan radio baharu dalam CPS: Trunk untuk saluran NXDN, yang mengikuti sistem trunked NXDN Type-C (eksperimen), dan Tempoh balasan untuk DMR.",
+              "Apabila membuka jadual CSV yang kurang barisnya, anda ditanya sama ada mahu mengekalkan atau membuang entri lain. Sebelum ini, entri itu dibuang.",
+              "Codeplug yang disimpan untuk qdmr hanya mengandungi saluran FM dan DMR, dan menyatakan berapa banyak saluran lain yang ditinggalkan. Sebelum ini, saluran itu disimpan dengan salah.",
+              "Pemulihan dan sm00Z Rescue turut mengenali kabel RT Systems dan AIOC.",
+              "Pemasang dan Pemulihan memberitahu apabila komputer terlalu lambat menjawab radio, dan tidak lagi menyalahkan kabel.",
+              "Baki teks bahasa Inggeris telah diterjemahkan, dan terjemahan lama dibetulkan."
+            ]
+          },
+          {
+            "title": "Dibetulkan dalam manual dan laman web",
+            "items": [
+              "Kami membandingkan setiap halaman dengan firmware dan membetulkan apa yang salah atau lapuk.",
+              "700 dan 800 MHz: kami pernah mengatakan ia mustahil. Dengan RX di luar jalur dihidupkan, radio boleh menalanya. Ia bersifat eksperimen, dan penerimaan mungkin lemah.",
+              "Kepekaan penerimaan hanya memastikan isyarat lemah kekal senyap. Kami pernah mengatakan ia membantu berhampiran pemancar yang kuat, tetapi sebenarnya tidak.",
+              "PIN permulaan menghalang orang daripada menggunakan radio sesuka hati. Ia tidak melindungi daripada seseorang yang mempunyai kabel dan komputer."
+            ]
+          }
+        ]
+      },
+      "pl": {
+        "title": "Co nowego w sm00Z v3.8.0",
+        "lead": "Satelity i obrazy drogą radiową we własnym oprogramowaniu oraz nazwy, które nie są już ucinane.",
+        "groups": [
+          {
+            "title": "Nowości w „Zbuduj własne oprogramowanie”",
+            "items": [
+              "Satelity: kiedy przelatują nad Tobą stacja kosmiczna i inne, przypomnienie przed przelotem i śledzenie częstotliwości w jego trakcie. Eksperymentalne.",
+              "Obrazy SSTV: obrazy wysyłane jako dźwięk, rysowane na ekranie w miarę odbioru. 10 ostatnich zostaje w radiu. Eksperymentalne.",
+              "Oba można wybrać w Instalator > Zbuduj własne oprogramowanie. CPS i aplikacja mają dla nich strony. W gotowym oprogramowaniu ich nie ma."
+            ]
+          },
+          {
+            "title": "Lepsze w każdym oprogramowaniu",
+            "items": [
+              "Żadna nazwa ani ustawienie nie są już ucinane w środku na ekranie, po angielsku ani po hiszpańsku, w żadnym stylu wyświetlania.",
+              "Czas nagrań biegnie dalej po utracie GPS. Wcześniej mógł stać nawet przez minutę albo około północy różnić się o dzień.",
+              "Nagrywaj połączenia: „Tylko priorytet” i „Ręcznie” działają teraz także dla połączeń P25 Phase 2."
+            ]
+          },
+          {
+            "title": "CPS i aplikacja",
+            "items": [
+              "W CPS są dwa nowe ustawienia radia: Tranking dla kanałów NXDN, który śledzi trankingowy system NXDN Type-C (eksperymentalne), i Czas na odpowiedź dla DMR.",
+              "Przy otwieraniu tabeli CSV z mniejszą liczbą wierszy program pyta, czy zachować, czy usunąć pozostałe pozycje. Wcześniej je usuwał.",
+              "Codeplug zapisany dla qdmr zawiera tylko kanały FM i DMR, a program podaje, ile innych pominął. Wcześniej zapisywał je błędnie.",
+              "Odzyskiwanie i sm00Z Rescue rozpoznają też kable RT Systems i AIOC.",
+              "Instalator i Odzyskiwanie mówią, gdy komputer odpowiedział radiu zbyt późno, zamiast winić kabel.",
+              "Pozostałe angielskie teksty są przetłumaczone, a nieaktualne tłumaczenia poprawione."
+            ]
+          },
+          {
+            "title": "Poprawione w podręczniku i na stronie internetowej",
+            "items": [
+              "Porównaliśmy każdą stronę z oprogramowaniem i poprawiliśmy to, co było błędne lub nieaktualne.",
+              "700 i 800 MHz: pisaliśmy, że to niemożliwe. Po włączeniu Odbiór poza pasmami (RX past bands) radio może się na nie dostroić. To funkcja eksperymentalna, a odbiór może być słaby.",
+              "Czułość odbioru tylko wycisza słabe sygnały. Pisaliśmy, że pomaga w pobliżu silnego nadajnika, ale tak nie jest.",
+              "PIN startowy chroni przed przypadkowym używaniem radia przez innych. Nie chroni przed kimś, kto ma kabel i komputer."
+            ]
+          }
+        ]
+      },
+      "pt": {
+        "title": "Novidades do sm00Z v3.8.0",
+        "lead": "Satélites e imagens por rádio para um firmware só seu, e nomes que não são mais cortados.",
+        "groups": [
+          {
+            "title": "Novo em Monte seu próprio firmware",
+            "items": [
+              "Satélites: quando a estação espacial e outros passam sobre você, um lembrete antes de uma passagem e a frequência acompanhada durante ela. Experimental.",
+              "Imagens SSTV: imagens enviadas como som, desenhadas na tela conforme chegam. As últimas 10 ficam no rádio. Experimental.",
+              "Os dois são opções em Gravador > Monte seu próprio firmware. O CPS e o aplicativo têm páginas para eles. O firmware pronto não os tem."
+            ]
+          },
+          {
+            "title": "Melhor em todo firmware",
+            "items": [
+              "Nenhum nome ou ajuste é mais cortado ao meio na tela, em inglês ou espanhol, em nenhum estilo de tela.",
+              "O horário das gravações continua correndo quando o GPS se perde. Antes, ele podia ficar parado por até um minuto, ou errar o dia perto da meia-noite.",
+              "Gravar chamadas: Só prioridade e Manual agora também funcionam com chamadas P25 Phase 2."
+            ]
+          },
+          {
+            "title": "CPS e aplicativo",
+            "items": [
+              "Dois ajustes do rádio são novos no CPS: Troncalizado para canais NXDN, que segue um sistema troncalizado NXDN Type-C (experimental), e Janela de resposta para DMR.",
+              "Abrir uma tabela CSV com menos linhas pergunta se as outras entradas devem ser mantidas ou removidas. Antes, elas eram removidas.",
+              "Um codeplug salvo para o qdmr contém só canais FM e DMR, e diz quantos outros ficaram de fora. Antes, eles eram salvos errado.",
+              "A Recuperação e o sm00Z Rescue também reconhecem cabos RT Systems e AIOC.",
+              "O Gravador e a Recuperação dizem quando o computador respondeu ao rádio tarde demais, em vez de culpar o cabo.",
+              "Os textos que restavam em inglês foram traduzidos, e as traduções desatualizadas, corrigidas."
+            ]
+          },
+          {
+            "title": "Corrigido no manual e no site",
+            "items": [
+              "Comparamos cada página com o firmware e corrigimos o que estava errado ou desatualizado.",
+              "700 e 800 MHz: tínhamos dito que eram impossíveis. Com RX fora das bandas ligado, o rádio consegue sintonizá-los. É experimental, e a recepção pode ser fraca.",
+              "Sensibilidade de recepção só mantém em silêncio os sinais fracos. Tínhamos dito que ela ajuda perto de um transmissor forte, mas não ajuda.",
+              "O PIN de inicialização evita que outras pessoas usem o rádio casualmente. Ele não protege contra alguém com um cabo e um computador."
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "title": "Что нового в sm00Z v3.8.0",
+        "lead": "Спутники и изображения по радио для своей прошивки и названия, которые больше не обрезаются.",
+        "groups": [
+          {
+            "title": "Новое в «Соберите свою прошивку»",
+            "items": [
+              "Спутники: когда над вами пролетают космическая станция и другие, напоминание перед пролётом и следование за частотой во время него. Эксперимент.",
+              "Изображения SSTV: изображения, переданные звуком, рисуются на экране по мере приёма. Последние 10 остаются в рации. Эксперимент.",
+              "И то и другое выбирается в разделе «Прошивальщик > Соберите свою прошивку». В CPS и приложении для них есть страницы. В готовой прошивке их нет."
+            ]
+          },
+          {
+            "title": "Лучше в любой прошивке",
+            "items": [
+              "Ни одно название и ни одна настройка больше не обрезаются на экране посередине, ни на английском, ни на испанском, ни в одном стиле отображения.",
+              "Время записей идёт дальше, когда GPS потерян. Раньше оно могло стоять до минуты или около полуночи ошибаться на день.",
+              "Записывать вызовы: «Только приоритетные» и «Вручную» теперь работают и для вызовов P25 Phase 2."
+            ]
+          },
+          {
+            "title": "CPS и приложение",
+            "items": [
+              "В CPS две новые настройки рации: «Транкинг» для каналов NXDN, который следит за транкинговой системой NXDN Type-C (эксперимент), и «Время на ответ» для DMR.",
+              "Если в открываемой таблице CSV меньше строк, программа спрашивает, оставить или удалить остальные записи. Раньше она их удаляла.",
+              "Кодплаг, сохранённый для qdmr, содержит только каналы FM и DMR, и программа сообщает, сколько других пропущено. Раньше они сохранялись неправильно.",
+              "«Восстановление» и sm00Z Rescue распознают и кабели RT Systems и AIOC.",
+              "«Прошивальщик» и «Восстановление» сообщают, если компьютер ответил рации слишком поздно, а не винят кабель.",
+              "Остававшиеся английские тексты переведены, а устаревшие переводы исправлены."
+            ]
+          },
+          {
+            "title": "Исправлено в руководстве и на сайте",
+            "items": [
+              "Мы сверили каждую страницу с прошивкой и исправили то, что было неверно или устарело.",
+              "700 и 800 МГц: мы писали, что это невозможно. Если включить «Приём за пределами диапазонов» (RX past bands), рация может на них настроиться. Это эксперимент, и приём может быть слабым.",
+              "«Чувствительность приёма» только убирает звук слабых сигналов. Мы писали, что она помогает рядом с сильным передатчиком, но это не так.",
+              "PIN при включении не даёт посторонним просто так пользоваться рацией. От человека с кабелем и компьютером он не защищает."
+            ]
+          }
+        ]
+      },
+      "sr": {
+        "title": "Šta je novo u sm00Z v3.8.0",
+        "lead": "Sateliti i slike preko radija za sopstveni firmver, i nazivi koji više nisu odsečeni.",
+        "groups": [
+          {
+            "title": "Novo pod „Napravite svoj firmver“",
+            "items": [
+              "Sateliti: kada svemirska stanica i drugi prelaze iznad Vas, podsetnik pre preleta i praćenje frekvencije tokom njega. Eksperimentalno.",
+              "SSTV slike: slike poslate kao zvuk, iscrtavaju se na ekranu kako stižu. Poslednjih 10 ostaje na radiju. Eksperimentalno.",
+              "Oboje se bira pod Flasher > Napravite svoj firmver. CPS i aplikacija imaju stranice za njih. Gotov firmver ih nema."
+            ]
+          },
+          {
+            "title": "Bolje u svakom firmveru",
+            "items": [
+              "Nijedan naziv ni podešavanje više nisu odsečeni na sredini na ekranu, ni na engleskom ni na španskom, ni u jednom stilu prikaza.",
+              "Vreme snimaka teče dalje kada se GPS izgubi. Ranije je moglo da stoji i do minut ili da oko ponoći pogreši za dan.",
+              "Snimaj pozive: Samo prioritetne i Ručno sada rade i za P25 Phase 2 pozive."
+            ]
+          },
+          {
+            "title": "CPS i aplikacija",
+            "items": [
+              "Dva podešavanja radija su nova u CPS-u: Trunking za NXDN kanale, koji prati NXDN Type-C trunking sistem (eksperimentalno), i Vreme za odgovor za DMR.",
+              "Kada otvorite CSV tabelu s manje redova, program pita da li da zadrži ili ukloni ostale stavke. Ranije ih je uklanjao.",
+              "Codeplug sačuvan za qdmr sadrži samo FM i DMR kanale, a program kaže koliko je drugih izostavio. Ranije su bili pogrešno sačuvani.",
+              "Oporavak i sm00Z Rescue prepoznaju i RT Systems i AIOC kablove.",
+              "Flasher i Oporavak kažu kada je računar prekasno odgovorio radiju, umesto da krive kabl.",
+              "Preostali engleski tekstovi su prevedeni, a zastareli prevodi ispravljeni."
+            ]
+          },
+          {
+            "title": "Ispravljeno u priručniku i na sajtu",
+            "items": [
+              "Svaku stranicu smo proverili prema firmveru i ispravili ono što je bilo pogrešno ili zastarelo.",
+              "700 i 800 MHz: pisali smo da je to nemoguće. Kada je uključen Prijem izvan opsega (RX past bands), radio može da se podesi na njih. To je eksperimentalno, a prijem može biti slab.",
+              "Osetljivost prijema samo utišava slabe signale. Pisali smo da pomaže blizu jakog predajnika, ali ne pomaže.",
+              "PIN za uključivanje sprečava da drugi tek tako koriste radio. Ne štiti od nekoga ko ima kabl i računar."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sm00Z-3.7.0",
+      "date": "2026-12-30",
+      "firmware": "sm00Z v3.7.0",
+      "cps": "3.7.0",
+      "en": {
+        "title": "What's new in sm00Z v3.7.0",
+        "lead": "The biggest update so far: more to listen to, an alert list, and a firmware you can put together yourself.",
+        "groups": [
+          {
+            "title": "New to listen to",
+            "items": [
+              "P25 Phase 2 calls on trunked systems, also recorded and in the call log. Experimental.",
+              "System Fusion (YSF) on ham repeaters, both kinds of voice. Experimental.",
+              "Motorola Capacity Plus, one site. Experimental.",
+              "Boats, aircraft messages and pagers, each with its own page under Tools. Experimental.",
+              "An FM radio page with presets and station names."
+            ]
+          },
+          {
+            "title": "Alerts",
+            "items": [
+              "Tools > Alerts keeps pages, P25 emergencies and weather alerts. Each kind has its own sound, color and time on the screen.",
+              "US weather radio: the radio understands the coded alerts on the NOAA channels. After the update, watches and warnings are on. Change it under Settings > Alerts.",
+              "A channel can stay quiet until its page comes. Pages sent as touch tones work too, and the radio can learn pager tones."
+            ]
+          },
+          {
+            "title": "Scanning and everyday use",
+            "items": [
+              "One scan over several zones, P25 trunked channels in a scan, and a spectrum page.",
+              "FM and air band channels can be recorded. Experimental.",
+              "Miles and feet, 10-codes, softer key sounds, a codeplug password, and a safe start after crashes."
+            ]
+          },
+          {
+            "title": "Fixed",
+            "items": [
+              "P25 trunking: calls announced while the radio is busy are no longer missed.",
+              "DMR: clear calls are no longer muted as encrypted, and a call on the other timeslot is no longer played.",
+              "FM: loud voices no longer close the squelch, and DCS opens sooner."
+            ]
+          },
+          {
+            "title": "CPS and app",
+            "items": [
+              "Build your own firmware: check what you want, and the Windows program makes it.",
+              "Search everything, edit with one click, right-click menus.",
+              "Open CHIRP files, and import DMR trunked systems from RadioReference.",
+              "Codeplugs of two radios can no longer get mixed."
+            ]
+          },
+          {
+            "title": "Changed or removed",
+            "items": [
+              "The radio's menus are in English and Spanish only. French and Italian stay in the CPS and the app.",
+              "The US cellular bands can no longer be tuned.",
+              "Settings > Talk & listen is now called Listening, and alert settings have their own page."
+            ]
+          }
+        ]
+      },
+      "es": {
+        "title": "Novedades de sm00Z v3.7.0",
+        "lead": "La actualización más grande hasta ahora: más cosas que escuchar, una lista de avisos y un firmware que usted mismo compone.",
+        "groups": [
+          {
+            "title": "Nuevo para escuchar",
+            "items": [
+              "Llamadas P25 Phase 2 en sistemas troncalizados, también grabadas y en el registro de llamadas. Experimental.",
+              "System Fusion (YSF) en repetidores de radioaficionados, con sus dos tipos de voz. Experimental.",
+              "Motorola Capacity Plus, un solo sitio. Experimental.",
+              "Barcos, mensajes de aviones y buscapersonas, cada uno con su página en Herramientas. Experimental.",
+              "Una página de radio FM con emisoras guardadas y sus nombres."
+            ]
+          },
+          {
+            "title": "Avisos",
+            "items": [
+              "Herramientas > Avisos guarda las llamadas de tonos, las emergencias P25 y las alertas del tiempo. Cada tipo tiene su propio sonido, color y tiempo en la pantalla.",
+              "Radio del tiempo de EE. UU.: la radio entiende las alertas codificadas de los canales NOAA. Tras la actualización, las vigilancias y los avisos están activados. Cámbielo en Ajustes > Avisos.",
+              "Un canal puede quedar en silencio hasta que llegue su aviso de tonos. También sirven los avisos enviados con tonos DTMF, y la radio puede aprender tonos nuevos."
+            ]
+          },
+          {
+            "title": "Escaneo y uso diario",
+            "items": [
+              "Un solo escaneo de varias zonas, canales P25 troncalizados en el escaneo y una página de espectro.",
+              "Se pueden grabar canales FM y de banda aérea. Experimental.",
+              "Millas y pies, códigos 10, sonidos de teclas más suaves, una contraseña para el codeplug y un arranque seguro después de fallos."
+            ]
+          },
+          {
+            "title": "Corregido",
+            "items": [
+              "P25 troncalizado: ya no se pierden las llamadas anunciadas mientras la radio está ocupada.",
+              "DMR: las llamadas sin cifrar ya no se silencian como cifradas, y ya no se oye una llamada del otro timeslot.",
+              "FM: las voces fuertes ya no cierran el squelch, y el DCS se abre antes."
+            ]
+          },
+          {
+            "title": "CPS y aplicación",
+            "items": [
+              "Cree su propio firmware: marque lo que quiere y el programa de Windows lo hace.",
+              "Busque en todo, edite con un clic y use los menús del botón derecho.",
+              "Abra archivos de CHIRP e importe sistemas DMR troncalizados de RadioReference.",
+              "Los codeplugs de dos radios ya no se pueden mezclar."
+            ]
+          },
+          {
+            "title": "Cambiado o eliminado",
+            "items": [
+              "Los menús de la radio están solo en inglés y español. El francés y el italiano siguen en el CPS y en la aplicación.",
+              "Ya no se pueden sintonizar las bandas celulares de EE. UU.",
+              "Ajustes > Hablar y escuchar ahora se llama Escucha, y los avisos tienen su propia página de ajustes."
+            ]
+          }
+        ]
+      },
+      "de": {
+        "title": "Neu in sm00Z v3.7.0",
+        "lead": "Das bisher größte Update: mehr zum Hören, eine Alarmliste und eine Firmware, die Sie selbst zusammenstellen können.",
+        "groups": [
+          {
+            "title": "Neu zum Hören",
+            "items": [
+              "P25-Phase-2-Rufe in Bündelfunksystemen, auch aufgenommen und im Rufprotokoll. Experimentell.",
+              "System Fusion (YSF) auf Amateurfunk-Repeatern, beide Sprachformen. Experimentell.",
+              "Motorola Capacity Plus, ein Standort. Experimentell.",
+              "Schiffe, Flugzeugnachrichten und Pager, jeweils mit eigener Seite unter Tools. Experimentell.",
+              "Eine Seite für UKW-Radio mit Senderspeichern und Sendernamen."
+            ]
+          },
+          {
+            "title": "Alarme",
+            "items": [
+              "Tools > Alerts bewahrt Alarmierungen, P25-Notrufe und Wetterwarnungen auf. Jede Art hat eigenen Klang, eigene Farbe und eigene Anzeigedauer.",
+              "US-Wetterfunk: Das Funkgerät versteht die codierten Warnungen auf den NOAA-Kanälen. Nach dem Update sind Vorwarnungen und Warnungen eingeschaltet. Ändern Sie das unter Settings > Alerts.",
+              "Ein Kanal kann stumm bleiben, bis sein Alarm kommt. Alarmierungen mit Tonwahltönen gehen auch, und das Funkgerät kann Pagertöne lernen."
+            ]
+          },
+          {
+            "title": "Suchlauf und Alltag",
+            "items": [
+              "Ein Suchlauf über mehrere Zonen, P25-Bündelfunkkanäle im Suchlauf und eine Spektrum-Seite.",
+              "FM- und Flugfunkkanäle können aufgenommen werden. Experimentell.",
+              "Meilen und Fuß, 10-codes, sanftere Tastenklänge, ein Codeplug-Passwort und ein sicherer Start nach Abstürzen."
+            ]
+          },
+          {
+            "title": "Behoben",
+            "items": [
+              "P25-Bündelfunk: Rufe, die angekündigt werden, während das Funkgerät beschäftigt ist, werden nicht mehr verpasst.",
+              "DMR: Unverschlüsselte Rufe werden nicht mehr als verschlüsselt stummgeschaltet, und ein Ruf auf dem anderen Zeitschlitz wird nicht mehr wiedergegeben.",
+              "FM: Laute Stimmen schließen die Rauschsperre nicht mehr, und DCS öffnet früher."
+            ]
+          },
+          {
+            "title": "CPS und App",
+            "items": [
+              "Eigene Firmware erstellen: Haken Sie an, was Sie wollen, und das Windows-Programm erstellt sie.",
+              "Alles durchsuchen, mit einem Klick bearbeiten, Menüs per Rechtsklick.",
+              "CHIRP-Dateien öffnen und DMR-Bündelfunksysteme aus RadioReference importieren.",
+              "Codeplugs zweier Funkgeräte können nicht mehr vermischt werden."
+            ]
+          },
+          {
+            "title": "Geändert oder entfernt",
+            "items": [
+              "Die Menüs des Funkgeräts gibt es nur noch auf Englisch und Spanisch. Französisch und Italienisch bleiben in der CPS und der App.",
+              "Die US-Mobilfunkbänder können nicht mehr eingestellt werden.",
+              "Settings > Talk & listen heißt jetzt Listening, und die Alarmeinstellungen haben eine eigene Seite."
+            ]
+          }
+        ]
+      },
+      "el": {
+        "title": "Τι νέο υπάρχει στο sm00Z v3.7.0",
+        "lead": "Η μεγαλύτερη ενημέρωση ως τώρα: περισσότερα για να ακούσετε, μια λίστα ειδοποιήσεων και ένα firmware που μπορείτε να συνθέσετε εσείς.",
+        "groups": [
+          {
+            "title": "Νέα πράγματα για ακρόαση",
+            "items": [
+              "Κλήσεις P25 Phase 2 σε trunked συστήματα, που επίσης ηχογραφούνται και μπαίνουν στο αρχείο κλήσεων. Πειραματικό.",
+              "System Fusion (YSF) σε αναμεταδότες ραδιοερασιτεχνών, και με τα δύο είδη φωνής. Πειραματικό.",
+              "Motorola Capacity Plus, ένα site. Πειραματικό.",
+              "Σκάφη, μηνύματα αεροσκαφών και βομβητές, το καθένα με δική του σελίδα στο Tools. Πειραματικό.",
+              "Σελίδα ραδιοφώνου FM με προεπιλογές και ονόματα σταθμών."
+            ]
+          },
+          {
+            "title": "Ειδοποιήσεις",
+            "items": [
+              "Το Tools > Alerts κρατά κλήσεις τόνων, έκτακτες ανάγκες P25 και ειδοποιήσεις καιρού. Κάθε είδος έχει δικό του ήχο, χρώμα και χρόνο στην οθόνη.",
+              "Μετεωρολογικό ραδιόφωνο των ΗΠΑ: ο ασύρματος καταλαβαίνει τις κωδικοποιημένες ειδοποιήσεις στα κανάλια NOAA. Μετά την ενημέρωση, οι επιφυλακές και οι προειδοποιήσεις είναι ενεργές. Αλλάξτε το στο Settings > Alerts.",
+              "Ένα κανάλι μπορεί να μένει σιωπηλό ώσπου να έρθει η κλήση τόνων του. Λειτουργούν και κλήσεις με τόνους DTMF, και ο ασύρματος μπορεί να μάθει τόνους βομβητών."
+            ]
+          },
+          {
+            "title": "Σάρωση και καθημερινή χρήση",
+            "items": [
+              "Μία σάρωση σε πολλές ζώνες, trunked κανάλια P25 μέσα στη σάρωση και σελίδα φάσματος.",
+              "Τα κανάλια FM και αεροπορικής ζώνης μπορούν να ηχογραφούνται. Πειραματικό.",
+              "Μίλια και πόδια, κωδικοί 10, πιο απαλοί ήχοι πλήκτρων, κωδικός για το codeplug και ασφαλής εκκίνηση μετά από καταρρεύσεις."
+            ]
+          },
+          {
+            "title": "Διορθώσεις",
+            "items": [
+              "P25 trunking: οι κλήσεις που ανακοινώνονται όσο ο ασύρματος είναι απασχολημένος δεν χάνονται πια.",
+              "DMR: οι καθαρές κλήσεις δεν σιγάζονται πια σαν κρυπτογραφημένες, και μια κλήση στην άλλη χρονοθυρίδα δεν αναπαράγεται πια.",
+              "FM: οι δυνατές φωνές δεν κλείνουν πια το squelch, και το DCS ανοίγει πιο γρήγορα."
+            ]
+          },
+          {
+            "title": "CPS και εφαρμογή",
+            "items": [
+              "Φτιάξτε το δικό σας firmware: τσεκάρετε όσα θέλετε και το πρόγραμμα των Windows το δημιουργεί.",
+              "Αναζήτηση παντού, επεξεργασία με ένα κλικ, μενού με δεξί κλικ.",
+              "Άνοιγμα αρχείων CHIRP και εισαγωγή trunked συστημάτων DMR από το RadioReference.",
+              "Τα codeplug δύο ασυρμάτων δεν μπορούν πια να μπερδευτούν."
+            ]
+          },
+          {
+            "title": "Τι άλλαξε ή αφαιρέθηκε",
+            "items": [
+              "Τα μενού του ασυρμάτου είναι μόνο στα αγγλικά και τα ισπανικά. Τα γαλλικά και τα ιταλικά μένουν στο CPS και στην εφαρμογή.",
+              "Οι ζώνες κινητής τηλεφωνίας των ΗΠΑ δεν μπορούν πια να συντονιστούν.",
+              "Το Settings > Talk & listen ονομάζεται τώρα Listening, και οι ρυθμίσεις ειδοποιήσεων έχουν δική τους σελίδα."
+            ]
+          }
+        ]
+      },
+      "fil": {
+        "title": "Ano ang bago sa sm00Z v3.7.0",
+        "lead": "Ang pinakamalaking update sa ngayon: mas maraming mapapakinggan, listahan ng alert, at firmware na kayo mismo ang bubuo.",
+        "groups": [
+          {
+            "title": "Bagong mapapakinggan",
+            "items": [
+              "Mga P25 Phase 2 call sa mga trunked system, nire-record din at nasa call log. Sinusubukan pa.",
+              "System Fusion (YSF) sa mga ham repeater, parehong uri ng boses. Sinusubukan pa.",
+              "Motorola Capacity Plus, isang site. Sinusubukan pa.",
+              "Mga bangka, mensahe ng eroplano at pager, may kanya-kanyang page sa ilalim ng Tools. Sinusubukan pa.",
+              "Page ng FM radio na may mga preset at pangalan ng istasyon."
+            ]
+          },
+          {
+            "title": "Mga Alert",
+            "items": [
+              "Itinatabi ng Tools > Alerts ang mga page, P25 emergency at alert sa panahon. May sariling tunog, kulay at tagal sa screen ang bawat uri.",
+              "US weather radio: naiintindihan ng radyo ang mga naka-code na alert sa mga NOAA channel. Pagkatapos ng update, naka-on ang mga watch at warning. Baguhin ito sa ilalim ng Settings > Alerts.",
+              "Puwedeng manatiling tahimik ang channel hanggang dumating ang page nito. Gumagana rin ang mga page na ipinadala bilang touch tone, at kayang alamin ng radyo ang mga pager tone."
+            ]
+          },
+          {
+            "title": "Pag-scan at pang-araw-araw na gamit",
+            "items": [
+              "Iisang scan sa ilang zone, mga P25 trunked channel sa scan, at page ng spectrum.",
+              "Puwedeng i-record ang mga FM at air band channel. Sinusubukan pa.",
+              "Milya at talampakan, mga 10-code, mas malambot na tunog ng key, password ng codeplug, at ligtas na pagsisimula pagkatapos mag-crash."
+            ]
+          },
+          {
+            "title": "Mga naayos",
+            "items": [
+              "P25 trunking: hindi na nakakaligtaan ang mga call na inanunsyo habang abala ang radyo.",
+              "DMR: hindi na pinatatahimik bilang encrypted ang mga call na hindi naman encrypted, at hindi na tumutugtog ang call sa kabilang timeslot.",
+              "FM: hindi na isinasara ng malalakas na boses ang squelch, at mas mabilis bumukas ang DCS."
+            ]
+          },
+          {
+            "title": "CPS at app",
+            "items": [
+              "Gumawa ng sarili ninyong firmware: i-check ang gusto ninyo, at gagawin ito ng Windows program.",
+              "Hanapin ang lahat, mag-edit sa isang click, at mga right-click menu.",
+              "Magbukas ng mga CHIRP file, at mag-import ng mga DMR trunked system mula sa RadioReference.",
+              "Hindi na maaaring magkahalo ang mga codeplug ng dalawang radyo."
+            ]
+          },
+          {
+            "title": "Binago o inalis",
+            "items": [
+              "English at Spanish na lang ang mga menu ng radyo. Nananatili ang French at Italian sa CPS at sa app.",
+              "Hindi na maaaring i-tune ang mga US cellular band.",
+              "Listening na ang tawag sa dating Settings > Talk & listen, at may sariling page na ang mga setting ng alert."
+            ]
+          }
+        ]
+      },
+      "fr": {
+        "title": "Nouveautés de sm00Z v3.7.0",
+        "lead": "La plus grosse mise à jour à ce jour : plus de choses à écouter, une liste d'alertes et un firmware que vous pouvez composer vous-même.",
+        "groups": [
+          {
+            "title": "Nouveau à écouter",
+            "items": [
+              "Les appels P25 Phase 2 sur les systèmes avec trunking, aussi enregistrés et présents dans le journal des appels. Expérimental.",
+              "System Fusion (YSF) sur les relais radioamateurs, les deux types de voix. Expérimental.",
+              "Motorola Capacity Plus, un seul site. Expérimental.",
+              "Bateaux, messages des avions et pagers, chacun avec sa page sous Tools. Expérimental.",
+              "Une page radio FM avec des présélections et les noms des stations."
+            ]
+          },
+          {
+            "title": "Alertes",
+            "items": [
+              "Tools > Alerts garde les appels d'alerte, les urgences P25 et les alertes météo. Chaque type a son son, sa couleur et sa durée à l'écran.",
+              "Radio météo des États-Unis : la radio comprend les alertes codées des canaux NOAA. Après la mise à jour, les veilles et les avertissements sont activés. Changez cela sous Settings > Alerts.",
+              "Un canal peut rester silencieux jusqu'à l'arrivée de son appel. Les appels envoyés en tonalités DTMF fonctionnent aussi, et la radio peut apprendre les tonalités de pager."
+            ]
+          },
+          {
+            "title": "Balayage et usage quotidien",
+            "items": [
+              "Un seul balayage sur plusieurs zones, les canaux P25 avec trunking dans un balayage, et une page spectre.",
+              "Les canaux FM et aviation peuvent être enregistrés. Expérimental.",
+              "Miles et pieds, codes 10, sons de touches plus doux, un mot de passe pour le codeplug, et un démarrage sûr après des plantages."
+            ]
+          },
+          {
+            "title": "Corrigé",
+            "items": [
+              "Trunking P25 : les appels annoncés pendant que la radio est occupée ne sont plus manqués.",
+              "DMR : les appels en clair ne sont plus coupés comme s'ils étaient chiffrés, et un appel sur l'autre intervalle n'est plus joué.",
+              "FM : les voix fortes ne ferment plus le squelch, et le DCS s'ouvre plus vite."
+            ]
+          },
+          {
+            "title": "CPS et application",
+            "items": [
+              "Composez votre propre firmware : cochez ce que vous voulez, et le programme Windows le crée.",
+              "Recherche dans tout, modification en un clic, menus au clic droit.",
+              "Ouvrez les fichiers CHIRP, et importez les systèmes trunking DMR depuis RadioReference.",
+              "Les codeplugs de deux radios ne peuvent plus se mélanger."
+            ]
+          },
+          {
+            "title": "Modifié ou supprimé",
+            "items": [
+              "Les menus de la radio sont uniquement en anglais et en espagnol. Le français et l'italien restent dans le CPS et l'application.",
+              "La radio ne peut plus se régler sur les bandes de téléphonie mobile des États-Unis.",
+              "Settings > Talk & listen s'appelle maintenant Listening, et les réglages des alertes ont leur propre page."
+            ]
+          }
+        ]
+      },
+      "it": {
+        "title": "Novità di sm00Z v3.7.0",
+        "lead": "L'aggiornamento più grande finora: più cose da ascoltare, un elenco degli avvisi e un firmware che puoi comporre tu.",
+        "groups": [
+          {
+            "title": "Nuovo da ascoltare",
+            "items": [
+              "Chiamate P25 Phase 2 sui sistemi trunked, anche registrate e nel registro chiamate. Sperimentale.",
+              "System Fusion (YSF) sui ripetitori radioamatoriali, con entrambi i tipi di voce. Sperimentale.",
+              "Motorola Capacity Plus, un solo sito. Sperimentale.",
+              "Imbarcazioni, messaggi degli aerei e cercapersone, ognuno con la sua pagina sotto Tools. Sperimentale.",
+              "Una pagina per la radio FM con memorie e nomi delle stazioni."
+            ]
+          },
+          {
+            "title": "Avvisi",
+            "items": [
+              "Tools > Alerts conserva chiamate, emergenze P25 e avvisi meteo. Ogni tipo ha il suo suono, colore e tempo sullo schermo.",
+              "Radio meteo statunitense: la radio capisce gli avvisi in codice sui canali NOAA. Dopo l'aggiornamento, preallarmi e allarmi sono attivi. Si cambia in Settings > Alerts.",
+              "Un canale può restare muto finché non arriva la sua chiamata. Funzionano anche le chiamate inviate con toni DTMF, e la radio può apprendere i toni cercapersone."
+            ]
+          },
+          {
+            "title": "Scansione e uso di tutti i giorni",
+            "items": [
+              "Una sola scansione su più zone, canali P25 trunked nella scansione e una pagina con lo spettro.",
+              "I canali FM e di banda aerea si possono registrare. Sperimentale.",
+              "Miglia e piedi, 10-codes, suoni dei tasti più morbidi, una password per il codeplug e un avvio sicuro dopo un blocco."
+            ]
+          },
+          {
+            "title": "Correzioni",
+            "items": [
+              "Trunking P25: le chiamate annunciate mentre la radio è occupata non vanno più perse.",
+              "DMR: le chiamate in chiaro non vengono più silenziate come cifrate, e una chiamata sull'altro timeslot non viene più riprodotta.",
+              "FM: le voci forti non chiudono più lo squelch e il DCS si apre prima."
+            ]
+          },
+          {
+            "title": "CPS e app",
+            "items": [
+              "Crea il tuo firmware: spunta ciò che vuoi e il programma per Windows lo crea.",
+              "Cerca ovunque, modifica con un clic, menu con il tasto destro.",
+              "Apri i file di CHIRP e importa sistemi DMR trunked da RadioReference.",
+              "I codeplug di due radio non possono più mescolarsi."
+            ]
+          },
+          {
+            "title": "Cambiato o tolto",
+            "items": [
+              "I menu della radio sono solo in inglese e spagnolo. Francese e italiano restano nella CPS e nell'app.",
+              "Le bande cellulari statunitensi non si possono più sintonizzare.",
+              "Settings > Talk & listen ora si chiama Listening, e le impostazioni degli avvisi hanno una pagina propria."
+            ]
+          }
+        ]
+      },
+      "ms": {
+        "title": "Apa yang baharu dalam sm00Z v3.7.0",
+        "lead": "Kemas kini terbesar setakat ini: lebih banyak untuk didengar, senarai amaran, dan firmware yang boleh anda susun sendiri.",
+        "groups": [
+          {
+            "title": "Baharu untuk didengar",
+            "items": [
+              "Panggilan P25 Phase 2 pada sistem trunked, turut dirakam dan masuk dalam log panggilan. Eksperimen.",
+              "System Fusion (YSF) pada pengulang radio amatur, kedua-dua jenis suara. Eksperimen.",
+              "Motorola Capacity Plus, satu tapak. Eksperimen.",
+              "Bot, mesej pesawat dan pager, masing-masing dengan halaman sendiri di bawah Tools. Eksperimen.",
+              "Halaman radio FM dengan pratetap dan nama stesen."
+            ]
+          },
+          {
+            "title": "Amaran",
+            "items": [
+              "Tools > Alerts menyimpan panggilan pager, kecemasan P25 dan amaran cuaca. Setiap jenis mempunyai bunyi, warna dan tempoh di skrin sendiri.",
+              "Radio cuaca Amerika Syarikat: radio memahami amaran berkod pada saluran NOAA. Selepas kemas kini, peringatan dan amaran dihidupkan. Ubahnya di Settings > Alerts.",
+              "Saluran boleh kekal senyap sehingga panggilan pagernya tiba. Panggilan yang dihantar sebagai ton sentuh juga berfungsi, dan radio boleh mempelajari ton pager."
+            ]
+          },
+          {
+            "title": "Imbasan dan kegunaan harian",
+            "items": [
+              "Satu imbasan merentas beberapa zon, saluran trunked P25 dalam imbasan, dan halaman spektrum.",
+              "Saluran FM dan jalur udara boleh dirakam. Eksperimen.",
+              "Batu dan kaki, kod 10, bunyi kekunci yang lebih lembut, kata laluan codeplug, dan permulaan selamat selepas ranap."
+            ]
+          },
+          {
+            "title": "Dibaiki",
+            "items": [
+              "Trunking P25: panggilan yang diumumkan semasa radio sibuk tidak lagi terlepas.",
+              "DMR: panggilan biasa tidak lagi disenyapkan kerana disangka disulitkan, dan panggilan pada slot masa yang satu lagi tidak lagi dimainkan.",
+              "FM: suara yang kuat tidak lagi menutup squelch, dan DCS terbuka lebih cepat."
+            ]
+          },
+          {
+            "title": "CPS dan aplikasi",
+            "items": [
+              "Bina firmware anda sendiri: tandakan apa yang anda mahu, dan program Windows membuatnya.",
+              "Cari semuanya, sunting dengan satu klik, menu klik kanan.",
+              "Buka fail CHIRP, dan import sistem trunked DMR daripada RadioReference.",
+              "Codeplug dua radio tidak lagi boleh bercampur."
+            ]
+          },
+          {
+            "title": "Diubah atau dibuang",
+            "items": [
+              "Menu radio hanya dalam bahasa Inggeris dan Sepanyol. Bahasa Perancis dan Itali kekal dalam CPS dan aplikasi.",
+              "Jalur selular Amerika Syarikat tidak lagi boleh ditala.",
+              "Settings > Talk & listen kini dinamakan Listening, dan tetapan amaran mempunyai halaman sendiri."
+            ]
+          }
+        ]
+      },
+      "pl": {
+        "title": "Co nowego w sm00Z v3.7.0",
+        "lead": "Największa jak dotąd aktualizacja: więcej do słuchania, lista alertów i oprogramowanie, które możesz złożyć samodzielnie.",
+        "groups": [
+          {
+            "title": "Nowe rzeczy do słuchania",
+            "items": [
+              "Połączenia P25 Phase 2 w systemach trankingowych, także nagrywane i w dzienniku połączeń. Eksperymentalne.",
+              "System Fusion (YSF) na przemiennikach krótkofalarskich, oba rodzaje głosu. Eksperymentalne.",
+              "Motorola Capacity Plus, jedna stacja. Eksperymentalne.",
+              "Statki, wiadomości z samolotów i pagery, każde z własną stroną w Tools. Eksperymentalne.",
+              "Strona radia FM z zapamiętanymi stacjami i ich nazwami."
+            ]
+          },
+          {
+            "title": "Alerty",
+            "items": [
+              "Tools > Alerts przechowuje wywołania, alarmy P25 i alerty pogodowe. Każdy rodzaj ma własny dźwięk, kolor i czas wyświetlania na ekranie.",
+              "Amerykańskie radio pogodowe: radio rozumie zakodowane alerty na kanałach NOAA. Po aktualizacji zapowiedzi zagrożeń i ostrzeżenia są włączone. Zmienisz to w Settings > Alerts.",
+              "Kanał może milczeć, dopóki nie przyjdzie jego wywołanie. Działają też wywołania wysyłane tonami DTMF, a radio może uczyć się tonów pagerów."
+            ]
+          },
+          {
+            "title": "Skanowanie i codzienne użycie",
+            "items": [
+              "Jedno skanowanie przez kilka stref, trankingowe kanały P25 w skanowaniu i strona widma.",
+              "Można nagrywać kanały FM i pasma lotniczego. Eksperymentalne.",
+              "Mile i stopy, 10-codes, łagodniejsze dźwięki klawiszy, hasło codeplugu i bezpieczny start po zawieszeniach."
+            ]
+          },
+          {
+            "title": "Poprawki",
+            "items": [
+              "Trunking P25: połączenia ogłaszane, gdy radio jest zajęte, nie są już gubione.",
+              "DMR: jawne połączenia nie są już wyciszane jako szyfrowane, a połączenie z drugiej szczeliny nie jest już odtwarzane.",
+              "FM: głośne głosy nie zamykają już blokady szumów, a DCS otwiera ją szybciej."
+            ]
+          },
+          {
+            "title": "CPS i aplikacja",
+            "items": [
+              "Zbuduj własne oprogramowanie: zaznacz, co chcesz, a program dla Windows je utworzy.",
+              "Wyszukiwanie wszystkiego, edycja jednym kliknięciem, menu pod prawym przyciskiem myszy.",
+              "Otwieranie plików CHIRP i import trankingowych systemów DMR z RadioReference.",
+              "Codeplugi dwóch radiotelefonów nie mogą się już pomieszać."
+            ]
+          },
+          {
+            "title": "Zmienione lub usunięte",
+            "items": [
+              "Menu radia są tylko po angielsku i hiszpańsku. Francuski i włoski zostają w CPS i aplikacji.",
+              "Nie można już stroić amerykańskich pasm komórkowych.",
+              "Settings > Talk & listen nazywa się teraz Listening, a ustawienia alertów mają własną stronę."
+            ]
+          }
+        ]
+      },
+      "pt": {
+        "title": "Novidades do sm00Z v3.7.0",
+        "lead": "A maior atualização até agora: mais coisas para ouvir, uma lista de alertas e um firmware que você mesmo pode montar.",
+        "groups": [
+          {
+            "title": "Novidades para ouvir",
+            "items": [
+              "Chamadas P25 Phase 2 em sistemas troncalizados, também gravadas e no registro de chamadas. Experimental.",
+              "System Fusion (YSF) em repetidores de radioamador, nos dois tipos de voz. Experimental.",
+              "Motorola Capacity Plus, um site. Experimental.",
+              "Barcos, mensagens de aeronaves e pagers, cada um com sua própria página em Tools. Experimental.",
+              "Uma página de rádio FM com memórias e nomes das estações."
+            ]
+          },
+          {
+            "title": "Alertas",
+            "items": [
+              "Tools > Alerts guarda acionamentos, emergências P25 e alertas de tempo. Cada tipo tem seu próprio som, cor e tempo na tela.",
+              "Rádio meteorológico dos EUA: o rádio entende os alertas codificados dos canais NOAA. Depois da atualização, os alertas e avisos ficam ligados. Mude isso em Settings > Alerts.",
+              "Um canal pode ficar mudo até chegar o acionamento dele. Acionamentos por tons DTMF também funcionam, e o rádio pode aprender tons de pager."
+            ]
+          },
+          {
+            "title": "Varredura e uso diário",
+            "items": [
+              "Uma só varredura em várias zonas, canais P25 troncalizados na varredura e uma página de espectro.",
+              "Canais FM e de banda aérea podem ser gravados. Experimental.",
+              "Milhas e pés, códigos 10, sons de tecla mais suaves, senha do codeplug e um início seguro depois de travamentos."
+            ]
+          },
+          {
+            "title": "Correções",
+            "items": [
+              "Trunking P25: chamadas anunciadas enquanto o rádio está ocupado não se perdem mais.",
+              "DMR: chamadas abertas não são mais silenciadas como se fossem criptografadas, e uma chamada no outro timeslot não é mais tocada.",
+              "FM: vozes altas não fecham mais o squelch, e o DCS abre mais cedo."
+            ]
+          },
+          {
+            "title": "CPS e app",
+            "items": [
+              "Monte seu próprio firmware: marque o que quer, e o programa para Windows o cria.",
+              "Procure qualquer coisa, edite com um clique e use menus com o botão direito.",
+              "Abra arquivos do CHIRP e importe sistemas DMR troncalizados do RadioReference.",
+              "Codeplugs de dois rádios não podem mais se misturar."
+            ]
+          },
+          {
+            "title": "Alterado ou removido",
+            "items": [
+              "Os menus do rádio estão só em inglês e espanhol. Francês e italiano continuam no CPS e no app.",
+              "As bandas de celular dos EUA não podem mais ser sintonizadas.",
+              "Settings > Talk & listen agora se chama Listening, e os ajustes de alertas têm página própria."
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "title": "Что нового в sm00Z v3.7.0",
+        "lead": "Самое большое обновление на сегодня: больше возможностей для прослушивания, список оповещений и прошивка, которую можно собрать самому.",
+        "groups": [
+          {
+            "title": "Что ещё можно слушать",
+            "items": [
+              "Вызовы P25 Phase 2 в транкинговых системах, в том числе с записью и в журнале вызовов. Эксперимент.",
+              "System Fusion (YSF) на любительских ретрансляторах, оба вида голоса. Эксперимент.",
+              "Motorola Capacity Plus, один сайт. Эксперимент.",
+              "Суда, сообщения самолётов и пейджеры, у каждого своя страница в Tools. Эксперимент.",
+              "Страница FM-радио с памятью станций и их названиями."
+            ]
+          },
+          {
+            "title": "Оповещения",
+            "items": [
+              "Tools > Alerts хранит тоновые вызовы, экстренные вызовы P25 и оповещения о погоде. У каждого вида свой звук, цвет и время показа на экране.",
+              "Погодное радио США: рация понимает кодированные оповещения на каналах NOAA. После обновления включены оповещения об угрозах и предупреждения. Это меняется в Settings > Alerts.",
+              "Канал может молчать, пока не придёт его вызов. Вызовы тональным набором тоже работают, а рация может запоминать пейджерные тоны."
+            ]
+          },
+          {
+            "title": "Сканирование и повседневное использование",
+            "items": [
+              "Одно сканирование по нескольким зонам, транкинговые каналы P25 в сканировании и страница спектра.",
+              "Можно записывать каналы FM и авиадиапазона. Эксперимент.",
+              "Мили и футы, 10-коды, более мягкие звуки клавиш, пароль кодплага и безопасный запуск после сбоев."
+            ]
+          },
+          {
+            "title": "Исправлено",
+            "items": [
+              "Транкинг P25: вызовы, объявленные, пока рация занята, больше не пропускаются.",
+              "DMR: открытые вызовы больше не глушатся как зашифрованные, а вызов на другом таймслоте больше не играет.",
+              "FM: громкие голоса больше не закрывают шумоподавитель, а DCS открывается быстрее."
+            ]
+          },
+          {
+            "title": "CPS и приложение",
+            "items": [
+              "Соберите свою прошивку: отметьте, что нужно, и программа для Windows соберёт её.",
+              "Поиск по всему, правка одним щелчком, меню по правой кнопке мыши.",
+              "Открывайте файлы CHIRP и импортируйте транкинговые системы DMR из RadioReference.",
+              "Кодплаги двух раций больше не могут перепутаться."
+            ]
+          },
+          {
+            "title": "Изменено или убрано",
+            "items": [
+              "Меню рации теперь только на английском и испанском. Французский и итальянский остаются в CPS и приложении.",
+              "Диапазоны сотовой связи США больше нельзя настроить.",
+              "Settings > Talk & listen теперь называется Listening, а у настроек оповещений своя страница."
+            ]
+          }
+        ]
+      },
+      "sr": {
+        "title": "Šta je novo u sm00Z v3.7.0",
+        "lead": "Najveće ažuriranje dosad: više toga za slušanje, lista upozorenja i firmver koji možete sami sastaviti.",
+        "groups": [
+          {
+            "title": "Novo za slušanje",
+            "items": [
+              "P25 Phase 2 pozivi na trunking sistemima, uz snimanje i upis u dnevnik poziva. Eksperimentalno.",
+              "System Fusion (YSF) na radio-amaterskim repetitorima, obe vrste glasa. Eksperimentalno.",
+              "Motorola Capacity Plus, jedna lokacija. Eksperimentalno.",
+              "Brodovi, poruke aviona i pejdžeri, svako sa svojom stranicom pod Tools. Eksperimentalno.",
+              "Stranica FM radija s memorisanim stanicama i nazivima stanica."
+            ]
+          },
+          {
+            "title": "Upozorenja",
+            "items": [
+              "Tools > Alerts čuva dojave, P25 hitne slučajeve i vremenska upozorenja. Svaka vrsta ima svoj zvuk, boju i vreme na ekranu.",
+              "Američki vremenski radio: radio razume kodirana upozorenja na NOAA kanalima. Posle ažuriranja najave i upozorenja su uključeni. To menjate pod Settings > Alerts.",
+              "Kanal može da ćuti dok ne stigne njegova dojava. Rade i dojave poslate tonovima tastature, a radio može i da nauči pejdžerske tonove."
+            ]
+          },
+          {
+            "title": "Skeniranje i svakodnevna upotreba",
+            "items": [
+              "Jedno skeniranje preko više zona, P25 trunking kanali u skeniranju i stranica sa spektrom.",
+              "FM i avio kanali mogu da se snimaju. Eksperimentalno.",
+              "Milje i stope, 10-kodovi, blaži zvuci tastera, lozinka za codeplug i bezbedno pokretanje posle rušenja."
+            ]
+          },
+          {
+            "title": "Ispravljeno",
+            "items": [
+              "P25 trunking: pozivi objavljeni dok je radio zauzet više se ne propuštaju.",
+              "DMR: nešifrovani pozivi više se ne utišavaju kao šifrovani, a poziv na drugom vremenskom slotu više se ne pušta.",
+              "FM: glasni glasovi više ne zatvaraju skvelč, a DCS se otvara brže."
+            ]
+          },
+          {
+            "title": "CPS i aplikacija",
+            "items": [
+              "Napravite svoj firmver: označite šta želite, a Windows program ga pravi.",
+              "Pretraga svega, izmene jednim klikom, meniji na desni klik.",
+              "Otvaranje CHIRP datoteka i uvoz DMR trunking sistema sa RadioReference.",
+              "Codeplug-ovi dva radija više ne mogu da se pomešaju."
+            ]
+          },
+          {
+            "title": "Promenjeno ili uklonjeno",
+            "items": [
+              "Meniji radija su samo na engleskom i španskom. Francuski i italijanski ostaju u CPS-u i aplikaciji.",
+              "Američki opsezi mobilne telefonije više ne mogu da se podese.",
+              "Settings > Talk & listen sada se zove Listening, a podešavanja upozorenja imaju svoju stranicu."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sm00Z-3.6.10",
+      "date": "2026-12-27",
+      "firmware": "sm00Z v3.6.10",
+      "cps": "3.6.10",
+      "en": {
+        "title": "What's new in sm00Z v3.6.10",
+        "lead": "Better reception. The fixes come from RadioFoundry, the project sm00Z is built on.",
+        "groups": [
+          {
+            "title": "Reception",
+            "items": [
+              "FM: on a channel with a tone, long transmissions no longer pull the receiver off frequency.",
+              "DMR: strong signals no longer overload the receiver.",
+              "P25 and NXDN: the start of a weak or disturbed call is found more often.",
+              "P25 trunking: a dropout of up to 3 seconds no longer makes the radio search for the control channel. It was 1 second.",
+              "DMR: a call that follows one cut off in the middle is no longer missed.",
+              "DMR: a channel saved with the wide 25 kHz filter now works, and a disturbed call no longer raises a false emergency alert.",
+              "P25 and NXDN: a channel that did not open at once is tried again every second.",
+              "DMR Tier III: the radio remembers 16 neighbor sites. It was 4.",
+              "RX past bands: the radio refuses what it cannot receive, 628 to 761 MHz and above 880 MHz. From 761 MHz up it hears better.",
+              "Radios with the newer receiver chip: better P25 and NXDN reception. This was not tested on such a radio."
+            ]
+          },
+          {
+            "title": "Settings",
+            "items": [
+              "A setting changed while the radio is very busy is no longer lost."
+            ]
+          }
+        ]
+      },
+      "es": {
+        "title": "Novedades de sm00Z v3.6.10",
+        "lead": "Mejor recepción. Las correcciones vienen de RadioFoundry, el proyecto en el que se basa sm00Z.",
+        "groups": [
+          {
+            "title": "Recepción",
+            "items": [
+              "FM: en un canal con tono, las transmisiones largas ya no desvían el receptor de su frecuencia.",
+              "DMR: las señales fuertes ya no saturan el receptor.",
+              "P25 y NXDN: el comienzo de una llamada débil o con interferencias se detecta más a menudo.",
+              "Trunking P25: un corte de hasta 3 segundos ya no hace que la radio busque el canal de control. Antes era 1 segundo.",
+              "DMR: ya no se pierde la llamada que sigue a otra cortada a la mitad.",
+              "DMR: un canal guardado con el filtro ancho de 25 kHz ahora funciona, y una llamada con interferencias ya no provoca una falsa alerta de emergencia.",
+              "P25 y NXDN: un canal que no se abrió al instante se vuelve a intentar cada segundo.",
+              "DMR Tier III: la radio recuerda 16 sitios vecinos. Antes eran 4.",
+              "RX past bands: la radio rechaza lo que no puede recibir, de 628 a 761 MHz y por encima de 880 MHz. A partir de 761 MHz recibe mejor.",
+              "Radios con el chip receptor más nuevo: mejor recepción de P25 y NXDN. Esto no se probó en una radio de ese tipo."
+            ]
+          },
+          {
+            "title": "Ajustes",
+            "items": [
+              "Un ajuste cambiado mientras la radio está muy ocupada ya no se pierde."
+            ]
+          }
+        ]
+      },
+      "de": {
+        "title": "Neu in sm00Z v3.6.10",
+        "lead": "Besserer Empfang. Die Korrekturen stammen von RadioFoundry, dem Projekt, auf dem sm00Z aufbaut.",
+        "groups": [
+          {
+            "title": "Empfang",
+            "items": [
+              "FM: Auf einem Kanal mit Ton ziehen lange Durchgänge den Empfänger nicht mehr von der Frequenz weg.",
+              "DMR: Starke Signale übersteuern den Empfänger nicht mehr.",
+              "P25 und NXDN: Der Anfang eines schwachen oder gestörten Rufs wird öfter erkannt.",
+              "P25-Bündelfunk: Nach einem Aussetzer von bis zu 3 Sekunden sucht das Funkgerät den Kontrollkanal nicht mehr neu. Bisher war es 1 Sekunde.",
+              "DMR: Ein Ruf nach einem mittendrin abgebrochenen Ruf wird nicht mehr verpasst.",
+              "DMR: Ein mit dem breiten 25-kHz-Filter gespeicherter Kanal funktioniert jetzt, und ein gestörter Ruf löst keinen falschen Notrufalarm mehr aus.",
+              "P25 und NXDN: Ein Kanal, der sich nicht sofort öffnete, wird jede Sekunde erneut versucht.",
+              "DMR Tier III: Das Funkgerät merkt sich 16 Nachbarstandorte. Bisher waren es 4.",
+              "RX past bands: Das Funkgerät lehnt ab, was es nicht empfangen kann: 628 bis 761 MHz und über 880 MHz. Ab 761 MHz empfängt es besser.",
+              "Funkgeräte mit dem neueren Empfängerchip: besserer Empfang von P25 und NXDN. Das wurde nicht auf einem solchen Gerät getestet."
+            ]
+          },
+          {
+            "title": "Einstellungen",
+            "items": [
+              "Eine Einstellung, die Sie ändern, während das Funkgerät stark beschäftigt ist, geht nicht mehr verloren."
+            ]
+          }
+        ]
+      },
+      "el": {
+        "title": "Τι νέο υπάρχει στο sm00Z v3.6.10",
+        "lead": "Καλύτερη λήψη. Οι διορθώσεις προέρχονται από το RadioFoundry, το έργο στο οποίο βασίζεται το sm00Z.",
+        "groups": [
+          {
+            "title": "Λήψη",
+            "items": [
+              "FM: σε κανάλι με τόνο, οι μεγάλες εκπομπές δεν βγάζουν πια τον δέκτη από τη συχνότητα.",
+              "DMR: τα ισχυρά σήματα δεν υπερφορτώνουν πια τον δέκτη.",
+              "P25 και NXDN: η αρχή μιας αδύναμης ή διαταραγμένης κλήσης εντοπίζεται πιο συχνά.",
+              "P25 trunking: μια διακοπή έως 3 δευτερόλεπτα δεν κάνει πια τον ασύρματο να ψάχνει το κανάλι ελέγχου. Πριν ήταν 1 δευτερόλεπτο.",
+              "DMR: μια κλήση που ακολουθεί μια άλλη που κόπηκε στη μέση δεν χάνεται πια.",
+              "DMR: ένα κανάλι αποθηκευμένο με το πλατύ φίλτρο 25 kHz λειτουργεί τώρα, και μια διαταραγμένη κλήση δεν προκαλεί πια ψευδή συναγερμό έκτακτης ανάγκης.",
+              "P25 και NXDN: ένα κανάλι που δεν άνοιξε αμέσως δοκιμάζεται ξανά κάθε δευτερόλεπτο.",
+              "DMR Tier III: ο ασύρματος θυμάται 16 γειτονικούς σταθμούς. Πριν ήταν 4.",
+              "RX past bands: ο ασύρματος απορρίπτει ό,τι δεν μπορεί να λάβει, από 628 έως 761 MHz και πάνω από 880 MHz. Από 761 MHz και πάνω ακούει καλύτερα.",
+              "Ασύρματοι με το νεότερο τσιπ δέκτη: καλύτερη λήψη P25 και NXDN. Αυτό δεν δοκιμάστηκε σε τέτοιον ασύρματο."
+            ]
+          },
+          {
+            "title": "Ρυθμίσεις",
+            "items": [
+              "Μια ρύθμιση που αλλάζει όταν ο ασύρματος είναι πολύ απασχολημένος δεν χάνεται πια."
+            ]
+          }
+        ]
+      },
+      "fil": {
+        "title": "Ano ang bago sa sm00Z v3.6.10",
+        "lead": "Mas mahusay na pagtanggap. Galing ang mga pag-aayos sa RadioFoundry, ang proyektong pinagbatayan ng sm00Z.",
+        "groups": [
+          {
+            "title": "Pagtanggap",
+            "items": [
+              "FM: sa channel na may tono, hindi na inaalis ng mahahabang transmisyon ang receiver sa frequency nito.",
+              "DMR: hindi na nag-o-overload ang receiver dahil sa malalakas na signal.",
+              "P25 at NXDN: mas madalas nang nahahanap ang simula ng mahina o may sagabal na tawag.",
+              "P25 trunking: hindi na hinahanap ng radyo ang control channel kapag nawala ang signal nang hanggang 3 segundo. Dati ay 1 segundo.",
+              "DMR: hindi na nakakaligtaan ang tawag na kasunod ng naputol sa gitna.",
+              "DMR: gumagana na ang channel na na-save na may malapad na 25 kHz na filter, at hindi na nagdudulot ng maling emergency alert ang tawag na may sagabal.",
+              "P25 at NXDN: sinusubukan muli bawat segundo ang channel na hindi agad nagbukas.",
+              "DMR Tier III: natatandaan ng radyo ang 16 na kalapit na site. Dati ay 4.",
+              "RX past bands: tinatanggihan ng radyo ang hindi nito kayang tanggapin, 628 hanggang 761 MHz at higit sa 880 MHz. Mula 761 MHz pataas, mas malinaw ang pagtanggap nito.",
+              "Mga radyong may mas bagong receiver chip: mas mahusay na pagtanggap ng P25 at NXDN. Hindi ito nasubukan sa ganoong radyo."
+            ]
+          },
+          {
+            "title": "Mga setting",
+            "items": [
+              "Hindi na nawawala ang setting na binago habang abalang-abala ang radyo."
+            ]
+          }
+        ]
+      },
+      "fr": {
+        "title": "Nouveautés de sm00Z v3.6.10",
+        "lead": "Meilleure réception. Les corrections viennent de RadioFoundry, le projet sur lequel repose sm00Z.",
+        "groups": [
+          {
+            "title": "Réception",
+            "items": [
+              "FM : sur un canal avec tonalité, les longues transmissions ne décalent plus le récepteur de sa fréquence.",
+              "DMR : les signaux forts ne saturent plus le récepteur.",
+              "P25 et NXDN : le début d'un appel faible ou perturbé est détecté plus souvent.",
+              "Trunking P25 : une coupure de 3 secondes au plus ne fait plus chercher le canal de contrôle à la radio. C'était 1 seconde.",
+              "DMR : un appel qui suit un appel coupé au milieu n'est plus manqué.",
+              "DMR : un canal enregistré avec le filtre large de 25 kHz fonctionne maintenant, et un appel perturbé ne déclenche plus de fausse alerte d'urgence.",
+              "P25 et NXDN : un canal qui ne s'est pas ouvert tout de suite est réessayé chaque seconde.",
+              "DMR Tier III : la radio retient 16 sites voisins. C'était 4.",
+              "RX past bands : la radio refuse ce qu'elle ne peut pas recevoir, de 628 à 761 MHz et au-dessus de 880 MHz. À partir de 761 MHz, elle reçoit mieux.",
+              "Radios avec la puce de réception plus récente : meilleure réception P25 et NXDN. Cela n'a pas été testé sur une telle radio."
+            ]
+          },
+          {
+            "title": "Réglages",
+            "items": [
+              "Un réglage changé pendant que la radio est très occupée n'est plus perdu."
+            ]
+          }
+        ]
+      },
+      "it": {
+        "title": "Novità di sm00Z v3.6.10",
+        "lead": "Ricezione migliore. Le correzioni vengono da RadioFoundry, il progetto su cui si basa sm00Z.",
+        "groups": [
+          {
+            "title": "Ricezione",
+            "items": [
+              "FM: su un canale con tono, le trasmissioni lunghe non spostano più il ricevitore dalla frequenza.",
+              "DMR: i segnali forti non saturano più il ricevitore.",
+              "P25 e NXDN: l'inizio di una chiamata debole o disturbata viene trovato più spesso.",
+              "Trunking P25: un'interruzione fino a 3 secondi non fa più cercare alla radio il canale di controllo. Prima era 1 secondo.",
+              "DMR: una chiamata che segue un'altra interrotta a metà non va più persa.",
+              "DMR: un canale salvato con il filtro largo da 25 kHz ora funziona, e una chiamata disturbata non provoca più un falso allarme di emergenza.",
+              "P25 e NXDN: un canale che non si è aperto subito viene ritentato ogni secondo.",
+              "DMR Tier III: la radio ricorda 16 siti vicini. Prima erano 4.",
+              "RX past bands: la radio rifiuta ciò che non può ricevere, da 628 a 761 MHz e oltre 880 MHz. Da 761 MHz in su riceve meglio.",
+              "Radio con il chip ricevitore più recente: ricezione P25 e NXDN migliore. Non è stato provato su una radio di questo tipo."
+            ]
+          },
+          {
+            "title": "Impostazioni",
+            "items": [
+              "Un'impostazione cambiata mentre la radio è molto occupata non va più persa."
+            ]
+          }
+        ]
+      },
+      "ms": {
+        "title": "Apa yang baharu dalam sm00Z v3.6.10",
+        "lead": "Penerimaan lebih baik. Pembaikan ini datang daripada RadioFoundry, projek yang menjadi asas sm00Z.",
+        "groups": [
+          {
+            "title": "Penerimaan",
+            "items": [
+              "FM: pada saluran bernada, penghantaran panjang tidak lagi menarik penerima keluar daripada frekuensinya.",
+              "DMR: isyarat kuat tidak lagi membebankan penerima.",
+              "P25 dan NXDN: permulaan panggilan yang lemah atau terganggu lebih kerap dikesan.",
+              "Trunking P25: gangguan sehingga 3 saat tidak lagi membuat radio mencari saluran kawalan. Dahulu 1 saat.",
+              "DMR: panggilan selepas panggilan yang terputus di tengah jalan tidak lagi terlepas.",
+              "DMR: saluran yang disimpan dengan penapis lebar 25 kHz kini berfungsi, dan panggilan yang terganggu tidak lagi mencetuskan amaran kecemasan palsu.",
+              "P25 dan NXDN: saluran yang tidak terus terbuka dicuba semula setiap saat.",
+              "DMR Tier III: radio mengingati 16 tapak jiran. Dahulu 4.",
+              "RX past bands: radio menolak apa yang tidak dapat diterimanya, 628 hingga 761 MHz dan melebihi 880 MHz. Dari 761 MHz ke atas, penerimaannya lebih baik.",
+              "Radio dengan cip penerima yang lebih baharu: penerimaan P25 dan NXDN lebih baik. Ini tidak diuji pada radio sedemikian."
+            ]
+          },
+          {
+            "title": "Tetapan",
+            "items": [
+              "Tetapan yang diubah semasa radio sangat sibuk tidak lagi hilang."
+            ]
+          }
+        ]
+      },
+      "pl": {
+        "title": "Co nowego w sm00Z v3.6.10",
+        "lead": "Lepszy odbiór. Poprawki pochodzą z RadioFoundry, projektu, na którym opiera się sm00Z.",
+        "groups": [
+          {
+            "title": "Odbiór",
+            "items": [
+              "FM: na kanale z tonem długie transmisje nie odciągają już odbiornika od częstotliwości.",
+              "DMR: silne sygnały nie przesterowują już odbiornika.",
+              "P25 i NXDN: początek słabego lub zakłóconego połączenia jest częściej wykrywany.",
+              "Trunking P25: zanik do 3 sekund nie powoduje już szukania kanału sterującego. Wcześniej była to 1 sekunda.",
+              "DMR: połączenie następujące po przerwanym w połowie nie jest już gubione.",
+              "DMR: kanał zapisany z szerokim filtrem 25 kHz teraz działa, a zakłócone połączenie nie wywołuje już fałszywego alarmu.",
+              "P25 i NXDN: kanał, który nie otworzył się od razu, jest ponawiany co sekundę.",
+              "DMR Tier III: radio pamięta 16 sąsiednich stacji. Wcześniej były 4.",
+              "RX past bands: radio odrzuca to, czego nie może odebrać: od 628 do 761 MHz i powyżej 880 MHz. Od 761 MHz w górę odbiera lepiej.",
+              "Radia z nowszym układem odbiornika: lepszy odbiór P25 i NXDN. Nie sprawdzono tego na takim radiu."
+            ]
+          },
+          {
+            "title": "Ustawienia",
+            "items": [
+              "Ustawienie zmienione, gdy radio jest bardzo zajęte, już nie ginie."
+            ]
+          }
+        ]
+      },
+      "pt": {
+        "title": "Novidades do sm00Z v3.6.10",
+        "lead": "Melhor recepção. As correções vêm do RadioFoundry, o projeto em que o sm00Z se baseia.",
+        "groups": [
+          {
+            "title": "Recepção",
+            "items": [
+              "FM: em um canal com tom, transmissões longas não tiram mais o receptor da frequência.",
+              "DMR: sinais fortes não sobrecarregam mais o receptor.",
+              "P25 e NXDN: o início de uma chamada fraca ou com interferência é encontrado com mais frequência.",
+              "Trunking P25: uma falha de até 3 segundos não faz mais o rádio procurar o canal de controle. Antes era 1 segundo.",
+              "DMR: uma chamada que vem depois de outra cortada no meio não se perde mais.",
+              "DMR: um canal salvo com o filtro largo de 25 kHz agora funciona, e uma chamada com interferência não gera mais um falso alerta de emergência.",
+              "P25 e NXDN: um canal que não abriu na hora é tentado de novo a cada segundo.",
+              "DMR Tier III: o rádio lembra 16 sites vizinhos. Antes eram 4.",
+              "RX past bands: o rádio recusa o que não consegue receber, de 628 a 761 MHz e acima de 880 MHz. A partir de 761 MHz, ele recebe melhor.",
+              "Rádios com o chip receptor mais novo: melhor recepção de P25 e NXDN. Isso não foi testado em um rádio desse tipo."
+            ]
+          },
+          {
+            "title": "Configurações",
+            "items": [
+              "Uma configuração alterada enquanto o rádio está muito ocupado não se perde mais."
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "title": "Что нового в sm00Z v3.6.10",
+        "lead": "Приём стал лучше. Исправления взяты из RadioFoundry, проекта, на котором основан sm00Z.",
+        "groups": [
+          {
+            "title": "Приём",
+            "items": [
+              "FM: на канале с тоном длинные передачи больше не уводят приёмник с частоты.",
+              "DMR: сильные сигналы больше не перегружают приёмник.",
+              "P25 и NXDN: начало слабого вызова или вызова с помехами находится чаще.",
+              "Транкинг P25: после пропадания сигнала до 3 секунд рация больше не ищет канал управления. Раньше была 1 секунда.",
+              "DMR: вызов, следующий за оборвавшимся на середине, больше не пропускается.",
+              "DMR: канал, сохранённый с широким фильтром 25 кГц, теперь работает, а вызов с помехами больше не вызывает ложную тревогу.",
+              "P25 и NXDN: канал, который не открылся сразу, проверяется снова каждую секунду.",
+              "DMR Tier III: рация помнит 16 соседних станций. Раньше было 4.",
+              "RX past bands: рация отклоняет то, что не может принять: от 628 до 761 МГц и выше 880 МГц. От 761 МГц и выше она принимает лучше.",
+              "Рации с более новой микросхемой приёмника: лучше приём P25 и NXDN. На такой рации это не проверялось."
+            ]
+          },
+          {
+            "title": "Настройки",
+            "items": [
+              "Настройка, изменённая, когда рация сильно занята, больше не теряется."
+            ]
+          }
+        ]
+      },
+      "sr": {
+        "title": "Šta je novo u sm00Z v3.6.10",
+        "lead": "Bolji prijem. Ispravke potiču iz projekta RadioFoundry, na kom je sm00Z zasnovan.",
+        "groups": [
+          {
+            "title": "Prijem",
+            "items": [
+              "FM: na kanalu sa tonom duga emitovanja više ne pomeraju prijemnik sa frekvencije.",
+              "DMR: jaki signali više ne preopterećuju prijemnik.",
+              "P25 i NXDN: početak slabog ili ometanog poziva češće se pronalazi.",
+              "P25 trunking: prekid do 3 sekunde više ne tera radio da traži kontrolni kanal. Ranije je to bila 1 sekunda.",
+              "DMR: poziv koji sledi posle poziva prekinutog na sredini više se ne propušta.",
+              "DMR: kanal sačuvan sa širokim filterom od 25 kHz sada radi, a ometan poziv više ne izaziva lažno upozorenje za hitan slučaj.",
+              "P25 i NXDN: kanal koji se nije odmah otvorio pokušava se ponovo svake sekunde.",
+              "DMR Tier III: radio pamti 16 susednih lokacija. Ranije su bile 4.",
+              "RX past bands: radio odbija ono što ne može da primi, od 628 do 761 MHz i iznad 880 MHz. Od 761 MHz naviše prima bolje.",
+              "Radiji sa novijim čipom prijemnika: bolji prijem za P25 i NXDN. To nije isprobano na takvom radiju."
+            ]
+          },
+          {
+            "title": "Podešavanja",
+            "items": [
+              "Podešavanje promenjeno dok je radio veoma zauzet više se ne gubi."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sm00Z-3.6.9",
+      "tour": true,
+      "date": "2026-12-26",
+      "firmware": "sm00Z v3.6.9",
+      "cps": "3.6.9",
+      "en": {
+        "title": "Welcome to sm00Z v3.6.9",
+        "lead": "This is the first public version, so here is what it can do. After an update, this window shows only what changed.",
+        "groups": [
+          {
+            "title": "It only listens",
+            "items": [
+              "The radio receives only. After the install it can't transmit, not even in an emergency.",
+              "You can go back to Baofeng's firmware with the full backup you make first.",
+              "Free and open source. No account, and nothing about you is sent."
+            ]
+          },
+          {
+            "title": "What it can hear",
+            "items": [
+              "P25, conventional and trunked, and DMR. P25 Phase 2 calls on trunked systems are experimental.",
+              "NXDN. Experimental: M17, D-STAR and System Fusion.",
+              "FM with tones, the AM air band, and broadcast FM on a page with presets and station names.",
+              "APRS positions and messages, with a map on the radio.",
+              "DMR Tier III and Connect Plus trunking, tested much less. Motorola Capacity Plus of one site is experimental.",
+              "Experimental: pagers, boats, aircraft messages, and 700 and 800 MHz, where reception may be weak.",
+              "Encrypted calls stay silent."
+            ]
+          },
+          {
+            "title": "P25 trunking",
+            "items": [
+              "Follows the talk groups you choose and moves to the strongest site.",
+              "The zone can follow the site you hear, so your channels change with you.",
+              "Three priority levels: a more important call can interrupt a less important one.",
+              "Lock out talk groups you never want to hear.",
+              "Patched calls and emergency calls are shown as such.",
+              "Add systems, control channels and priorities on the radio itself."
+            ]
+          },
+          {
+            "title": "Recordings and call log",
+            "items": [
+              "Records the P25 and DMR calls you hear: about 3½ hours of P25, or 5 of DMR. FM and AM channels too, if you choose them (experimental).",
+              "Record every call, only priorities, or only the talk groups you pick.",
+              "Replay the last call with one key, and lock calls you want to keep.",
+              "The log remembers about 10,000 calls.",
+              "On the computer, play calls and save them as WAV files."
+            ]
+          },
+          {
+            "title": "Searching",
+            "items": [
+              "Scan channels, one zone or several, with priority channels, or watch two channels at once.",
+              "VFO auto-detect finds out whether a signal is FM, DMR, P25, NXDN, M17, D-STAR or System Fusion.",
+              "Spectrum draws the signals around a frequency.",
+              "Experimental: Monitor Scan looks for signals in a band, and Morse reads code."
+            ]
+          },
+          {
+            "title": "Alerts",
+            "items": [
+              "Fire tone pages, P25 and DMR emergencies and your own pagers, each with its own sound, color and time on the screen.",
+              "US weather alerts, while the radio is on a NOAA weather channel. Experimental.",
+              "A list keeps them while the radio is off.",
+              "A channel can stay quiet until its page comes, and the radio can learn pager tones.",
+              "MDC-1200 shows who is talking on FM."
+            ]
+          },
+          {
+            "title": "Screen, light and sound",
+            "items": [
+              "Home shows the talk group, the caller, the site, the signal and the priority.",
+              "Names for callers, from your contacts and the DMR ID database.",
+              "The light on top is green for a call, red for Priority 1, and flashes red for an emergency.",
+              "Speaker EQ for digital voice, with six settings.",
+              "The clock sets itself by GPS.",
+              "Buttons you can assign, an optional startup PIN and a codeplug password.",
+              "Menus in English and Spanish."
+            ]
+          },
+          {
+            "title": "Codeplug editor",
+            "items": [
+              "Read, edit and write everything on the radio: up to 4,000 channels, 500 zones and 10,000 contacts.",
+              "A guided start for your first channels.",
+              "Import P25 and DMR trunked systems from RadioReference, and channel lists from CHIRP.",
+              "Nearly every radio setting, on pages of its own.",
+              "Check finds problems and takes you to them.",
+              "If the cable comes loose while writing, the old codeplug stays in use."
+            ]
+          },
+          {
+            "title": "Flasher and Recovery",
+            "items": [
+              "Install and update sm00Z in a few steps. The factory calibration stays.",
+              "Build your own firmware: check what you want, and the Windows program makes it. Satellites and SSTV pictures (experimental) are only there.",
+              "A first install needs a checked backup, and stops at a radio it doesn't know.",
+              "Step-by-step help for a radio that won't start.",
+              "Recovery copies the whole radio and puts it back, in this program or in sm00Z Rescue. Neither is in the web version."
+            ]
+          },
+          {
+            "title": "On your phone, in your language",
+            "items": [
+              "The Android app edits codeplugs, updates the radio, makes full backups and plays recordings, with a USB adapter.",
+              "The CPS, sm00Z Rescue and the app are in 12 languages. No native speaker has checked them yet."
+            ]
+          }
+        ]
+      },
+      "es": {
+        "title": "Le damos la bienvenida a sm00Z v3.6.9",
+        "lead": "Esta es la primera versión pública, así que aquí está lo que puede hacer. Después de una actualización, esta ventana muestra solo lo que cambió.",
+        "groups": [
+          {
+            "title": "Solo escucha",
+            "items": [
+              "La radio solo recibe. Después de la instalación no puede transmitir, ni siquiera en una emergencia.",
+              "Puede volver al firmware de Baofeng con la copia completa que hace al principio.",
+              "Gratis y de código abierto. Sin cuenta, y no se envía nada sobre usted."
+            ]
+          },
+          {
+            "title": "Lo que puede oír",
+            "items": [
+              "P25, convencional y troncalizado, y DMR. Las llamadas P25 Phase 2 en sistemas troncalizados son experimentales.",
+              "NXDN. Experimental: M17, D-STAR y System Fusion.",
+              "FM con tonos, la banda aérea en AM y la radio FM comercial en una página con memorias y nombres de emisora.",
+              "Posiciones y mensajes APRS, con un mapa en la radio.",
+              "Troncalizado DMR Tier III y Connect Plus, mucho menos probado. Motorola Capacity Plus de un solo sitio es experimental.",
+              "Experimental: buscapersonas, barcos, mensajes de aviones, y 700 y 800 MHz, donde la recepción puede ser débil.",
+              "Las llamadas cifradas quedan en silencio."
+            ]
+          },
+          {
+            "title": "Troncalizado P25",
+            "items": [
+              "Sigue los talkgroups que usted elija y pasa al sitio con mejor señal.",
+              "La zona puede seguir al sitio que oye, así los canales cambian con usted.",
+              "Tres niveles de prioridad: una llamada más importante puede interrumpir a otra menos importante.",
+              "Bloquee los talkgroups que nunca quiera oír.",
+              "Las llamadas enlazadas y las de emergencia se muestran como tales.",
+              "Añada sistemas, canales de control y prioridades en la propia radio."
+            ]
+          },
+          {
+            "title": "Grabaciones y registro de llamadas",
+            "items": [
+              "Graba las llamadas P25 y DMR que usted oye: unas 3½ horas de P25, o 5 de DMR. También canales FM y AM, si los elige (experimental).",
+              "Grabe todas las llamadas, solo las prioritarias o solo los talkgroups que elija.",
+              "Repita la última llamada con una tecla y bloquee las que quiera conservar.",
+              "El registro recuerda unas 10 000 llamadas.",
+              "En el ordenador, reproduzca las llamadas y guárdelas como archivos WAV."
+            ]
+          },
+          {
+            "title": "Búsqueda",
+            "items": [
+              "Escanee canales, una zona o varias, con canales prioritarios, o vigile dos canales a la vez.",
+              "La detección automática del VFO averigua si una señal es FM, DMR, P25, NXDN, M17, D-STAR o System Fusion.",
+              "Espectro dibuja las señales alrededor de una frecuencia.",
+              "Experimental: Monitor Scan busca señales en una banda y Morse lee código morse."
+            ]
+          },
+          {
+            "title": "Alertas",
+            "items": [
+              "Avisos por tonos de bomberos, emergencias P25 y DMR y sus propios buscapersonas, cada uno con su sonido, su color y su tiempo en la pantalla.",
+              "Alertas del tiempo de EE. UU., mientras la radio está en un canal del tiempo de la NOAA. Experimental.",
+              "Una lista las conserva mientras la radio está apagada.",
+              "Un canal puede quedar en silencio hasta que llegue su aviso, y la radio puede aprender tonos de aviso.",
+              "MDC-1200 muestra quién habla en FM."
+            ]
+          },
+          {
+            "title": "Pantalla, luz y sonido",
+            "items": [
+              "La pantalla de inicio muestra el talkgroup, quién llama, el sitio, la señal y la prioridad.",
+              "Nombres para quienes llaman, de sus contactos y de la base de datos de ID DMR.",
+              "La luz de arriba es verde con una llamada, roja con Prioridad 1 y parpadea en rojo en una emergencia.",
+              "Ecualizador del altavoz para la voz digital, con seis ajustes.",
+              "El reloj se ajusta solo por GPS.",
+              "Botones que puede asignar, un PIN de inicio opcional y una contraseña del codeplug.",
+              "Menús en inglés y español."
+            ]
+          },
+          {
+            "title": "Editor de codeplugs",
+            "items": [
+              "Lea, edite y escriba todo lo que hay en la radio: hasta 4000 canales, 500 zonas y 10 000 contactos.",
+              "Un inicio guiado para sus primeros canales.",
+              "Importe sistemas troncalizados P25 y DMR de RadioReference, y listas de canales de CHIRP.",
+              "Casi todos los ajustes de la radio, en sus propias páginas.",
+              "La comprobación encuentra problemas y le lleva hasta ellos.",
+              "Si el cable se suelta mientras se escribe, el codeplug anterior sigue en uso."
+            ]
+          },
+          {
+            "title": "Instalador y recuperación",
+            "items": [
+              "Instale y actualice sm00Z en pocos pasos. La calibración de fábrica se conserva.",
+              "Haga su propio firmware: marque lo que quiere y el programa de Windows lo hace. Los satélites y las imágenes SSTV (experimentales) solo están ahí.",
+              "La primera instalación exige una copia comprobada y se detiene ante una radio que no conoce.",
+              "Ayuda paso a paso para una radio que no arranca.",
+              "La recuperación copia toda la radio y la restaura, en este programa o en sm00Z Rescue. En la versión web no está ninguno de los dos."
+            ]
+          },
+          {
+            "title": "En su teléfono y en su idioma",
+            "items": [
+              "La aplicación para Android edita codeplugs, actualiza la radio, hace copias completas y reproduce grabaciones, con un adaptador USB.",
+              "El CPS, sm00Z Rescue y la aplicación están en 12 idiomas. Ningún hablante nativo los ha revisado todavía."
+            ]
+          }
+        ]
+      },
+      "de": {
+        "title": "Willkommen bei sm00Z v3.6.9",
+        "lead": "Das ist die erste öffentliche Version, deshalb steht hier, was sie kann. Nach einem Update zeigt dieses Fenster nur, was sich geändert hat.",
+        "groups": [
+          {
+            "title": "Es hört nur zu",
+            "items": [
+              "Das Funkgerät empfängt nur. Nach der Installation kann es nicht senden, auch nicht im Notfall.",
+              "Mit der vollständigen Sicherung vom Anfang können Sie zur Firmware von Baofeng zurück.",
+              "Kostenlos und quelloffen. Kein Konto, und nichts über Sie wird gesendet."
+            ]
+          },
+          {
+            "title": "Was es hören kann",
+            "items": [
+              "P25, konventionell und im Bündelfunk, und DMR. P25-Phase-2-Rufe in Bündelfunksystemen sind experimentell.",
+              "NXDN. Experimentell: M17, D-STAR und System Fusion.",
+              "FM mit Tönen, das AM-Flugfunkband und UKW-Rundfunk auf einer Seite mit Senderspeichern und Sendernamen.",
+              "APRS-Positionen und -Nachrichten, mit einer Karte auf dem Funkgerät.",
+              "Bündelfunk nach DMR Tier III und Connect Plus, viel weniger getestet. Motorola Capacity Plus mit einem Standort ist experimentell.",
+              "Experimentell: Pager, Schiffe, Flugzeugnachrichten sowie 700 und 800 MHz, wo der Empfang schwach sein kann.",
+              "Verschlüsselte Rufe bleiben stumm."
+            ]
+          },
+          {
+            "title": "P25-Bündelfunk",
+            "items": [
+              "Folgt den Sprechgruppen, die Sie wählen, und wechselt zum stärksten Standort.",
+              "Die Zone kann dem Standort folgen, den Sie hören: Ihre Kanäle wechseln mit Ihnen.",
+              "Drei Prioritätsstufen: Ein wichtigerer Ruf kann einen weniger wichtigen unterbrechen.",
+              "Sperren Sie Sprechgruppen, die Sie nie hören wollen.",
+              "Zusammengeschaltete Rufe und Notrufe werden als solche angezeigt.",
+              "Fügen Sie Systeme, Steuerkanäle und Prioritäten direkt am Funkgerät hinzu."
+            ]
+          },
+          {
+            "title": "Aufnahmen und Rufprotokoll",
+            "items": [
+              "Nimmt die P25- und DMR-Rufe auf, die Sie hören: etwa 3½ Stunden P25 oder 5 Stunden DMR. Auf Wunsch auch FM- und AM-Kanäle (experimentell).",
+              "Nehmen Sie alle Rufe auf, nur die mit Priorität oder nur die gewählten Sprechgruppen.",
+              "Wiederholen Sie den letzten Ruf mit einer Taste, und schützen Sie Rufe, die Sie behalten wollen.",
+              "Das Protokoll merkt sich etwa 10.000 Rufe.",
+              "Am Computer können Sie Rufe abspielen und als WAV-Dateien speichern."
+            ]
+          },
+          {
+            "title": "Suchen",
+            "items": [
+              "Durchsuchen Sie Kanäle, eine Zone oder mehrere, mit Prioritätskanälen, oder überwachen Sie zwei Kanäle zugleich.",
+              "Die automatische VFO-Erkennung findet heraus, ob ein Signal FM, DMR, P25, NXDN, M17, D-STAR oder System Fusion ist.",
+              "Spektrum zeichnet die Signale rund um eine Frequenz.",
+              "Experimentell: Monitor Scan sucht Signale in einem Band, und Morse liest Morsezeichen."
+            ]
+          },
+          {
+            "title": "Alarme",
+            "items": [
+              "Feuerwehr-Alarmierungen, P25- und DMR-Notrufe und Ihre eigenen Pager, jeweils mit eigenem Ton, eigener Farbe und eigener Anzeigedauer.",
+              "US-Wetterwarnungen, während das Funkgerät auf einem NOAA-Wetterkanal ist. Experimentell.",
+              "Eine Liste bewahrt sie auf, während das Funkgerät aus ist.",
+              "Ein Kanal kann stumm bleiben, bis seine Alarmierung kommt, und das Funkgerät kann Pagertöne lernen.",
+              "MDC-1200 zeigt, wer auf FM spricht."
+            ]
+          },
+          {
+            "title": "Anzeige, Licht und Ton",
+            "items": [
+              "Der Startbildschirm zeigt Sprechgruppe, Rufer, Standort, Signal und Priorität.",
+              "Namen für Rufer, aus Ihren Kontakten und der DMR-ID-Datenbank.",
+              "Das Licht oben ist bei einem Ruf grün, bei Priorität 1 rot und blinkt bei einem Notruf rot.",
+              "Lautsprecher-Klangregelung für digitale Sprache, mit sechs Einstellungen.",
+              "Die Uhr stellt sich selbst per GPS.",
+              "Frei belegbare Tasten, eine Start-PIN auf Wunsch und ein Codeplug-Passwort.",
+              "Menüs auf Englisch und Spanisch."
+            ]
+          },
+          {
+            "title": "Codeplug-Editor",
+            "items": [
+              "Lesen, bearbeiten und schreiben Sie alles auf dem Funkgerät: bis zu 4.000 Kanäle, 500 Zonen und 10.000 Kontakte.",
+              "Ein geführter Einstieg für Ihre ersten Kanäle.",
+              "Importieren Sie P25- und DMR-Bündelfunksysteme von RadioReference und Kanallisten aus CHIRP.",
+              "Fast alle Einstellungen des Funkgeräts, auf eigenen Seiten.",
+              "Die Prüfung findet Probleme und bringt Sie direkt dorthin.",
+              "Löst sich das Kabel beim Schreiben, bleibt der alte Codeplug in Gebrauch."
+            ]
+          },
+          {
+            "title": "Flasher und Wiederherstellung",
+            "items": [
+              "Installieren und aktualisieren Sie sm00Z in wenigen Schritten. Die Werkskalibrierung bleibt.",
+              "Eigene Firmware erstellen: Haken Sie an, was Sie wollen, und das Windows-Programm erstellt sie. Satelliten und SSTV-Bilder (experimentell) gibt es nur dort.",
+              "Eine erste Installation verlangt eine geprüfte Sicherung und hält bei einem unbekannten Funkgerät an.",
+              "Hilfe Schritt für Schritt, wenn ein Funkgerät nicht startet.",
+              "Die Wiederherstellung kopiert das ganze Funkgerät und spielt es zurück, in diesem Programm oder in sm00Z Rescue. In der Webversion ist beides nicht enthalten."
+            ]
+          },
+          {
+            "title": "Auf Ihrem Telefon, in Ihrer Sprache",
+            "items": [
+              "Die Android-App bearbeitet Codeplugs, aktualisiert das Funkgerät, macht vollständige Sicherungen und spielt Aufnahmen ab, mit einem USB-Adapter.",
+              "Die CPS, sm00Z Rescue und die App gibt es in 12 Sprachen. Kein Muttersprachler hat sie bisher geprüft."
+            ]
+          }
+        ]
+      },
+      "el": {
+        "title": "Καλώς ήρθατε στο sm00Z v3.6.9",
+        "lead": "Αυτή είναι η πρώτη δημόσια έκδοση, οπότε εδώ θα δείτε τι μπορεί να κάνει. Μετά από μια ενημέρωση, αυτό το παράθυρο δείχνει μόνο ό,τι άλλαξε.",
+        "groups": [
+          {
+            "title": "Μόνο ακούει",
+            "items": [
+              "Ο ασύρματος μόνο λαμβάνει. Μετά την εγκατάσταση δεν μπορεί να εκπέμψει, ούτε σε έκτακτη ανάγκη.",
+              "Μπορείτε να επιστρέψετε στο firmware της Baofeng με το πλήρες αντίγραφο που παίρνετε στην αρχή.",
+              "Δωρεάν και ανοιχτού κώδικα. Χωρίς λογαριασμό, και δεν στέλνεται τίποτα για εσάς."
+            ]
+          },
+          {
+            "title": "Τι μπορεί να ακούσει",
+            "items": [
+              "P25, συμβατικό και trunked, και DMR. Οι κλήσεις P25 Phase 2 σε trunked συστήματα είναι πειραματικές.",
+              "NXDN. Πειραματικά: M17, D-STAR και System Fusion.",
+              "FM με τόνους, την αεροπορική ζώνη AM, και ραδιόφωνο FM σε σελίδα με προεπιλογές και ονόματα σταθμών.",
+              "Θέσεις και μηνύματα APRS, με χάρτη στον ασύρματο.",
+              "Trunking DMR Tier III και Connect Plus, πολύ λιγότερο δοκιμασμένο. Το Motorola Capacity Plus ενός site είναι πειραματικό.",
+              "Πειραματικά: βομβητές, σκάφη, μηνύματα αεροσκαφών, και τα 700 και 800 MHz, όπου η λήψη μπορεί να είναι ασθενής.",
+              "Οι κρυπτογραφημένες κλήσεις μένουν σιωπηλές."
+            ]
+          },
+          {
+            "title": "Trunking P25",
+            "items": [
+              "Ακολουθεί τις ομάδες συνομιλίας που επιλέγετε και πηγαίνει στο ισχυρότερο site.",
+              "Η ζώνη μπορεί να ακολουθεί το site που ακούτε, ώστε τα κανάλια να αλλάζουν μαζί σας.",
+              "Τρία επίπεδα προτεραιότητας: μια πιο σημαντική κλήση μπορεί να διακόψει μια λιγότερο σημαντική.",
+              "Αποκλείστε ομάδες συνομιλίας που δεν θέλετε να ακούτε ποτέ.",
+              "Οι συνδεδεμένες κλήσεις και οι κλήσεις έκτακτης ανάγκης εμφανίζονται ως τέτοιες.",
+              "Προσθέστε συστήματα, κανάλια ελέγχου και προτεραιότητες στον ίδιο τον ασύρματο."
+            ]
+          },
+          {
+            "title": "Ηχογραφήσεις και αρχείο κλήσεων",
+            "items": [
+              "Ηχογραφεί τις κλήσεις P25 και DMR που ακούτε: περίπου 3½ ώρες P25 ή 5 ώρες DMR. Και κανάλια FM και AM, αν τα επιλέξετε (πειραματικό).",
+              "Ηχογραφήστε κάθε κλήση, μόνο τις κλήσεις με προτεραιότητα ή μόνο τις ομάδες που επιλέγετε.",
+              "Ακούστε ξανά την τελευταία κλήση με ένα πλήκτρο και κλειδώστε όσες θέλετε να κρατήσετε.",
+              "Το αρχείο θυμάται περίπου 10.000 κλήσεις.",
+              "Στον υπολογιστή, ακούστε τις κλήσεις και αποθηκεύστε τις ως αρχεία WAV."
+            ]
+          },
+          {
+            "title": "Αναζήτηση",
+            "items": [
+              "Σαρώστε κανάλια, μία ζώνη ή πολλές, με κανάλια προτεραιότητας, ή παρακολουθήστε δύο κανάλια μαζί.",
+              "Η αυτόματη ανίχνευση του VFO βρίσκει αν ένα σήμα είναι FM, DMR, P25, NXDN, M17, D-STAR ή System Fusion.",
+              "Το Spectrum σχεδιάζει τα σήματα γύρω από μια συχνότητα.",
+              "Πειραματικά: το Monitor Scan ψάχνει σήματα σε μια μπάντα και το Morse διαβάζει κώδικα Μορς."
+            ]
+          },
+          {
+            "title": "Ειδοποιήσεις",
+            "items": [
+              "Κλήσεις τόνων πυροσβεστικής, έκτακτες ανάγκες P25 και DMR και οι δικοί σας βομβητές, το καθένα με δικό του ήχο, χρώμα και χρόνο στην οθόνη.",
+              "Ειδοποιήσεις καιρού των ΗΠΑ, όσο ο ασύρματος είναι σε κανάλι καιρού NOAA. Πειραματικό.",
+              "Μια λίστα τις κρατά όσο ο ασύρματος είναι σβηστός.",
+              "Ένα κανάλι μπορεί να μένει σιωπηλό ώσπου να έρθει η κλήση του, και ο ασύρματος μπορεί να μάθει τόνους βομβητών.",
+              "Το MDC-1200 δείχνει ποιος μιλά σε FM."
+            ]
+          },
+          {
+            "title": "Οθόνη, λαμπάκι και ήχος",
+            "items": [
+              "Η αρχική οθόνη δείχνει την ομάδα συνομιλίας, ποιος καλεί, το site, το σήμα και την προτεραιότητα.",
+              "Ονόματα για όσους καλούν, από τις επαφές σας και τη βάση DMR ID.",
+              "Το λαμπάκι επάνω είναι πράσινο σε κλήση, κόκκινο σε Προτεραιότητα 1 και αναβοσβήνει κόκκινο σε έκτακτη ανάγκη.",
+              "Ισοσταθμιστής ηχείου για την ψηφιακή φωνή, με έξι ρυθμίσεις.",
+              "Το ρολόι ρυθμίζεται μόνο του από το GPS.",
+              "Κουμπιά στα οποία ορίζετε λειτουργίες, προαιρετικό PIN εκκίνησης και κωδικός του codeplug.",
+              "Μενού στα αγγλικά και στα ισπανικά."
+            ]
+          },
+          {
+            "title": "Επεξεργασία codeplug",
+            "items": [
+              "Διαβάστε, επεξεργαστείτε και γράψτε ό,τι υπάρχει στον ασύρματο: έως 4.000 κανάλια, 500 ζώνες και 10.000 επαφές.",
+              "Καθοδηγούμενη αρχή για τα πρώτα σας κανάλια.",
+              "Εισαγωγή trunked συστημάτων P25 και DMR από το RadioReference, και λιστών καναλιών από το CHIRP.",
+              "Σχεδόν κάθε ρύθμιση του ασυρμάτου, σε δικές της σελίδες.",
+              "Ο έλεγχος βρίσκει προβλήματα και σας πηγαίνει σε αυτά.",
+              "Αν βγει το καλώδιο στη διάρκεια της εγγραφής, το παλιό codeplug μένει σε χρήση."
+            ]
+          },
+          {
+            "title": "Εγγραφή firmware και ανάκτηση",
+            "items": [
+              "Εγκαταστήστε και ενημερώστε το sm00Z σε λίγα βήματα. Η εργοστασιακή βαθμονόμηση μένει.",
+              "Φτιάξτε το δικό σας firmware: τσεκάρετε όσα θέλετε και το πρόγραμμα για Windows το φτιάχνει. Οι δορυφόροι και οι εικόνες SSTV (πειραματικά) υπάρχουν μόνο εκεί.",
+              "Η πρώτη εγκατάσταση απαιτεί ελεγμένο αντίγραφο και σταματά σε ασύρματο που δεν γνωρίζει.",
+              "Βοήθεια βήμα προς βήμα για ασύρματο που δεν ξεκινά.",
+              "Η ανάκτηση αντιγράφει ολόκληρο τον ασύρματο και τον επαναφέρει, σε αυτό το πρόγραμμα ή στο sm00Z Rescue. Η έκδοση ιστού δεν έχει κανένα από τα δύο."
+            ]
+          },
+          {
+            "title": "Στο τηλέφωνό σας, στη γλώσσα σας",
+            "items": [
+              "Η εφαρμογή Android επεξεργάζεται codeplug, ενημερώνει τον ασύρματο, παίρνει πλήρη αντίγραφα και παίζει ηχογραφήσεις, με προσαρμογέα USB.",
+              "Το CPS, το sm00Z Rescue και η εφαρμογή είναι σε 12 γλώσσες. Κανένας φυσικός ομιλητής δεν τις έχει ελέγξει ακόμη."
+            ]
+          }
+        ]
+      },
+      "fil": {
+        "title": "Maligayang pagdating sa sm00Z v3.6.9",
+        "lead": "Ito ang unang pampublikong bersyon, kaya narito ang mga kaya nitong gawin. Pagkatapos ng update, ang nabago lang ang ipapakita sa window na ito.",
+        "groups": [
+          {
+            "title": "Nakikinig lang ito",
+            "items": [
+              "Tumatanggap lang ang radyo. Pagkatapos ng pag-install, hindi na ito makakapag-transmit, kahit sa emergency.",
+              "Makakabalik kayo sa firmware ng Baofeng gamit ang buong backup na ginawa ninyo sa simula.",
+              "Libre at open source. Walang account, at walang ipinapadalang anuman tungkol sa inyo."
+            ]
+          },
+          {
+            "title": "Ang mga maririnig nito",
+            "items": [
+              "P25, conventional at trunked, at DMR. Sinusubukan pa ang mga P25 Phase 2 call sa mga trunked system.",
+              "NXDN. Sinusubukan pa: M17, D-STAR at System Fusion.",
+              "FM na may mga tone, ang AM air band, at broadcast FM sa page na may mga preset at pangalan ng istasyon.",
+              "Mga posisyon at mensahe ng APRS, na may mapa sa radyo.",
+              "DMR Tier III at Connect Plus trunking, na di-hamak na mas kaunti ang pagsubok. Sinusubukan pa ang Motorola Capacity Plus na may iisang site.",
+              "Sinusubukan pa: mga pager, bangka, mensahe ng eroplano, at 700 at 800 MHz, kung saan maaaring mahina ang pagtanggap.",
+              "Tahimik lang ang mga naka-encrypt na tawag."
+            ]
+          },
+          {
+            "title": "P25 trunking",
+            "items": [
+              "Sinusundan ang mga talk group na pipiliin ninyo at lumilipat sa pinakamalakas na site.",
+              "Puwedeng sumunod ang zone sa site na naririnig ninyo, kaya nagbabago ang mga channel kasabay ninyo.",
+              "Tatlong antas ng priority: puwedeng putulin ng mas mahalagang tawag ang hindi gaanong mahalaga.",
+              "I-lock out ang mga talk group na ayaw ninyong marinig kailanman.",
+              "May tanda ang mga naka-patch na tawag at mga emergency na tawag.",
+              "Magdagdag ng mga system, control channel at priority sa radyo mismo."
+            ]
+          },
+          {
+            "title": "Mga recording at call log",
+            "items": [
+              "Nire-record ang mga P25 at DMR call na naririnig ninyo: mga 3½ oras ng P25, o 5 oras ng DMR. Pati mga FM at AM channel, kung pipiliin ninyo (sinusubukan pa).",
+              "I-record ang bawat tawag, ang mga may priority lang, o ang mga talk group lang na pipiliin ninyo.",
+              "I-replay ang huling tawag sa isang pindot, at i-lock ang mga gusto ninyong itago.",
+              "Mga 10,000 tawag ang natatandaan ng log.",
+              "Sa computer, i-play ang mga tawag at i-save bilang mga WAV file."
+            ]
+          },
+          {
+            "title": "Paghahanap",
+            "items": [
+              "Mag-scan ng mga channel, isang zone o ilan, na may mga priority channel, o magbantay ng dalawang channel nang sabay.",
+              "Inaalam ng VFO auto-detect kung ang signal ay FM, DMR, P25, NXDN, M17, D-STAR o System Fusion.",
+              "Iginuguhit ng Spectrum ang mga signal sa paligid ng isang frequency.",
+              "Sinusubukan pa: naghahanap ang Monitor Scan ng mga signal sa isang band, at nagbabasa ang Morse ng Morse code."
+            ]
+          },
+          {
+            "title": "Mga alert",
+            "items": [
+              "Mga fire tone page, mga emergency sa P25 at DMR, at ang sarili ninyong mga pager, bawat isa ay may sariling tunog, kulay at tagal sa screen.",
+              "Mga alert sa panahon ng US, habang nasa NOAA weather channel ang radyo. Sinusubukan pa.",
+              "Nananatili ang mga ito sa isang listahan habang naka-off ang radyo.",
+              "Puwedeng manatiling tahimik ang channel hanggang dumating ang page nito, at kayang alamin ng radyo ang mga pager tone.",
+              "Ipinapakita ng MDC-1200 kung sino ang nagsasalita sa FM."
+            ]
+          },
+          {
+            "title": "Screen, ilaw at tunog",
+            "items": [
+              "Ipinapakita sa Home ang talk group, ang tumatawag, ang site, ang signal at ang priority.",
+              "Mga pangalan ng tumatawag, mula sa mga contact ninyo at sa DMR ID database.",
+              "Berde ang ilaw sa itaas kapag may tawag, pula sa Priority 1, at kumukutitap na pula sa emergency.",
+              "Speaker EQ para sa digital na boses, na may anim na setting.",
+              "Kusang itinatama ng GPS ang orasan.",
+              "Mga button na puwede ninyong bigyan ng function, opsyonal na startup PIN at password ng codeplug.",
+              "Mga menu sa English at Spanish."
+            ]
+          },
+          {
+            "title": "Codeplug editor",
+            "items": [
+              "Basahin, i-edit at isulat ang lahat ng nasa radyo: hanggang 4,000 channel, 500 zone at 10,000 contact.",
+              "May gabay na simula para sa mga unang channel ninyo.",
+              "Mag-import ng mga P25 at DMR trunked system mula sa RadioReference, at ng mga listahan ng channel mula sa CHIRP.",
+              "Halos lahat ng setting ng radyo, sa sarili nilang mga page.",
+              "Hinahanap ng pagsusuri ang mga problema at dinadala kayo sa mga iyon.",
+              "Kung matanggal ang cable habang nagsusulat, mananatiling gamit ang lumang codeplug."
+            ]
+          },
+          {
+            "title": "Flasher at pag-recover",
+            "items": [
+              "I-install at i-update ang sm00Z sa ilang hakbang. Hindi nagagalaw ang factory calibration.",
+              "Gumawa ng sarili ninyong firmware: i-check ang gusto ninyo, at gagawin ito ng Windows program. Doon lang mayroon ang mga satellite at larawang SSTV (sinusubukan pa).",
+              "Kailangan ng unang pag-install ang nasuring backup, at humihinto ito sa radyong hindi nito kilala.",
+              "Tulong na hakbang-hakbang para sa radyong ayaw magsimula.",
+              "Kinokopya ng pag-recover ang buong radyo at ibinabalik ito, sa program na ito o sa sm00Z Rescue. Wala ang mga ito sa web version."
+            ]
+          },
+          {
+            "title": "Sa telepono ninyo, sa wika ninyo",
+            "items": [
+              "Nag-e-edit ng codeplug, nag-a-update ng radyo, gumagawa ng buong backup at nagpe-play ng recording ang Android app, gamit ang USB adapter.",
+              "Nasa 12 wika ang CPS, ang sm00Z Rescue at ang app. Wala pang native speaker na nakapagsuri ng mga ito."
+            ]
+          }
+        ]
+      },
+      "fr": {
+        "title": "Bienvenue dans sm00Z v3.6.9",
+        "lead": "C'est la première version publique : voici donc ce qu'elle sait faire. Après une mise à jour, cette fenêtre ne montre que ce qui a changé.",
+        "groups": [
+          {
+            "title": "Elle ne fait qu'écouter",
+            "items": [
+              "La radio ne fait que recevoir. Après l'installation, elle ne peut plus émettre, même en cas d'urgence.",
+              "Vous pouvez revenir au firmware de Baofeng avec la sauvegarde complète faite au début.",
+              "Gratuit et open source. Pas de compte, et rien n'est envoyé sur vous."
+            ]
+          },
+          {
+            "title": "Ce qu'elle peut entendre",
+            "items": [
+              "P25, conventionnel et trunking, et DMR. Les appels P25 Phase 2 sur les systèmes trunking sont expérimentaux.",
+              "NXDN. Expérimental : M17, D-STAR et System Fusion.",
+              "La FM avec tonalités, la bande aviation en AM, et la radio FM sur une page avec présélections et noms des stations.",
+              "Les positions et messages APRS, avec une carte sur la radio.",
+              "Le trunking DMR Tier III et Connect Plus, beaucoup moins testé. Motorola Capacity Plus sur un seul site est expérimental.",
+              "Expérimental : pagers, bateaux, messages des avions, et 700 et 800 MHz, où la réception peut être faible.",
+              "Les appels chiffrés restent muets."
+            ]
+          },
+          {
+            "title": "Trunking P25",
+            "items": [
+              "Suit les groupes de discussion que vous choisissez et passe au site le plus fort.",
+              "La zone peut suivre le site que vous entendez : vos canaux changent avec vous.",
+              "Trois niveaux de priorité : un appel plus important peut en interrompre un moins important.",
+              "Verrouillez les groupes que vous ne voulez jamais entendre.",
+              "Les appels regroupés et les appels d'urgence sont signalés comme tels.",
+              "Ajoutez des systèmes, des canaux de contrôle et des priorités sur la radio elle-même."
+            ]
+          },
+          {
+            "title": "Enregistrements et journal des appels",
+            "items": [
+              "Enregistre les appels P25 et DMR que vous entendez : environ 3½ heures de P25, ou 5 de DMR. Les canaux FM et AM aussi, si vous les choisissez (expérimental).",
+              "Enregistrez tous les appels, seulement les prioritaires, ou seulement les groupes que vous choisissez.",
+              "Réécoutez le dernier appel avec une touche et verrouillez ceux que vous voulez garder.",
+              "Le journal retient environ 10 000 appels.",
+              "Sur l'ordinateur, écoutez les appels et enregistrez-les en fichiers WAV."
+            ]
+          },
+          {
+            "title": "Recherche",
+            "items": [
+              "Balayez les canaux, une ou plusieurs zones, avec des canaux prioritaires, ou surveillez deux canaux à la fois.",
+              "La détection automatique du VFO reconnaît si un signal est en FM, DMR, P25, NXDN, M17, D-STAR ou System Fusion.",
+              "Spectre dessine les signaux autour d'une fréquence.",
+              "Expérimental : Monitor Scan cherche des signaux dans une bande, et Morse lit le code morse."
+            ]
+          },
+          {
+            "title": "Alertes",
+            "items": [
+              "Les appels par tonalités pompiers, les urgences P25 et DMR et vos propres pagers, chacun avec son propre son, sa couleur et sa durée à l'écran.",
+              "Les alertes météo des États-Unis, quand la radio est sur un canal météo NOAA. Expérimental.",
+              "Une liste les garde pendant que la radio est éteinte.",
+              "Un canal peut rester silencieux jusqu'à son appel, et la radio peut apprendre les tonalités pager.",
+              "MDC-1200 montre qui parle en FM."
+            ]
+          },
+          {
+            "title": "Écran, voyant et son",
+            "items": [
+              "L'accueil montre le groupe de discussion, l'appelant, le site, le signal et la priorité.",
+              "Des noms pour les appelants, venus de vos contacts et de la base d'ID DMR.",
+              "Le voyant du dessus est vert pour un appel, rouge pour la Priorité 1, et clignote en rouge pour une urgence.",
+              "Un égaliseur du haut-parleur pour la voix numérique, avec six réglages.",
+              "L'horloge se règle seule par GPS.",
+              "Des touches à configurer, un code PIN de démarrage facultatif et un mot de passe du codeplug.",
+              "Des menus en anglais et en espagnol."
+            ]
+          },
+          {
+            "title": "Éditeur de codeplug",
+            "items": [
+              "Lisez, modifiez et écrivez tout ce qui est dans la radio : jusqu'à 4 000 canaux, 500 zones et 10 000 contacts.",
+              "Un démarrage guidé pour vos premiers canaux.",
+              "Importez des systèmes trunking P25 et DMR depuis RadioReference, et des listes de canaux depuis CHIRP.",
+              "Presque tous les réglages de la radio, sur leurs propres pages.",
+              "La vérification trouve les problèmes et vous y conduit.",
+              "Si le câble se débranche pendant l'écriture, l'ancien codeplug reste en service."
+            ]
+          },
+          {
+            "title": "Installation et récupération",
+            "items": [
+              "Installez et mettez à jour sm00Z en quelques étapes. L'étalonnage d'usine est conservé.",
+              "Composez votre propre firmware : cochez ce que vous voulez, et le programme Windows le crée. Les satellites et les images SSTV (expérimental) n'existent que là.",
+              "Une première installation exige une sauvegarde vérifiée et s'arrête devant une radio qu'elle ne connaît pas.",
+              "Une aide pas à pas pour une radio qui ne démarre plus.",
+              "La récupération copie toute la radio et la restaure, dans ce programme ou dans sm00Z Rescue. Aucun des deux n'est dans la version web."
+            ]
+          },
+          {
+            "title": "Sur votre téléphone, dans votre langue",
+            "items": [
+              "L'application Android modifie les codeplugs, met la radio à jour, fait des sauvegardes complètes et lit les enregistrements, avec un adaptateur USB.",
+              "Le CPS, sm00Z Rescue et l'application sont en 12 langues. Aucun locuteur natif ne les a encore vérifiées."
+            ]
+          }
+        ]
+      },
+      "it": {
+        "title": "Ti diamo il benvenuto in sm00Z v3.6.9",
+        "lead": "Questa è la prima versione pubblica, quindi ecco che cosa sa fare. Dopo un aggiornamento, questa finestra mostra solo che cosa è cambiato.",
+        "groups": [
+          {
+            "title": "Ascolta soltanto",
+            "items": [
+              "La radio riceve soltanto. Dopo l'installazione non può trasmettere, nemmeno in caso di emergenza.",
+              "Puoi tornare al firmware di Baofeng con il backup completo che fai all'inizio.",
+              "Gratuito e open source. Nessun account, e non viene inviato nulla su di te."
+            ]
+          },
+          {
+            "title": "Che cosa può ascoltare",
+            "items": [
+              "P25, convenzionale e trunking, e DMR. Le chiamate P25 Phase 2 sui sistemi trunking sono sperimentali.",
+              "NXDN. Sperimentali: M17, D-STAR e System Fusion.",
+              "FM con toni, la banda aerea AM e la radio FM su una pagina con memorie e nomi delle stazioni.",
+              "Posizioni e messaggi APRS, con una mappa sulla radio.",
+              "Trunking DMR Tier III e Connect Plus, provato molto meno. Motorola Capacity Plus di un solo sito è sperimentale.",
+              "Sperimentali: cercapersone, imbarcazioni, messaggi degli aerei, e 700 e 800 MHz, dove la ricezione può essere debole.",
+              "Le chiamate cifrate restano mute."
+            ]
+          },
+          {
+            "title": "Trunking P25",
+            "items": [
+              "Segue i gruppi di conversazione che scegli e passa al sito più forte.",
+              "La zona può seguire il sito che senti, così i canali cambiano con te.",
+              "Tre livelli di priorità: una chiamata più importante può interromperne una meno importante.",
+              "Blocca i gruppi di conversazione che non vuoi mai sentire.",
+              "Le chiamate collegate e quelle di emergenza sono indicate come tali.",
+              "Aggiungi sistemi, canali di controllo e priorità direttamente sulla radio."
+            ]
+          },
+          {
+            "title": "Registrazioni e registro chiamate",
+            "items": [
+              "Registra le chiamate P25 e DMR che senti: circa 3 ore e mezza di P25, o 5 di DMR. Anche i canali FM e AM, se li scegli (sperimentale).",
+              "Registra tutte le chiamate, solo quelle prioritarie o solo i gruppi che scegli.",
+              "Riascolta l'ultima chiamata con un tasto e blocca quelle che vuoi tenere.",
+              "Il registro ricorda circa 10.000 chiamate.",
+              "Sul computer, ascolta le chiamate e salvale come file WAV."
+            ]
+          },
+          {
+            "title": "Ricerca",
+            "items": [
+              "Scansiona i canali, una zona o più zone, con canali prioritari, oppure controlla due canali insieme.",
+              "Il rilevamento automatico del VFO scopre se un segnale è FM, DMR, P25, NXDN, M17, D-STAR o System Fusion.",
+              "Spettro disegna i segnali intorno a una frequenza.",
+              "Sperimentale: Monitor Scan cerca segnali in una banda e Morse legge il codice Morse."
+            ]
+          },
+          {
+            "title": "Avvisi",
+            "items": [
+              "Chiamate a toni dei vigili del fuoco, emergenze P25 e DMR e i tuoi cercapersone, ognuno con il proprio suono, colore e tempo sullo schermo.",
+              "Avvisi meteo statunitensi, mentre la radio è su un canale meteo NOAA. Sperimentale.",
+              "Un elenco li conserva mentre la radio è spenta.",
+              "Un canale può restare muto finché non arriva la sua chiamata, e la radio può apprendere i toni cercapersone.",
+              "MDC-1200 mostra chi sta parlando in FM."
+            ]
+          },
+          {
+            "title": "Schermo, luce e suono",
+            "items": [
+              "La schermata iniziale mostra il gruppo di conversazione, chi chiama, il sito, il segnale e la priorità.",
+              "Nomi per chi chiama, dai tuoi contatti e dal database degli ID DMR.",
+              "La luce in alto è verde per una chiamata, rossa per la Priorità 1 e lampeggia in rosso per un'emergenza.",
+              "Equalizzatore dell'altoparlante per la voce digitale, con sei impostazioni.",
+              "L'orologio si regola da solo con il GPS.",
+              "Pulsanti che puoi assegnare, un PIN di avvio facoltativo e una password del codeplug.",
+              "Menu in inglese e spagnolo."
+            ]
+          },
+          {
+            "title": "Editor del codeplug",
+            "items": [
+              "Leggi, modifica e scrivi tutto ciò che è sulla radio: fino a 4.000 canali, 500 zone e 10.000 contatti.",
+              "Un avvio guidato per i tuoi primi canali.",
+              "Importa sistemi trunking P25 e DMR da RadioReference, ed elenchi di canali da CHIRP.",
+              "Quasi tutte le impostazioni della radio, su pagine dedicate.",
+              "Il controllo trova i problemi e ti ci porta.",
+              "Se il cavo si stacca durante la scrittura, il vecchio codeplug resta in uso."
+            ]
+          },
+          {
+            "title": "Flasher e ripristino",
+            "items": [
+              "Installa e aggiorna sm00Z in pochi passaggi. La calibrazione di fabbrica resta.",
+              "Crea il tuo firmware: spunta ciò che vuoi e il programma per Windows lo prepara. I satelliti e le immagini SSTV (sperimentali) ci sono solo lì.",
+              "La prima installazione richiede un backup verificato e si ferma davanti a una radio che non conosce.",
+              "Aiuto passo dopo passo per una radio che non si avvia.",
+              "Il ripristino copia tutta la radio e la riporta com'era, in questo programma o in sm00Z Rescue. Nella versione web non c'è nessuno dei due."
+            ]
+          },
+          {
+            "title": "Sul tuo telefono, nella tua lingua",
+            "items": [
+              "L'app Android modifica i codeplug, aggiorna la radio, fa backup completi e riproduce le registrazioni, con un adattatore USB.",
+              "Il CPS, sm00Z Rescue e l'app sono in 12 lingue. Nessun madrelingua le ha ancora controllate."
+            ]
+          }
+        ]
+      },
+      "ms": {
+        "title": "Selamat datang ke sm00Z v3.6.9",
+        "lead": "Ini versi awam pertama, jadi inilah perkara yang boleh dilakukannya. Selepas kemas kini, tetingkap ini hanya menunjukkan apa yang berubah.",
+        "groups": [
+          {
+            "title": "Hanya mendengar",
+            "items": [
+              "Radio hanya menerima. Selepas pemasangan, radio tidak boleh memancar, walaupun dalam kecemasan.",
+              "Anda boleh kembali kepada firmware Baofeng dengan sandaran penuh yang dibuat pada permulaan.",
+              "Percuma dan sumber terbuka. Tiada akaun, dan tiada apa-apa tentang anda dihantar."
+            ]
+          },
+          {
+            "title": "Apa yang boleh didengar",
+            "items": [
+              "P25, konvensional dan trunked, serta DMR. Panggilan P25 Phase 2 pada sistem trunked bersifat eksperimen.",
+              "NXDN. Eksperimen: M17, D-STAR dan System Fusion.",
+              "FM dengan ton, jalur udara AM, dan siaran FM pada halaman dengan pratetap dan nama stesen.",
+              "Kedudukan dan mesej APRS, dengan peta pada radio.",
+              "Trunking DMR Tier III dan Connect Plus, yang jauh lebih sedikit diuji. Motorola Capacity Plus satu tapak bersifat eksperimen.",
+              "Eksperimen: pager, bot, mesej pesawat, serta 700 dan 800 MHz, yang penerimaannya mungkin lemah.",
+              "Panggilan yang disulitkan kekal senyap."
+            ]
+          },
+          {
+            "title": "Trunking P25",
+            "items": [
+              "Mengikuti kumpulan bual yang anda pilih dan berpindah ke tapak yang paling kuat.",
+              "Zon boleh mengikuti tapak yang anda dengar, jadi saluran berubah bersama anda.",
+              "Tiga tahap keutamaan: panggilan yang lebih penting boleh mengganggu panggilan yang kurang penting.",
+              "Sekat kumpulan bual yang anda tidak mahu dengar.",
+              "Panggilan yang digabungkan dan panggilan kecemasan ditunjukkan sedemikian.",
+              "Tambah sistem, saluran kawalan dan keutamaan pada radio itu sendiri."
+            ]
+          },
+          {
+            "title": "Rakaman dan log panggilan",
+            "items": [
+              "Merakam panggilan P25 dan DMR yang anda dengar: kira-kira 3½ jam P25, atau 5 jam DMR. Saluran FM dan AM juga, jika anda memilihnya (eksperimen).",
+              "Rakam semua panggilan, hanya yang berkeutamaan, atau hanya kumpulan bual yang anda pilih.",
+              "Main semula panggilan terakhir dengan satu kekunci, dan kunci panggilan yang mahu disimpan.",
+              "Log mengingati kira-kira 10,000 panggilan.",
+              "Pada komputer, mainkan panggilan dan simpan sebagai fail WAV."
+            ]
+          },
+          {
+            "title": "Mencari",
+            "items": [
+              "Imbas saluran, satu zon atau beberapa zon, dengan saluran keutamaan, atau pantau dua saluran serentak.",
+              "Autokesan VFO mengetahui sama ada isyarat ialah FM, DMR, P25, NXDN, M17, D-STAR atau System Fusion.",
+              "Spectrum melukis isyarat di sekitar sesuatu frekuensi.",
+              "Eksperimen: Monitor Scan mencari isyarat dalam satu jalur, dan Morse membaca kod Morse."
+            ]
+          },
+          {
+            "title": "Amaran",
+            "items": [
+              "Panggilan ton kebakaran, kecemasan P25 dan DMR serta pager anda sendiri, masing-masing dengan bunyi, warna dan tempoh paparannya sendiri pada skrin.",
+              "Amaran cuaca AS, semasa radio berada pada saluran cuaca NOAA. Eksperimen.",
+              "Senarai menyimpannya semasa radio dimatikan.",
+              "Saluran boleh kekal senyap sehingga panggilan pagernya tiba, dan radio boleh mempelajari ton pager.",
+              "MDC-1200 menunjukkan siapa yang bercakap pada FM."
+            ]
+          },
+          {
+            "title": "Skrin, lampu dan bunyi",
+            "items": [
+              "Skrin utama menunjukkan kumpulan bual, pemanggil, tapak, isyarat dan keutamaan.",
+              "Nama pemanggil daripada kenalan anda dan pangkalan data ID DMR.",
+              "Lampu di atas hijau untuk panggilan, merah untuk Keutamaan 1, dan berkelip merah untuk kecemasan.",
+              "Penyama pembesar suara untuk suara digital, dengan enam tetapan.",
+              "Jam ditetapkan sendiri melalui GPS.",
+              "Butang yang boleh anda tetapkan fungsinya, PIN permulaan pilihan dan kata laluan codeplug.",
+              "Menu dalam bahasa Inggeris dan Sepanyol."
+            ]
+          },
+          {
+            "title": "Penyunting codeplug",
+            "items": [
+              "Baca, sunting dan tulis semua yang ada pada radio: sehingga 4,000 saluran, 500 zon dan 10,000 kenalan.",
+              "Permulaan berpandu untuk saluran pertama anda.",
+              "Import sistem trunked P25 dan DMR daripada RadioReference, dan senarai saluran daripada CHIRP.",
+              "Hampir setiap tetapan radio, pada halamannya sendiri.",
+              "Semakan menemui masalah dan membawa anda kepadanya.",
+              "Jika kabel tercabut semasa menulis, codeplug lama kekal digunakan."
+            ]
+          },
+          {
+            "title": "Pemasang dan pemulihan",
+            "items": [
+              "Pasang dan kemas kini sm00Z dalam beberapa langkah. Kalibrasi kilang kekal.",
+              "Bina firmware anda sendiri: tandakan apa yang anda mahu, dan program Windows membuatnya. Satelit dan gambar SSTV (eksperimen) hanya ada di situ.",
+              "Pemasangan pertama memerlukan sandaran yang disemak, dan berhenti pada radio yang tidak dikenali.",
+              "Bantuan langkah demi langkah untuk radio yang tidak mahu bermula.",
+              "Pemulihan menyalin seluruh radio dan mengembalikannya, dalam program ini atau dalam sm00Z Rescue. Versi web tidak mempunyai kedua-duanya."
+            ]
+          },
+          {
+            "title": "Pada telefon anda, dalam bahasa anda",
+            "items": [
+              "Aplikasi Android menyunting codeplug, mengemas kini radio, membuat sandaran penuh dan memainkan rakaman, dengan penyesuai USB.",
+              "CPS, sm00Z Rescue dan aplikasi tersedia dalam 12 bahasa. Belum ada penutur asli yang menyemaknya."
+            ]
+          }
+        ]
+      },
+      "pl": {
+        "title": "Witaj w sm00Z v3.6.9",
+        "lead": "To pierwsza publiczna wersja, więc oto, co potrafi. Po aktualizacji to okno pokazuje tylko to, co się zmieniło.",
+        "groups": [
+          {
+            "title": "Tylko słucha",
+            "items": [
+              "Radio tylko odbiera. Po instalacji nie może nadawać, nawet w nagłym wypadku.",
+              "Do oprogramowania Baofeng możesz wrócić dzięki pełnej kopii wykonanej na początku.",
+              "Darmowe i otwarte. Bez konta, i nic o Tobie nie jest wysyłane."
+            ]
+          },
+          {
+            "title": "Co może usłyszeć",
+            "items": [
+              "P25, konwencjonalne i trankingowe, oraz DMR. Połączenia P25 Phase 2 w systemach trankingowych są eksperymentalne.",
+              "NXDN. Eksperymentalne: M17, D-STAR i System Fusion.",
+              "FM z tonami, pasmo lotnicze AM i radiofonia FM na stronie z zapamiętanymi stacjami i ich nazwami.",
+              "Pozycje i wiadomości APRS, z mapą na radiu.",
+              "Tranking DMR Tier III i Connect Plus, znacznie mniej sprawdzony. Motorola Capacity Plus z jedną stacją jest eksperymentalne.",
+              "Eksperymentalne: pagery, statki, wiadomości z samolotów oraz 700 i 800 MHz, gdzie odbiór może być słaby.",
+              "Połączenia szyfrowane pozostają nieme."
+            ]
+          },
+          {
+            "title": "Tranking P25",
+            "items": [
+              "Śledzi grupy rozmówców, które wybierzesz, i przechodzi na najsilniejszą stację.",
+              "Strefa może podążać za stacją, którą słyszysz, więc kanały zmieniają się razem z Tobą.",
+              "Trzy poziomy priorytetu: ważniejsze połączenie może przerwać mniej ważne.",
+              "Zablokuj grupy rozmówców, których nigdy nie chcesz słyszeć.",
+              "Połączenia łączone i alarmowe są odpowiednio oznaczone.",
+              "Dodawaj systemy, kanały sterujące i priorytety na samym radiu."
+            ]
+          },
+          {
+            "title": "Nagrania i dziennik połączeń",
+            "items": [
+              "Nagrywa słyszane połączenia P25 i DMR: około 3½ godziny P25 albo 5 godzin DMR. Także kanały FM i AM, jeśli je wybierzesz (eksperymentalne).",
+              "Nagrywaj wszystkie połączenia, tylko te z priorytetem albo tylko wybrane grupy.",
+              "Odtwórz ostatnie połączenie jednym klawiszem i chroń te, które chcesz zachować.",
+              "Dziennik pamięta około 10 000 połączeń.",
+              "Na komputerze odtwarzaj połączenia i zapisuj je jako pliki WAV."
+            ]
+          },
+          {
+            "title": "Wyszukiwanie",
+            "items": [
+              "Skanuj kanały, jedną strefę lub kilka, z kanałami priorytetowymi, albo nasłuchuj dwóch kanałów naraz.",
+              "Automatyczne wykrywanie w VFO ustala, czy sygnał to FM, DMR, P25, NXDN, M17, D-STAR czy System Fusion.",
+              "Widmo rysuje sygnały wokół częstotliwości.",
+              "Eksperymentalne: Monitor Scan szuka sygnałów w paśmie, a Morse czyta alfabet Morse'a."
+            ]
+          },
+          {
+            "title": "Alerty",
+            "items": [
+              "Wywołania tonami straży, alarmy P25 i DMR oraz Twoje własne pagery, każde z własnym dźwiękiem, kolorem i czasem na ekranie.",
+              "Amerykańskie alerty pogodowe, gdy radio jest na kanale pogodowym NOAA. Eksperymentalne.",
+              "Lista przechowuje je, gdy radio jest wyłączone.",
+              "Kanał może milczeć, dopóki nie przyjdzie jego wywołanie, a radio może uczyć się tonów pagerów.",
+              "MDC-1200 pokazuje, kto mówi na FM."
+            ]
+          },
+          {
+            "title": "Ekran, lampka i dźwięk",
+            "items": [
+              "Ekran główny pokazuje grupę rozmówców, rozmówcę, stację, sygnał i priorytet.",
+              "Nazwy rozmówców z Twoich kontaktów i z bazy ID DMR.",
+              "Lampka na górze świeci na zielono przy połączeniu, na czerwono przy Priorytecie 1 i miga na czerwono w alarmie.",
+              "Korektor głośnika dla głosu cyfrowego, z sześcioma ustawieniami.",
+              "Zegar ustawia się sam z GPS.",
+              "Przyciski, którym możesz przypisać funkcje, opcjonalny PIN startowy i hasło codeplugu.",
+              "Menu po angielsku i hiszpańsku."
+            ]
+          },
+          {
+            "title": "Edytor codeplugów",
+            "items": [
+              "Odczytuj, edytuj i zapisuj wszystko, co jest w radiu: do 4000 kanałów, 500 stref i 10 000 kontaktów.",
+              "Start z przewodnikiem dla pierwszych kanałów.",
+              "Importuj systemy trankingowe P25 i DMR z RadioReference oraz listy kanałów z CHIRP.",
+              "Prawie każde ustawienie radia, na osobnych stronach.",
+              "Sprawdzanie znajduje problemy i prowadzi do nich.",
+              "Jeśli kabel wypadnie podczas zapisu, w użyciu zostaje stary codeplug."
+            ]
+          },
+          {
+            "title": "Instalator i odzyskiwanie",
+            "items": [
+              "Zainstaluj i aktualizuj sm00Z w kilku krokach. Kalibracja fabryczna zostaje.",
+              "Zbuduj własne oprogramowanie: zaznacz, co chcesz, a program dla Windows je utworzy. Satelity i obrazy SSTV (eksperymentalne) są tylko tam.",
+              "Pierwsza instalacja wymaga sprawdzonej kopii i zatrzymuje się przy nieznanym radiu.",
+              "Pomoc krok po kroku, gdy radio się nie uruchamia.",
+              "Odzyskiwanie kopiuje całe radio i przywraca je, w tym programie albo w sm00Z Rescue. Wersja internetowa nie ma żadnego z nich."
+            ]
+          },
+          {
+            "title": "W Twoim telefonie, w Twoim języku",
+            "items": [
+              "Aplikacja na Androida edytuje codeplugi, aktualizuje radio, robi pełne kopie i odtwarza nagrania, z adapterem USB.",
+              "CPS, sm00Z Rescue i aplikacja są w 12 językach. Nie sprawdził ich jeszcze żaden rodzimy użytkownik."
+            ]
+          }
+        ]
+      },
+      "pt": {
+        "title": "Boas-vindas ao sm00Z v3.6.9",
+        "lead": "Esta é a primeira versão pública, então aqui está o que ela faz. Depois de uma atualização, esta janela mostra só o que mudou.",
+        "groups": [
+          {
+            "title": "Ele só escuta",
+            "items": [
+              "O rádio só recebe. Depois da instalação ele não pode transmitir, nem mesmo em uma emergência.",
+              "Você pode voltar ao firmware da Baofeng com o backup completo que faz no início.",
+              "Gratuito e de código aberto. Sem conta, e nada sobre você é enviado."
+            ]
+          },
+          {
+            "title": "O que ele ouve",
+            "items": [
+              "P25, convencional e troncalizado, e DMR. Chamadas P25 Phase 2 em sistemas troncalizados são experimentais.",
+              "NXDN. Experimental: M17, D-STAR e System Fusion.",
+              "FM com tons, a banda aérea em AM e rádio FM comercial em uma página com memórias e nomes das estações.",
+              "Posições e mensagens APRS, com um mapa no rádio.",
+              "Troncalizado DMR Tier III e Connect Plus, muito menos testado. Motorola Capacity Plus de um único site é experimental.",
+              "Experimental: pagers, barcos, mensagens de aeronaves, e 700 e 800 MHz, onde a recepção pode ser fraca.",
+              "Chamadas criptografadas ficam em silêncio."
+            ]
+          },
+          {
+            "title": "Troncalizado P25",
+            "items": [
+              "Segue os grupos de conversação que você escolher e passa para o site com melhor sinal.",
+              "A zona pode seguir o site que você ouve, e assim os canais mudam com você.",
+              "Três níveis de prioridade: uma chamada mais importante pode interromper uma menos importante.",
+              "Bloqueie os grupos de conversação que você nunca quer ouvir.",
+              "Chamadas interligadas e de emergência são mostradas como tais.",
+              "Adicione sistemas, canais de controle e prioridades no próprio rádio."
+            ]
+          },
+          {
+            "title": "Gravações e registro de chamadas",
+            "items": [
+              "Grava as chamadas P25 e DMR que você ouve: cerca de 3½ horas de P25, ou 5 de DMR. Canais FM e AM também, se você os escolher (experimental).",
+              "Grave todas as chamadas, só as prioritárias ou só os grupos de conversação que você escolher.",
+              "Repita a última chamada com uma tecla e proteja as que quiser guardar.",
+              "O registro lembra cerca de 10.000 chamadas.",
+              "No computador, ouça as chamadas e salve-as como arquivos WAV."
+            ]
+          },
+          {
+            "title": "Busca",
+            "items": [
+              "Faça a varredura de canais, de uma zona ou de várias, com canais prioritários, ou acompanhe dois canais ao mesmo tempo.",
+              "A detecção automática do VFO descobre se um sinal é FM, DMR, P25, NXDN, M17, D-STAR ou System Fusion.",
+              "O Espectro desenha os sinais em torno de uma frequência.",
+              "Experimental: o Monitor Scan procura sinais em uma banda, e o Morse lê código Morse."
+            ]
+          },
+          {
+            "title": "Alertas",
+            "items": [
+              "Acionamentos por tons de bombeiros, emergências P25 e DMR e os seus próprios pagers, cada um com som, cor e tempo na tela próprios.",
+              "Alertas de tempo dos EUA, enquanto o rádio está em um canal de tempo NOAA. Experimental.",
+              "Uma lista os guarda enquanto o rádio está desligado.",
+              "Um canal pode ficar em silêncio até chegar o acionamento dele, e o rádio pode aprender tons de pager.",
+              "MDC-1200 mostra quem está falando em FM."
+            ]
+          },
+          {
+            "title": "Tela, luz e som",
+            "items": [
+              "A tela inicial mostra o grupo de conversação, quem chama, o site, o sinal e a prioridade.",
+              "Nomes para quem chama, dos seus contatos e do banco de IDs DMR.",
+              "A luz no topo fica verde em uma chamada, vermelha na Prioridade 1 e pisca em vermelho em uma emergência.",
+              "Equalizador do alto-falante para voz digital, com seis ajustes.",
+              "O relógio se acerta sozinho pelo GPS.",
+              "Botões que você pode definir, um PIN de inicialização opcional e uma senha do codeplug.",
+              "Menus em inglês e espanhol."
+            ]
+          },
+          {
+            "title": "Editor de codeplug",
+            "items": [
+              "Leia, edite e grave tudo o que há no rádio: até 4.000 canais, 500 zonas e 10.000 contatos.",
+              "Um início guiado para os seus primeiros canais.",
+              "Importe sistemas troncalizados P25 e DMR do RadioReference, e listas de canais do CHIRP.",
+              "Quase todos os ajustes do rádio, em páginas próprias.",
+              "A verificação encontra problemas e leva você até eles.",
+              "Se o cabo se soltar durante a gravação, o codeplug anterior continua em uso."
+            ]
+          },
+          {
+            "title": "Instalador e recuperação",
+            "items": [
+              "Instale e atualize o sm00Z em poucos passos. A calibração de fábrica é mantida.",
+              "Monte seu próprio firmware: marque o que você quer, e o programa para Windows o cria. Satélites e imagens SSTV (experimentais) só existem ali.",
+              "A primeira instalação exige um backup verificado e para diante de um rádio que não conhece.",
+              "Ajuda passo a passo para um rádio que não liga.",
+              "A recuperação copia o rádio inteiro e o restaura, neste programa ou no sm00Z Rescue. Nenhum dos dois está na versão web."
+            ]
+          },
+          {
+            "title": "No seu celular e no seu idioma",
+            "items": [
+              "O aplicativo para Android edita codeplugs, atualiza o rádio, faz backups completos e toca gravações, com um adaptador USB.",
+              "O CPS, o sm00Z Rescue e o aplicativo estão em 12 idiomas. Nenhum falante nativo os revisou ainda."
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "title": "Добро пожаловать в sm00Z v3.6.9",
+        "lead": "Это первая публичная версия, поэтому здесь показано, что она умеет. После обновления в этом окне будет только то, что изменилось.",
+        "groups": [
+          {
+            "title": "Только слушает",
+            "items": [
+              "Рация только принимает. После установки она не может передавать, даже в чрезвычайной ситуации.",
+              "К прошивке Baofeng можно вернуться с помощью полной копии, сделанной в начале.",
+              "Бесплатно, с открытым исходным кодом. Без учётной записи, и о вас ничего не отправляется."
+            ]
+          },
+          {
+            "title": "Что она слышит",
+            "items": [
+              "P25, конвенциональный и транкинговый, и DMR. Вызовы P25 Phase 2 в транкинговых системах — эксперимент.",
+              "NXDN. Экспериментально: M17, D-STAR и System Fusion.",
+              "FM с тонами, авиадиапазон AM и FM-радио на странице с памятью станций и их названиями.",
+              "Координаты и сообщения APRS, с картой на рации.",
+              "Транкинг DMR Tier III и Connect Plus, проверен намного меньше. Motorola Capacity Plus из одного сайта — эксперимент.",
+              "Экспериментально: пейджеры, суда, сообщения самолётов, а также 700 и 800 МГц, где приём может быть слабым.",
+              "Зашифрованные вызовы остаются без звука."
+            ]
+          },
+          {
+            "title": "Транкинг P25",
+            "items": [
+              "Следит за выбранными разговорными группами и переходит на самый сильный сайт (базовую станцию).",
+              "Зона может следовать за сайтом, который вы слышите: каналы меняются вместе с вами.",
+              "Три уровня приоритета: более важный вызов может прервать менее важный.",
+              "Заблокируйте группы, которые никогда не хотите слышать.",
+              "Объединённые и экстренные вызовы отмечаются на экране.",
+              "Добавляйте системы, каналы управления и приоритеты прямо на рации."
+            ]
+          },
+          {
+            "title": "Записи и журнал вызовов",
+            "items": [
+              "Записывает вызовы P25 и DMR, которые вы слышите: около 3½ часов P25 или 5 часов DMR. И каналы FM и AM, если вы их выберете (эксперимент).",
+              "Записывайте все вызовы, только приоритетные или только выбранные группы.",
+              "Повторяйте последний вызов одной кнопкой и защищайте те, которые хотите сохранить.",
+              "Журнал помнит около 10 000 вызовов.",
+              "На компьютере слушайте вызовы и сохраняйте их в файлы WAV."
+            ]
+          },
+          {
+            "title": "Поиск",
+            "items": [
+              "Сканируйте каналы, одну зону или несколько, с приоритетными каналами, или следите сразу за двумя каналами.",
+              "Автоопределение в VFO выясняет, какой это сигнал: FM, DMR, P25, NXDN, M17, D-STAR или System Fusion.",
+              "Спектр рисует сигналы вокруг частоты.",
+              "Экспериментально: Monitor Scan ищет сигналы в диапазоне, а Morse читает азбуку Морзе."
+            ]
+          },
+          {
+            "title": "Оповещения",
+            "items": [
+              "Пожарные вызовы, экстренные вызовы P25 и DMR и ваши собственные пейджеры, у каждого свой звук, цвет и время показа на экране.",
+              "Погодные оповещения США, пока рация стоит на погодном канале NOAA. Эксперимент.",
+              "Список хранит их, пока рация выключена.",
+              "Канал может молчать, пока не придёт его вызов, а рация может запоминать пейджерные тоны.",
+              "MDC-1200 показывает, кто говорит на FM."
+            ]
+          },
+          {
+            "title": "Экран, индикатор и звук",
+            "items": [
+              "Главный экран показывает группу, вызывающего, сайт, сигнал и приоритет.",
+              "Имена вызывающих из ваших контактов и базы DMR ID.",
+              "Индикатор сверху горит зелёным при вызове, красным при Приоритете 1 и мигает красным при экстренном вызове.",
+              "Эквалайзер динамика для цифровой речи, шесть настроек.",
+              "Часы сами устанавливаются по GPS.",
+              "Кнопки, которым можно назначить функции, PIN при включении по желанию и пароль кодплага.",
+              "Меню на английском и испанском."
+            ]
+          },
+          {
+            "title": "Редактор кодплагов",
+            "items": [
+              "Читайте, изменяйте и записывайте всё, что есть в рации: до 4000 каналов, 500 зон и 10 000 контактов.",
+              "Пошаговое начало для первых каналов.",
+              "Импортируйте транкинговые системы P25 и DMR из RadioReference и списки каналов из CHIRP.",
+              "Почти все настройки рации, на отдельных страницах.",
+              "Проверка находит ошибки и ведёт к ним.",
+              "Если кабель отсоединится во время записи, продолжит работать прежний кодплаг."
+            ]
+          },
+          {
+            "title": "Прошивальщик и восстановление",
+            "items": [
+              "Устанавливайте и обновляйте sm00Z за несколько шагов. Заводская калибровка сохраняется.",
+              "Соберите свою прошивку: отметьте, что нужно, и программа для Windows соберёт её. Спутники и изображения SSTV (эксперимент) есть только там.",
+              "Первая установка требует проверенной копии и останавливается, если рация незнакома.",
+              "Пошаговая помощь для рации, которая не запускается.",
+              "Восстановление копирует всю рацию и возвращает всё обратно, в этой программе или в sm00Z Rescue. В веб-версии нет ни того, ни другого."
+            ]
+          },
+          {
+            "title": "На телефоне и на вашем языке",
+            "items": [
+              "Приложение для Android редактирует кодплаги, обновляет рацию, делает полные копии и воспроизводит записи, с USB-адаптером.",
+              "CPS, sm00Z Rescue и приложение есть на 12 языках. Носители языка их ещё не проверяли."
+            ]
+          }
+        ]
+      },
+      "sr": {
+        "title": "Dobro došli u sm00Z v3.6.9",
+        "lead": "Ovo je prva javna verzija, pa ovde piše šta sve može. Posle ažuriranja ovaj prozor prikazuje samo ono što se promenilo.",
+        "groups": [
+          {
+            "title": "Samo sluša",
+            "items": [
+              "Radio samo prima. Posle instalacije ne može da emituje, čak ni u hitnom slučaju.",
+              "Na firmver kompanije Baofeng možete da se vratite pomoću potpune kopije napravljene na početku.",
+              "Besplatno i otvorenog koda. Bez naloga, i ništa o Vama se ne šalje."
+            ]
+          },
+          {
+            "title": "Šta može da čuje",
+            "items": [
+              "P25, konvencionalni i trunking, i DMR. P25 Phase 2 pozivi na trunking sistemima su eksperimentalni.",
+              "NXDN. Eksperimentalno: M17, D-STAR i System Fusion.",
+              "FM sa tonovima, AM vazduhoplovni opseg i FM radio na stranici s memorisanim stanicama i nazivima stanica.",
+              "APRS položaje i poruke, sa mapom na radiju.",
+              "DMR Tier III i Connect Plus trunking, mnogo manje isproban. Motorola Capacity Plus sa jednom lokacijom je eksperimentalan.",
+              "Eksperimentalno: pejdžeri, brodovi, poruke aviona, i 700 i 800 MHz, gde prijem može biti slab.",
+              "Šifrovani pozivi ostaju nemi."
+            ]
+          },
+          {
+            "title": "P25 trunking",
+            "items": [
+              "Prati grupe za razgovor koje izaberete i prelazi na najjaču lokaciju.",
+              "Zona može da prati lokaciju koju čujete, pa se kanali menjaju sa Vama.",
+              "Tri nivoa prioriteta: važniji poziv može da prekine manje važan.",
+              "Zaključajte grupe koje nikada ne želite da čujete.",
+              "Povezani i hitni pozivi su označeni kao takvi.",
+              "Dodajte sisteme, kontrolne kanale i prioritete na samom radiju."
+            ]
+          },
+          {
+            "title": "Snimci i dnevnik poziva",
+            "items": [
+              "Snima P25 i DMR pozive koje čujete: oko 3½ sata P25 ili 5 sati DMR. I FM i AM kanale, ako ih izaberete (eksperimentalno).",
+              "Snimajte sve pozive, samo prioritetne ili samo grupe koje izaberete.",
+              "Ponovite poslednji poziv jednim tasterom i zaključajte one koje želite da sačuvate.",
+              "Dnevnik pamti oko 10.000 poziva.",
+              "Na računaru slušajte pozive i sačuvajte ih kao WAV datoteke."
+            ]
+          },
+          {
+            "title": "Pretraga",
+            "items": [
+              "Skenirajte kanale, jednu zonu ili više njih, s prioritetnim kanalima, ili pratite dva kanala istovremeno.",
+              "Automatsko prepoznavanje u VFO-u utvrđuje da li je signal FM, DMR, P25, NXDN, M17, D-STAR ili System Fusion.",
+              "Spektar crta signale oko neke frekvencije.",
+              "Eksperimentalno: Monitor Scan traži signale u opsegu, a Morse čita Morzeovu azbuku."
+            ]
+          },
+          {
+            "title": "Upozorenja",
+            "items": [
+              "Vatrogasne tonske dojave, P25 i DMR hitni slučajevi i Vaši pejdžeri, svako sa svojim zvukom, bojom i vremenom na ekranu.",
+              "Američka vremenska upozorenja, dok je radio na NOAA vremenskom kanalu. Eksperimentalno.",
+              "Lista ih čuva dok je radio isključen.",
+              "Kanal može da ćuti dok ne stigne njegova dojava, a radio može da nauči pejdžerske tonove.",
+              "MDC-1200 pokazuje ko govori na FM-u."
+            ]
+          },
+          {
+            "title": "Ekran, lampica i zvuk",
+            "items": [
+              "Početni ekran prikazuje grupu za razgovor, pozivaoca, lokaciju, signal i prioritet.",
+              "Imena pozivalaca iz Vaših kontakata i iz baze DMR ID.",
+              "Lampica na vrhu je zelena za poziv, crvena za Prioritet 1, a trepće crveno za hitan slučaj.",
+              "Ekvilajzer zvučnika za digitalni govor, sa šest podešavanja.",
+              "Sat se sam podešava preko GPS-a.",
+              "Tasteri kojima možete dodeliti funkcije, PIN za uključivanje po želji i lozinka za codeplug.",
+              "Meniji na engleskom i španskom."
+            ]
+          },
+          {
+            "title": "Uređivač codeplug-a",
+            "items": [
+              "Očitajte, uredite i upišite sve što je u radiju: do 4.000 kanala, 500 zona i 10.000 kontakata.",
+              "Vođeni početak za prve kanale.",
+              "Uvezite P25 i DMR trunking sisteme sa RadioReference i liste kanala iz CHIRP-a.",
+              "Skoro svako podešavanje radija, na posebnim stranicama.",
+              "Provera pronalazi probleme i vodi Vas do njih.",
+              "Ako se kabl izvuče tokom upisa, u upotrebi ostaje stari codeplug."
+            ]
+          },
+          {
+            "title": "Alat za flešovanje i oporavak",
+            "items": [
+              "Instalirajte i ažurirajte sm00Z u nekoliko koraka. Fabrička kalibracija ostaje.",
+              "Napravite svoj firmver: označite šta želite, a Windows program ga pravi. Sateliti i SSTV slike (eksperimentalno) postoje samo tamo.",
+              "Prva instalacija traži proverenu kopiju i staje kod radija koji ne poznaje.",
+              "Pomoć korak po korak za radio koji neće da se pokrene.",
+              "Oporavak kopira ceo radio i vraća ga, u ovom programu ili u programu sm00Z Rescue. Veb-verzija nema nijedno od ta dva."
+            ]
+          },
+          {
+            "title": "Na Vašem telefonu, na Vašem jeziku",
+            "items": [
+              "Android aplikacija uređuje codeplug, ažurira radio, pravi potpune kopije i pušta snimke, uz USB adapter.",
+              "CPS, sm00Z Rescue i aplikacija su na 12 jezika. Još ih nije proverio nijedan izvorni govornik."
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

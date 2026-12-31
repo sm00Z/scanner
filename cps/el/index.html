@@ -1,0 +1,280 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="el" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#162735" media="(prefers-color-scheme: dark)">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sm00Z: firmware μόνο λήψης και δωρεάν CPS για το Baofeng DM-32UV</title>
+<meta name="description" content="Δωρεάν firmware μόνο λήψης και CPS για το Baofeng DM-32UV (DM-32): trunking P25 και DMR, εγγραφή κλήσεων, NXDN, D-STAR, M17, System Fusion, βομβητές, ειδοποιήσεις καιρού και χάρτης APRS. Δεν εκπέμπει ποτέ.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="sm00Z CPS">
+<meta property="og:title" content="sm00Z: firmware μόνο λήψης και δωρεάν CPS για το Baofeng DM-32UV">
+<meta property="og:description" content="Δωρεάν firmware μόνο λήψης και CPS για το Baofeng DM-32UV (DM-32): trunking P25 και DMR, εγγραφή κλήσεων, NXDN, D-STAR, M17, System Fusion, βομβητές, ειδοποιήσεις καιρού και χάρτης APRS. Δεν εκπέμπει ποτέ.">
+<meta property="og:locale" content="el_GR">
+<!-- seo -->
+<link rel="alternate" hreflang="en" href="../index.html">
+<link rel="alternate" hreflang="es" href="../es/index.html">
+<link rel="alternate" hreflang="pt-BR" href="../pt/index.html">
+<link rel="alternate" hreflang="fr" href="../fr/index.html">
+<link rel="alternate" hreflang="it" href="../it/index.html">
+<link rel="alternate" hreflang="de" href="../de/index.html">
+<link rel="alternate" hreflang="pl" href="../pl/index.html">
+<link rel="alternate" hreflang="ru" href="../ru/index.html">
+<link rel="alternate" hreflang="sr-Latn" href="../sr/index.html">
+<link rel="alternate" hreflang="el" href="../el/index.html">
+<link rel="alternate" hreflang="fil" href="../fil/index.html">
+<link rel="alternate" hreflang="ms" href="../ms/index.html">
+<link rel="alternate" hreflang="x-default" href="../index.html">
+<meta property="og:image" content="../static/img/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Firmware και CPS για Baofeng DM-32UV: ο ασύρματος δείχνει τον χάρτη APRS">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="sr_RS">
+<meta property="og:locale:alternate" content="fil_PH">
+<meta property="og:locale:alternate" content="ms_MY">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="The sm00Z Project">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"sm00Z CPS","softwareVersion":"3.8.0","description":"Δωρεάν firmware μόνο λήψης και CPS για το Baofeng DM-32UV (DM-32): trunking P25 και DMR, εγγραφή κλήσεων, NXDN, D-STAR, M17, System Fusion, βομβητές, ειδοποιήσεις καιρού και χάρτης APRS. Δεν εκπέμπει ποτέ.","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows, macOS, Linux, ChromeOS","browserRequirements":"Chrome or Edge with Web Serial","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":"el","license":"https://www.gnu.org/licenses/gpl-3.0.html","author":{"@type":"Organization","name":"The sm00Z Project"},"isBasedOn":[{"@type":"SoftwareSourceCode","name":"N2UGS CPS","url":"https://github.com/einsteine77/n2ugs-cps"},{"@type":"SoftwareSourceCode","name":"RadioFoundry","url":"https://github.com/radiofoundry/radiofoundry"}]},{"@type":"SoftwareApplication","name":"sm00Z Firmware for the Baofeng DM-32UV","softwareVersion":"2026.12.31-cp29-sm00Z-v3.8.0","applicationCategory":"UtilitiesApplication","operatingSystem":"Baofeng DM-32UV","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://www.gnu.org/licenses/gpl-3.0.html","author":{"@type":"Organization","name":"The sm00Z Project"},"isBasedOn":[{"@type":"SoftwareSourceCode","name":"N2UGS Firmware","url":"https://github.com/einsteine77/n2ugs-cps/tree/firmware-source"},{"@type":"SoftwareSourceCode","name":"RadioFoundry","url":"https://github.com/radiofoundry/radiofoundry"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Υπάρχει δωρεάν λογισμικό προγραμματισμού για το Baofeng DM-32UV;","acceptedAnswer":{"@type":"Answer","text":"Ναι. Ο επεξεργαστής codeplug του sm00Z είναι δωρεάν. Τρέχει σε Chrome ή Edge στον υπολογιστή χωρίς εγκατάσταση και υπάρχει και ως πρόγραμμα Windows και εφαρμογή Android. Διαβάζει και γράφει τον ασύρματο με το καλώδιο προγραμματισμού, ανοίγει και αποθηκεύει αρχεία codeplug και δουλεύει χωρίς σύνδεση."}},{"@type":"Question","name":"Μπορεί το sm00Z να εκπέμψει;","acceptedAnswer":{"@type":"Answer","text":"Όχι. Το sm00Z είναι φτιαγμένο για ακρόαση. Κάθε κανάλι είναι μόνο λήψης και το PTT δεν στέλνει τίποτα. Για να μιλήσετε, χρησιμοποιήστε άλλο firmware, όπως το N2UGS Firmware ή το RadioFoundry."}},{"@type":"Question","name":"Είναι το DM-32 και το DM-32UV ο ίδιος ασύρματος;","acceptedAnswer":{"@type":"Answer","text":"Ναι. Η Baofeng πουλά τον ίδιο ασύρματο ως DM-32 και DM-32UV, και και οι δύο λειτουργούν με αυτόν τον ιστότοπο. Το UV-32 μοιάζει αλλά είναι διαφορετικός, μόνο αναλογικός ασύρματος, και αυτό το firmware δεν είναι γι' αυτόν."}},{"@type":"Question","name":"Τι προσθέτει το sm00Z Firmware στο DM-32UV;","acceptedAnswer":{"@type":"Answer","text":"P25 με trunking, DMR με trunking Tier III και Connect Plus, φωνή NXDN, εγγραφή κλήσεων, προτεραιότητες ομάδων, ζώνες που ακολουθούν τον σταθμό, λήψη APRS με χάρτη δρόμων, αεροπορική μπάντα AM, αναγνώριση MDC-1200, ειδοποιήσεις τόνων πυροσβεστικής, λίστες σάρωσης, περιαγωγή, ραδιοφωνία FM και λίστα ειδοποιήσεων. Πειραματικά: P25 Phase 2, Capacity Plus, D-STAR, M17, System Fusion, βομβητές, σκάφη, μηνύματα αεροσκαφών και ειδοποιήσεις καιρού των ΗΠΑ. Μόνο λαμβάνει: δεν μπορεί να εκπέμψει. Ο ασύρματος κρατά τη βαθμονόμησή του."}},{"@type":"Question","name":"Μπορώ να επιστρέψω στο αρχικό firmware της Baofeng;","acceptedAnswer":{"@type":"Answer","text":"Ναι. Το εργαλείο εγγραφής παίρνει αντίγραφο του ασυρμάτου πριν από την πρώτη εγκατάσταση, και η Επαναφορά επαναφέρει το firmware της Baofeng απ' αυτό το αντίγραφο ή από το αρχείο firmware της ίδιας της Baofeng για τον ασύρματό σας. Ο εγκαταστάτης δεν αγγίζει ποτέ τον bootloader του ασυρμάτου."}},{"@type":"Question","name":"Χρειάζομαι Windows ή ειδικό οδηγό;","acceptedAnswer":{"@type":"Answer","text":"Όχι για τα κανάλια και την εγγραφή firmware: Chrome ή Edge σε macOS, Linux και ChromeOS δουλεύουν όπως στα Windows. Η Ανάκτηση, το πλήρες αντίγραφο και η επαναφορά του, χρειάζεται το πρόγραμμα για Windows ή την εφαρμογή Android. Το Safari δεν μπορεί να μιλήσει με τον ασύρματο γιατί δεν έχει Web Serial. Δεν έχουμε δοκιμάσει το sm00Z με Firefox. Τα Windows ίσως χρειαστούν τον οδηγό του καλωδίου προγραμματισμού. Το πρόγραμμα για Windows δεν χρειάζεται browser."}},{"@type":"Question","name":"Από πού προέρχεται ο codec φωνής AMBE;","acceptedAnswer":{"@type":"Answer","text":"Από τον δικό σας ασύρματο. Ο ιστότοπος δεν φιλοξενεί ούτε ανεβάζει ποτέ τον ιδιόκτητο codec AMBE: το εργαλείο εγγραφής τον διαβάζει από το αντίγραφο του ασυρμάτου σας ή από το αρχείο firmware Baofeng σας και τον ενσωματώνει στον browser σας."}},{"@type":"Question","name":"Είναι ανοιχτού κώδικα;","acceptedAnswer":{"@type":"Answer","text":"Ναι. Το firmware και το CPS είναι GPL-3.0-or-later. Κάθε έκδοση συνοδεύεται από τον πηγαίο κώδικά της. Το sm00Z είναι fork των N2UGS CPS και N2UGS Firmware και βασίζεται στα RadioFoundry, Open25-DM32, NXDN-P25-DM32 (lyra XE1POC) και RadioWorks (W2WFP)."}},{"@type":"Question","name":"Πού μπορώ να βρω βοήθεια για το firmware ή το CPS του DM-32UV;","acceptedAnswer":{"@type":"Answer","text":"Ξεκινήστε από τον οδηγό αντιμετώπισης προβλημάτων αυτού του ιστότοπου. Αν δεν βοηθήσει, αποθηκεύστε μια αναφορά με το Αναφορά προβλήματος και επισυνάψτε τη σε νέο issue στο github.com/sm00z/cps/issues. Το N2UGS, το RadioFoundry και τα άλλα έργα δεν υποστηρίζουν το sm00Z: μην απευθύνεστε εκεί."}}]}]}</script>
+<!-- /seo -->
+<meta name="generator" content="sm00Z CPS">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../static/img/icon-96.png?v=7f5766d775" type="image/png" sizes="96x96">
+<link rel="icon" href="../static/img/icon-192.png?v=e6d9700343" type="image/png" sizes="192x192">
+<link rel="icon" href="../static/img/icon.svg?v=a8621be164" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../static/img/apple-touch-icon.png?v=d048d043d7">
+<link rel="stylesheet" href="../static/css/tokens.css?v=4e00799cba">
+<link rel="stylesheet" href="../static/css/site.css?v=7af72269ba">
+<link rel="stylesheet" href="../static/css/station.css?v=f4a482e87e">
+<link rel="stylesheet" href="../static/css/look.css?v=4acf0f7acf">
+<script>try{var t=localStorage.getItem("rfoundry-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+</head>
+<body class="page-home" data-root="../" data-home="" data-gl-more="Περισσότερα">
+<a class="skip" href="#main">Μετάβαση στο περιεχόμενο</a>
+<header class="site-header">
+	<div class="wrap header-row">
+		<a class="brand" href="index.html" aria-label="sm00Z CPS"><svg class="brand-mark" viewBox="0 0 120 120" width="40" height="40" aria-hidden="true"><path class="bm-band" d="M20 64V56a40 40 0 0 1 80 0v8"/><path class="bm-aerial" d="M80 34V17" transform="rotate(14 80 34)"/><rect class="bm-body" x="27" y="30" width="66" height="84" rx="16"/><rect class="bm-face" x="35" y="38" width="50" height="34" rx="9"/><circle class="bm-ink" cx="50" cy="51" r="5"/><circle class="bm-ink" cx="70" cy="51" r="5"/><path class="bm-smile" d="M51 60q9 8 18 0"/><path class="bm-lines" d="M44 79H76M47 84.5H73"/><path class="bm-face" d="M38 90h12v6H38zM54 90h12v6H54zM70 90h12v6H70zM38 99h12v6H38zM54 99h12v6H54z"/><path class="bm-hi" d="M70 99h12v6H70z"/><rect class="bm-ink" x="11" y="54" width="18" height="30" rx="9"/><rect class="bm-ink" x="91" y="54" width="18" height="30" rx="9"/></svg><span class="brand-word"><span class="brand-call">sm00Z</span><span class="brand-prod">CPS</span></span></a>
+		<div class="header-tools">
+			<details class="lang-switch"><summary aria-label="Γλώσσα: Ελληνικά" title="Γλώσσα"><img class="flag" src="../static/img/flags/gr.svg" alt="" width="20" height="14"><span class="lang-code">EL</span></summary><nav aria-label="Γλώσσα"><a href="../index.html" lang="en" hreflang="en" data-hint="This site is also in English." data-go="View in English" data-no="No, thanks"><img class="flag" src="../static/img/flags/us.svg" alt="" width="20" height="14"><span>English</span></a><a href="../es/index.html" lang="es" hreflang="es" data-hint="Este sitio también está en español." data-go="Ver en español" data-no="No, gracias"><img class="flag" src="../static/img/flags/es.svg" alt="" width="20" height="14"><span>Español</span></a><a href="../pt/index.html" lang="pt-BR" hreflang="pt-BR" data-hint="Este site também está em português." data-go="Ver em português" data-no="Não, obrigado"><img class="flag" src="../static/img/flags/br.svg" alt="" width="20" height="14"><span>Português</span></a><a href="../fr/index.html" lang="fr" hreflang="fr" data-hint="Ce site existe aussi en français." data-go="Voir en français" data-no="Non, merci"><img class="flag" src="../static/img/flags/fr.svg" alt="" width="20" height="14"><span>Français</span></a><a href="../it/index.html" lang="it" hreflang="it" data-hint="Questo sito è disponibile anche in italiano." data-go="Vedi in italiano" data-no="No, grazie"><img class="flag" src="../static/img/flags/it.svg" alt="" width="20" height="14"><span>Italiano</span></a><a href="../de/index.html" lang="de" hreflang="de" data-hint="Diese Seite gibt es auch auf Deutsch." data-go="Auf Deutsch ansehen" data-no="Nein, danke"><img class="flag" src="../static/img/flags/de.svg" alt="" width="20" height="14"><span>Deutsch</span></a><a href="../pl/index.html" lang="pl" hreflang="pl" data-hint="Ta strona jest też dostępna po polsku." data-go="Zobacz po polsku" data-no="Nie, dziękuję"><img class="flag" src="../static/img/flags/pl.svg" alt="" width="20" height="14"><span>Polski</span></a><a href="../ru/index.html" lang="ru" hreflang="ru" data-hint="Этот сайт есть и на русском." data-go="Открыть на русском" data-no="Нет, спасибо"><img class="flag" src="../static/img/flags/ru.svg" alt="" width="20" height="14"><span>Русский</span></a><a href="../sr/index.html" lang="sr-Latn" hreflang="sr-Latn" data-hint="Ovaj sajt je dostupan i na srpskom." data-go="Prikaži na srpskom" data-no="Ne, hvala"><img class="flag" src="../static/img/flags/rs.svg" alt="" width="20" height="14"><span>Srpski</span></a><a href="index.html" aria-current="true" lang="el" hreflang="el" data-hint="Αυτός ο ιστότοπος είναι διαθέσιμος και στα ελληνικά." data-go="Προβολή στα ελληνικά" data-no="Όχι, ευχαριστώ"><img class="flag" src="../static/img/flags/gr.svg" alt="" width="20" height="14"><span>Ελληνικά</span></a><a href="../fil/index.html" lang="fil" hreflang="fil" data-hint="Available din ang site na ito sa Filipino." data-go="Tingnan sa Filipino" data-no="Hindi, salamat"><img class="flag" src="../static/img/flags/ph.svg" alt="" width="20" height="14"><span>Filipino</span></a><a href="../ms/index.html" lang="ms" hreflang="ms" data-hint="Laman ini juga tersedia dalam Bahasa Melayu." data-go="Lihat dalam Bahasa Melayu" data-no="Tidak, terima kasih"><img class="flag" src="../static/img/flags/my.svg" alt="" width="20" height="14"><span>Bahasa Melayu</span></a></nav></details>
+			<button class="theme-toggle" type="button" aria-label="Εναλλαγή φωτεινού και σκοτεινού" title="Εναλλαγή φωτεινού και σκοτεινού">◐</button>
+			<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Μενού</button>
+		</div>
+		<nav id="site-nav" class="site-nav" aria-label="Κύριο">
+			<a href="index.html" aria-current="page">Αρχική</a><a href="flash/index.html">Εγγραφή firmware</a><a href="codeplug/index.html">Επεξεργαστής codeplug</a><a class="nav-guides" href="../guides/" hreflang="en">Οδηγοί</a><a class="nav-new" data-whatsnew href="index.html#whats-new">Τι νέο υπάρχει</a>
+		</nav>
+	</div>
+</header>
+<main id="main">
+<section class="home-hero">
+	<div class="wrap hero-layout">
+		<div class="hero-copy">
+			<p class="hero-tag">Baofeng DM-32UV · firmware μόνο λήψης και CPS</p>
+			<h1>Κάντε το <span class="nobr">DM-32UV</span> έναν σαρωτή.</h1>
+			<p class="lead"><strong>Το sm00Z μόνο λαμβάνει. Δεν εκπέμπει ποτέ.</strong> Παρακολουθεί συστήματα trunking P25 και DMR και εγγράφει τις κλήσεις. Εγκαταστήστε το firmware και επεξεργαστείτε το codeplug εδώ, δωρεάν. Τα δεδομένα και τα αντίγραφά σας μένουν στον υπολογιστή σας.</p>
+			<div class="actions">
+				<a class="btn btn-primary" href="flash/index.html">Άνοιγμα του εργαλείου εγγραφής</a>
+				<a class="btn btn-ghost" href="codeplug/index.html">Επεξεργαστής codeplug</a>
+			</div>
+<p class="hero-requirements">Απαιτείται Chrome ή Edge σε επιτραπέζιο υπολογιστή (Web Serial) και το καλώδιο προγραμματισμού του ασυρμάτου.</p>
+			<div class="hero-dial" aria-hidden="true"><span class="band" style="left:0.0%;width:21.94%"></span><span class="band" style="left:79.59%;width:20.41%"></span><span style="left:0;transform:none">88</span><span style="left:12.24%">136</span><span style="left:21.94%">174</span><span style="left:79.59%">400</span><span style="left:100%;transform:translateX(-100%)">480</span><span class="dial-key"><span><i></i>Λαμβάνει</span><span>MHz</span></span></div>
+		</div>
+		<figure class="hero-screens" aria-label="sm00Z στον ασύρματο">
+			<div class="hs-plate">
+				<img class="hs-side hs-left" src="../static/img/screens/v2/menu.png" alt="Το μενού: ένα πλέγμα από πλακίδια" width="240" height="320" loading="lazy">
+				<img class="hs-side hs-right" src="../static/img/screens/v2/recordings.png" alt="Η λίστα εγγραφών: αναπαράγεται μια κλήση" width="240" height="320" loading="lazy">
+				<img class="hs-main" fetchpriority="high" src="../static/img/screens/v2/home-call.png" alt="Η αρχική οθόνη: κλήση προτεραιότητας σε σύστημα trunking P25" width="240" height="320">
+			</div>
+			<figcaption><span class="hs-led" aria-hidden="true"></span>sm00Z στον ασύρματο · trunking P25 · εγγραφή κλήσεων · μενού</figcaption>
+		</figure>
+	</div>
+</section>
+
+<section class="wrap home-section" aria-labelledby="served-firmware">
+	<div class="release-card">
+		<div>
+			<h2 id="served-firmware"><span class="release-dot" aria-hidden="true"></span>Firmware που διαθέτει αυτό το εργαλείο</h2>
+			<p class="release-name">sm00Z Firmware <code id="fw-version">2026.12.31-cp29-sm00Z-v3.8.0</code></p>
+		</div>
+		<dl class="release-meta">
+			<div><dt>Μέγεθος εικόνας</dt><dd id="fw-size">859660 B</dd></div>
+			<div><dt>SHA-256</dt><dd><code id="fw-sha256">97bef9e1830a6ede962c23103b4267b71f4beb1fbb86b81e0412b9b62e48a51c</code></dd></div>
+		</dl>
+		<div class="release-links">
+			<a class="btn" id="fw-image" href="../firmware/dm32/sm00z-dm32-scanner-2026.12.31-cp29-sm00Z-v3.8.0.bin" download>Λήψη .bin <span aria-hidden="true">↓</span></a>
+			<button class="btn btn-quiet wn-open" type="button" data-whatsnew hidden>Τι νέο υπάρχει</button>
+			<div>
+				<a id="fw-manifest" href="../firmware/dm32/sm00z-dm32-scanner-2026.12.31-cp29-sm00Z-v3.8.0.json">Manifest</a>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section class="wrap home-section" aria-labelledby="tools-title">
+	<h2 id="tools-title">Εργαλεία ασυρμάτου</h2>
+	<div class="home-tools">
+		<a class="tool-card" href="flash/index.html">
+			<h3>Εγγραφή firmware</h3>
+			<p>Εγκαταστήστε ή ενημερώστε firmware, πάρτε αντίγραφο του ασυρμάτου σας, επαναφέρετε ένα αντίγραφο ή δοκιμάστε τον προσομοιωτή.</p>
+			<span class="tool-arrow" aria-hidden="true">→</span>
+		</a>
+		<a class="tool-card" href="codeplug/index.html">
+			<h3>Επεξεργαστής codeplug</h3>
+			<p>Διαβάστε και γράψτε κανάλια, ζώνες, επαφές, συστήματα trunking, λίστες σάρωσης και προτεραιότητες. Ακούστε τις κλήσεις που έγραψε ο ασύρματος.</p>
+			<span class="tool-arrow" aria-hidden="true">→</span>
+		</a>
+	</div>
+</section>
+
+<section class="wrap home-section" aria-labelledby="fw-title">
+	<h2 id="fw-title">Τι κάνει το firmware</h2>
+	<p class="section-lead">Το sm00Z Firmware αντικαθιστά το εργοστασιακό firmware του DM-32UV με ένα ανοιχτό. Διατηρεί τη βαθμονόμηση και τον codec φωνής του ασυρμάτου, και προσθέτει:</p>
+	<div class="fw-grid">
+		<article class="fw-card"><p class="fw-tag">TRUNKING</p><h3>Trunking που ακολουθεί το κανάλι ελέγχου</h3><p>P25 Phase 1, DMR Tier III και Connect Plus, μόνο ακρόαση. Τα P25 Phase 2 και Capacity Plus είναι πειραματικά. Ο ασύρματος μένει στον ισχυρότερο σταθμό και η αρχική οθόνη δείχνει την ομάδα κάθε κλήσης.</p></article>
+		<article class="fw-card"><p class="fw-tag">ΠΡΟΤΕΡΑΙΟΤΗΤΑ</p><h3>Πρώτα η σημαντική κλήση</h3><p>Δώστε σε μια ομάδα προτεραιότητα 1, 2 ή 3 και οι κλήσεις της διακόπτουν τις λιγότερο σημαντικές. Αποκλείστε τις ομάδες που δεν θέλετε να ακούτε.</p></article>
+		<article class="fw-card"><p class="fw-tag">ΕΓΓΡΑΦΗ</p><h3>Εγγραφή κλήσεων</h3><p>Ο ασύρματος κρατά τις τελευταίες κλήσεις P25 και DMR, περίπου 3½ ώρες P25. Ακούστε τις στον ασύρματο ή αποθηκεύστε τις ως αρχεία WAV με τον επεξεργαστή.</p></article>
+		<article class="fw-card"><p class="fw-tag">ΖΩΝΕΣ</p><h3>Η ζώνη σας ακολουθεί</h3><p>Σε ένα μεγάλο σύστημα P25 ο ασύρματος αλλάζει στη ζώνη του σταθμού που ακούει: μία φορά μετά το άναμμα ή συνεχώς όσο οδηγείτε. Εσείς επιλέγετε ή το κλείνετε.</p></article>
+		<article class="fw-card"><p class="fw-tag">APRS</p><h3>APRS και ο χάρτης APRS</h3><p>Ακούστε APRS σε FM και DMR: λίστα σταθμών και χάρτης δρόμων με κάθε σταθμό που ακούτε, με το σύμβολο APRS του.</p></article>
+		<article class="fw-card"><p class="fw-tag">ΣΑΡΩΣΗ</p><h3>Σάρωση, διπλή παρακολούθηση και περιαγωγή</h3><p>Λίστες σάρωσης, διπλή παρακολούθηση και σάρωση ζώνης, περιαγωγή στον ισχυρότερο αναμεταδότη DMR και VFO που βρίσκει μόνο του τη διαμόρφωση.</p></article>
+		<article class="fw-card"><p class="fw-tag">ΚΛΗΣΗ</p><h3>MDC-1200 και τόνοι πυροσβεστικής</h3><p>Αναγνώριση καλούντος και Last ID από MDC-1200, και ειδοποιήσεις για κλήσεις δύο τόνων (Quick Call II) και κλήσεις με τόνους DTMF στα κανάλια που επιλέγετε.</p></article>
+		<article class="fw-card"><p class="fw-tag">ΟΘΟΝΗ</p><h3>Η οθόνη σας, όπως τη θέλετε</h3><p>Στυλ εμφάνισης Τυπικό, Τακτικό, Μοντέρνο και WaveX, προγραμματιζόμενα πλήκτρα, νυχτερινή λειτουργία και φωτεινά ή σκοτεινά θέματα.</p></article>
+	</div>
+	<p class="fw-foot"><strong>Πάντα ανακτήσιμος.</strong> Ο εγκαταστάτης δεν αγγίζει ποτέ τον bootloader του ασυρμάτου, και το αντίγραφο που δημιουργεί επαναφέρει το αρχικό firmware της Baofeng όποτε θέλετε.</p>
+</section>
+
+<section class="wrap home-section" aria-labelledby="update-title">
+	<h2 id="update-title">Βάλτε το νέο firmware στον ασύρματό σας</h2>
+	<p class="section-lead">Χρειάζεστε Chrome ή Edge σε επιτραπέζιο υπολογιστή και το καλώδιο προγραμματισμού USB του ασυρμάτου. Το εργαλείο εγγραφής σας καθοδηγεί σε κάθε βήμα και ελέγχει το αποτέλεσμα.</p>
+	<div class="steps-grid">
+		<div class="step-card">
+			<p class="fw-tag">ΕΝΗΜΕΡΩΣΗ</p>
+			<h3>Ήδη με sm00Z Firmware</h3>
+			<ol>
+			<li>Ανάψτε τον ασύρματο, επιλέξτε αναλογικό κανάλι FM και σταματήστε τη σάρωση και τη διπλή παρακολούθηση.</li>
+			<li>Συνδέστε το καλώδιο προγραμματισμού και ανοίξτε το <a href="flash/index.html">Εγγραφή firmware</a>.</li>
+			<li>Πάρτε πρώτα πλήρες αντίγραφο με το <b>Recovery</b>, στο μενού του προγράμματος για Windows. Η ενημέρωση κρατά κανάλια, ρυθμίσεις, βαθμονόμηση και codec.</li>
+			<li>Επιλέξτε <b>Ενημέρωση</b>, μετά <b>Σύνδεση</b>. Αν ο browser εμφανίσει θύρες, επιλέξτε αυτή του ασυρμάτου.</li>
+			<li>Επιλέξτε <b>Ενημέρωση</b> και περιμένετε. Ο ασύρματος επανεκκινεί. Αν η σελίδα πει ότι δεν απαντά, σβήστε και ανάψτε τον και επιλέξτε <b>Νέος έλεγχος</b>.</li>
+			<li>Ελέγξτε την έκδοση στον ασύρματο: <b>Settings &gt; My radio &gt; About</b>.</li>
+			</ol>
+		</div>
+		<div class="step-card">
+			<p class="fw-tag">ΠΡΩΤΗ ΕΓΚΑΤΑΣΤΑΣΗ</p>
+			<h3>Πρώτη εγκατάσταση, από το firmware της Baofeng</h3>
+			<ol>
+			<li>Φορτίστε την μπαταρία, συνδέστε το καλώδιο προγραμματισμού και ανοίξτε το <a href="flash/index.html">Εγγραφή firmware</a>.</li>
+			<li>Επιλέξτε <b>Εγκατάσταση</b>. Το εργαλείο εγγραφής αναγνωρίζει ποιον ασύρματο και ποιο firmware έχετε.</li>
+			<li>Επιλέξτε <b>Επιλογή καλωδίου</b>. Σβήστε τον ασύρματο και επιλέξτε <b>Ο ασύρματος είναι σβηστός</b>. Μετά ανάψτε τον χωρίς να κρατάτε κανένα πλήκτρο: η οθόνη μένει σκοτεινή και η λυχνία αναβοσβήνει κίτρινη.</li>
+			<li>Επιλέξτε <b>Αντίγραφο και επαλήθευση</b> και κρατήστε το αρχείο που αποθηκεύει: είναι ο δρόμος της επιστροφής στο firmware της Baofeng.</li>
+			<li>Το εργαλείο εγγραφής παίρνει τον codec φωνής AMBE από τον ασύρματό σας ή από το αρχείο firmware Baofeng σας και τον ενσωματώνει στον browser.</li>
+			<li>Επιλέξτε <b>Εγκατάσταση</b> και περιμένετε. Αν η σελίδα πει ότι ο ασύρματος δεν απαντά, σβήστε και ανάψτε τον και επιλέξτε <b>Νέος έλεγχος</b>.</li>
+			</ol>
+		</div>
+		<div class="step-card step-after">
+			<p class="fw-tag">ΣΤΗ ΣΥΝΕΧΕΙΑ</p>
+			<h3>Μετά την ενημέρωση</h3>
+			<ul>
+			<li>Έρχεστε από sm00Z v1.2 ή παλαιότερο; Επιλέξτε <b>Move my codeplug</b> όταν το προτείνει ο flasher: αποθηκεύει ένα αντίγραφο και μεταφέρει το codeplug στη νέα του θέση.</li>
+			<li>Ανοίξτε το <a href="codeplug/index.html">Επεξεργαστής codeplug</a> και επιλέξτε <b>Ανάγνωση από ασύρματο</b> για να δείτε τις νέες ρυθμίσεις.</li>
+			<li>Για τον χάρτη APRS, ανοίξτε στον επεξεργαστή την καρτέλα <b>Χάρτης APRS</b>, δημιουργήστε έναν χάρτη της περιοχής σας και γράψτε τον στον ασύρματο.</li>
+			<li>Κάποιο πρόβλημα; Η ενότητα του εργαλείου εγγραφής <b>Αντιμετώπιση προβλημάτων</b> ανακτά έναν ασύρματο, και η <b>Επαναφορά</b> επαναφέρει το αντίγραφό σας.</li>
+			</ul>
+		</div>
+	</div>
+</section>
+
+<section class="wrap home-section" aria-labelledby="modes-title">
+	<h2 id="modes-title">Τρόποι λειτουργίας</h2>
+	<ul class="mode-list">
+		<li><b>P25</b><span>Συμβατική φωνή και trunking</span></li>
+		<li><b>DMR</b><span>Ψηφιακή φωνή, trunking Tier III και Connect Plus, Capacity Plus (πειραματικό)</span></li>
+		<li><b>NXDN</b><span>Συμβατική ψηφιακή φωνή</span></li>
+		<li><b>M17</b><span>Ψηφιακή φωνή Codec2 (πειραματικό)</span></li>
+		<li><b>D-STAR</b><span>Ψηφιακή φωνή DV (πειραματικό)</span></li>
+		<li><b>System Fusion</b><span>Ψηφιακή φωνή DN και VW (πειραματικό)</span></li>
+		<li><b>FM</b><span>Αναλογική φωνή</span></li>
+		<li><b>AM</b><span>Λήψη αεροναυτικής ζώνης</span></li>
+		<li><b>FM radio</b><span>Ραδιοφωνικοί σταθμοί, με προεπιλογές και ονόματα σταθμών</span></li>
+	</ul>
+</section>
+
+<section class="wrap home-section" aria-labelledby="guides-title" id="guides">
+	<h2 id="guides-title">Οδηγοί DM-32UV</h2>
+	<p class="muted">Βοήθεια βήμα προς βήμα, γραμμένη από τις πραγματικές οθόνες.</p>
+	<div class="home-tools home-guides">
+		<a class="tool-card" href="../guides/sm00z-manual/" hreflang="en"><h3>Εγχειρίδιο sm00Z</h3><p>Όλα για τον ασύρματο, τον επεξεργαστή, τον flasher και το Recovery, σε ένα μέρος.</p><span class="tool-arrow" aria-hidden="true">→</span></a>
+		<a class="tool-card" href="../guides/how-to-flash-dm-32uv/" hreflang="en"><h3>Πώς να περάσετε firmware στο DM-32UV</h3><p>Αντίγραφο, εγκατάσταση και έλεγχος, βήμα βήμα.</p><span class="tool-arrow" aria-hidden="true">→</span></a>
+		<a class="tool-card" href="../guides/program-dm-32uv-cps/" hreflang="en"><h3>Προγραμματίστε τον με το δωρεάν CPS</h3><p>Κανάλια, ζώνες, ομάδες συνομιλίας, εισαγωγές από RadioReference και RadioID.</p><span class="tool-arrow" aria-hidden="true">→</span></a>
+		<a class="tool-card" href="../guides/dm-32uv-p25-dmr-trunking/" hreflang="en"><h3>Trunking P25 και DMR</h3><p>Παρακολουθήστε σύστημα P25 ή Connect Plus από το κανάλι ελέγχου του.</p><span class="tool-arrow" aria-hidden="true">→</span></a>
+		<a class="tool-card" href="../guides/dm-32uv-aprs-map/" hreflang="en"><h3>Οδικός χάρτης APRS</h3><p>Κάθε σταθμός που ακούτε, σε πραγματικό χάρτη στον ασύρματο.</p><span class="tool-arrow" aria-hidden="true">→</span></a>
+		<a class="tool-card" href="../guides/dm-32uv-fire-tones-mdc1200/" hreflang="en"><h3>Τόνοι πυροσβεστικής και MDC-1200</h3><p>Ειδοποιήσεις κλήσης Quick Call II και αναγνώριση καλούντος MDC-1200.</p><span class="tool-arrow" aria-hidden="true">→</span></a>
+		<a class="tool-card" href="../compare/" hreflang="en"><h3>Σύγκριση firmware</h3><p>sm00Z, N2UGS, RadioFoundry, WaveX, OpenDMR και το αρχικό firmware, δίπλα δίπλα.</p><span class="tool-arrow" aria-hidden="true">→</span></a>
+	</div>
+	<p><a href="../guides/" hreflang="en">Όλοι οι οδηγοί →</a></p>
+</section>
+
+<section class="wrap home-section" aria-labelledby="faq-title" id="faq">
+	<h2 id="faq-title">Ερωτήσεις</h2>
+	<div class="faq-list">
+		<details class="faq-item" open><summary>Υπάρχει δωρεάν λογισμικό προγραμματισμού για το Baofeng DM-32UV;</summary><p>Ναι. Ο επεξεργαστής codeplug του sm00Z είναι δωρεάν. Τρέχει σε Chrome ή Edge στον υπολογιστή χωρίς εγκατάσταση και υπάρχει και ως πρόγραμμα Windows και εφαρμογή Android. Διαβάζει και γράφει τον ασύρματο με το καλώδιο προγραμματισμού, ανοίγει και αποθηκεύει αρχεία codeplug και δουλεύει χωρίς σύνδεση.</p></details>
+		<details class="faq-item"><summary>Μπορεί το sm00Z να εκπέμψει;</summary><p>Όχι. Το sm00Z είναι φτιαγμένο για ακρόαση. Κάθε κανάλι είναι μόνο λήψης και το PTT δεν στέλνει τίποτα. Για να μιλήσετε, χρησιμοποιήστε άλλο firmware, όπως το N2UGS Firmware ή το RadioFoundry.</p></details>
+		<details class="faq-item"><summary>Είναι το DM-32 και το DM-32UV ο ίδιος ασύρματος;</summary><p>Ναι. Η Baofeng πουλά τον ίδιο ασύρματο ως DM-32 και DM-32UV, και και οι δύο λειτουργούν με αυτόν τον ιστότοπο. Το UV-32 μοιάζει αλλά είναι διαφορετικός, μόνο αναλογικός ασύρματος, και αυτό το firmware δεν είναι γι' αυτόν.</p></details>
+		<details class="faq-item"><summary>Τι προσθέτει το sm00Z Firmware στο DM-32UV;</summary><p>P25 με trunking, DMR με trunking Tier III και Connect Plus, φωνή NXDN, εγγραφή κλήσεων, προτεραιότητες ομάδων, ζώνες που ακολουθούν τον σταθμό, λήψη APRS με χάρτη δρόμων, αεροπορική μπάντα AM, αναγνώριση MDC-1200, ειδοποιήσεις τόνων πυροσβεστικής, λίστες σάρωσης, περιαγωγή, ραδιοφωνία FM και λίστα ειδοποιήσεων. Πειραματικά: P25 Phase 2, Capacity Plus, D-STAR, M17, System Fusion, βομβητές, σκάφη, μηνύματα αεροσκαφών και ειδοποιήσεις καιρού των ΗΠΑ. Μόνο λαμβάνει: δεν μπορεί να εκπέμψει. Ο ασύρματος κρατά τη βαθμονόμησή του.</p></details>
+		<details class="faq-item"><summary>Μπορώ να επιστρέψω στο αρχικό firmware της Baofeng;</summary><p>Ναι. Το εργαλείο εγγραφής παίρνει αντίγραφο του ασυρμάτου πριν από την πρώτη εγκατάσταση, και η Επαναφορά επαναφέρει το firmware της Baofeng απ&#x27; αυτό το αντίγραφο ή από το αρχείο firmware της ίδιας της Baofeng για τον ασύρματό σας. Ο εγκαταστάτης δεν αγγίζει ποτέ τον bootloader του ασυρμάτου.</p></details>
+		<details class="faq-item"><summary>Χρειάζομαι Windows ή ειδικό οδηγό;</summary><p>Όχι για τα κανάλια και την εγγραφή firmware: Chrome ή Edge σε macOS, Linux και ChromeOS δουλεύουν όπως στα Windows. Η Ανάκτηση, το πλήρες αντίγραφο και η επαναφορά του, χρειάζεται το πρόγραμμα για Windows ή την εφαρμογή Android. Το Safari δεν μπορεί να μιλήσει με τον ασύρματο γιατί δεν έχει Web Serial. Δεν έχουμε δοκιμάσει το sm00Z με Firefox. Τα Windows ίσως χρειαστούν τον οδηγό του καλωδίου προγραμματισμού. Το πρόγραμμα για Windows δεν χρειάζεται browser.</p></details>
+		<details class="faq-item"><summary>Από πού προέρχεται ο codec φωνής AMBE;</summary><p>Από τον δικό σας ασύρματο. Ο ιστότοπος δεν φιλοξενεί ούτε ανεβάζει ποτέ τον ιδιόκτητο codec AMBE: το εργαλείο εγγραφής τον διαβάζει από το αντίγραφο του ασυρμάτου σας ή από το αρχείο firmware Baofeng σας και τον ενσωματώνει στον browser σας.</p></details>
+		<details class="faq-item"><summary>Είναι ανοιχτού κώδικα;</summary><p>Ναι. Το firmware και το CPS είναι GPL-3.0-or-later. Κάθε έκδοση συνοδεύεται από τον πηγαίο κώδικά της. Το sm00Z είναι fork των N2UGS CPS και N2UGS Firmware και βασίζεται στα RadioFoundry, Open25-DM32, NXDN-P25-DM32 (lyra XE1POC) και RadioWorks (W2WFP).</p></details>
+		<details class="faq-item"><summary>Πού μπορώ να βρω βοήθεια για το firmware ή το CPS του DM-32UV;</summary><p>Ξεκινήστε από τον οδηγό αντιμετώπισης προβλημάτων αυτού του ιστότοπου. Αν δεν βοηθήσει, αποθηκεύστε μια αναφορά με το <b>Αναφορά προβλήματος</b> και επισυνάψτε τη σε νέο issue στο github.com/sm00z/cps/issues. Το N2UGS, το RadioFoundry και τα άλλα έργα δεν υποστηρίζουν το sm00Z: μην απευθύνεστε εκεί.</p></details>
+	</div>
+</section>
+
+<section class="wrap home-section home-help" aria-labelledby="codec-title">
+	<div class="setup-card">
+		<h2 id="codec-title">Από πού προέρχεται ο codec AMBE</h2>
+		<p class="muted">Αυτός ο ιστότοπος φιλοξενεί μόνο την εικόνα firmware χωρίς τον codec AMBE (ιδιοκτησία της DVSI). Το εργαλείο εγγραφής παίρνει τον codec από τη μνήμη του ασυρμάτου σας (που διαβάζεται κατά το αντίγραφο) ή από το αρχικό αρχείο firmware Baofeng που επιλέγετε, και τον ενσωματώνει στην εικόνα μέσα στον browser. Ο codec δεν ανεβαίνει ποτέ σε διακομιστή ούτε διανέμεται εδώ.</p>
+		<p class="notice warn"><strong>Πειραματικό firmware.</strong> Κρατήστε το πλήρες αντίγραφο. Το sm00Z δεν έχει εγγύηση.</p>
+	</div>
+	<div class="setup-card">
+		<h2>Χρειάζεστε βοήθεια;</h2>
+		<p class="muted">Ο οδηγός αντιμετώπισης προβλημάτων καλύπτει καλώδια, εγκαταστάσεις που σταμάτησαν και ασυρμάτους που δεν ξεκινούν.</p>
+		<p><a class="btn btn-primary" href="../guides/dm-32uv-troubleshooting/" hreflang="en">Οδηγός αντιμετώπισης προβλημάτων</a></p>
+	</div>
+	<details class="project-credits">
+		<summary>Ευχαριστίες</summary>
+		<ul>
+			<li><b>sm00Z</b>, από το sm00Z Project: το firmware μόνο λήψης, οι προτεραιότητες ομάδων, η εγγραφή και το αρχείο κλήσεων, οι ζώνες που ακολουθούν τον σταθμό, το μεγαλύτερο codeplug, το Recovery και η εφαρμογή Android.</li>
+			<li><a href="https://github.com/einsteine77/n2ugs-cps">N2UGS CPS, N2UGS Firmware</a>: το firmware και ο επεξεργαστής από τα οποία προέρχεται το sm00Z: Connect Plus, MDC-1200, ο χάρτης APRS, τα χρώματα ζωνών και ο σχεδιασμός αυτού του CPS.</li>
+			<li><a href="https://github.com/radiofoundry/radiofoundry">RadioFoundry</a>: η βάση του firmware, και το αρχικό web εργαλείο εγγραφής και ο επεξεργαστής codeplug (MIT).</li>
+			<li><a href="https://github.com/tylerwatt12/Open25-DM32">Open25-DM32</a>: P25 στο DM-32UV (MIT).</li>
+			<li><a href="https://github.com/donttellmeimcute/DM32-nxdn-p25">NXDN-P25-DM32 (lyra XE1POC)</a>: trunking P25 και NXDN, D-STAR, οι δέκτες σκαφών και αεροσκαφών, και ο ιστότοπος από τον οποίο προήλθε αυτός.</li>
+			<li><a href="https://github.com/w2wfp/radioworks">RadioWorks (W2WFP)</a>: λίστες σάρωσης, προφίλ καναλιών, στυλ εμφάνισης, ήχος και ο εισαγωγέας RadioReference.</li>
+		</ul>
+		<p><a href="../credits/" hreflang="en">Όλοι οι συντελεστές και οι άδειες →</a></p>
+	</details>
+</section>
+
+</main>
+<footer class="site-footer">
+	<div class="wrap footer-row">
+		<p class="footer-links"><a href="../guides/" hreflang="en">Οδηγοί</a> · <a href="../guides/sm00z-manual/" hreflang="en">Εγχειρίδιο sm00Z</a> · <a href="../guides/how-to-flash-dm-32uv/" hreflang="en">Πώς γίνεται η εγγραφή</a> · <a href="../guides/dm-32uv-troubleshooting/" hreflang="en">Αντιμετώπιση προβλημάτων</a> · <a href="../compare/" hreflang="en">Σύγκριση firmware</a> · <a href="../changelog/" hreflang="en">Ιστορικό αλλαγών</a> · <a href="../credits/" hreflang="en">Ευχαριστίες</a></p>
+		<p class="footer-brand">sm00Z · από το sm00Z Project για το DM-32UV</p>
+		<p>Fork των N2UGS CPS και N2UGS Firmware, βασισμένο στα RadioFoundry, Open25, NXDN-P25-DM32 και RadioWorks. GPL-3.0-or-later. Καμία σχέση με την Baofeng.</p>
+		<p class="unchecked">Αυτή η μετάφραση δεν έχει ελεγχθεί ακόμη από φυσικό ομιλητή. Σε περίπτωση αμφιβολίας ισχύει το αγγλικό κείμενο: <a href="../index.html" hreflang="en">Αγγλικά</a></p>
+		<p class="build-stamp">sm00Z CPS v3.8.0 · sm00Z Firmware 2026.12.31-cp29-sm00Z-v3.8.0 · <time datetime="2026-12-31T08:53Z">2026-12-31 08:53 UTC</time></p>
+	</div>
+</footer>
+<script type="module" src="../static/js/site.js?v=fc5372e67e"></script>
+<script type="module" src="../static/js/whatsnew.js?v=7b5398511c"></script>
+
+<script type="module" src="../static/js/pwa.js?v=909897dc9f"></script>
+</body>
+</html>

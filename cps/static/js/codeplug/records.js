@@ -1,0 +1,491 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The RadioFoundry Authors
+// The open-firmware codeplug's records (docs/spec/open-firmware-cps.md 7.2-7.3), decoded into plain objects and
+// encoded back. An encoder writes only the fields it owns onto the record as stored, so vendor bytes and flags no
+// field covers survive an edit. Addresses are image addresses (image.js). References between records (a channel's
+// contact, a zone's channels) are 1-based numbers here; model.js turns them into objects.
+
+import { EE, FL, WIDE_AT, isWide } from "./image.js?v=366cf1638f";
+import {
+	getFreq, putFreq, getBcdId, putBcdId, getTone, putTone, getName, putName, getCoord, coordBytes, u16, put16,
+} from "./fields.js?v=33f6aa5be1";
+import { decodeArea, getKey, getValue, getRecord, KEYS, RECORD_KEYS } from "./kv.js?v=c63016a2a8";
+import { BOOT_IMAGE_KEY, bootImageValid } from "./bootimage.js?v=8bd06d98bd";
+import { RADIO_SETTINGS_KEY, decodeRadioSettings, PRIO_TIMING_KEY, decodePrioTiming, P25_SITES_KEY, decodeP25Sites } from "./radiosettings.js?v=075c620c87";	// scanner fork
+import { ALERT_SOUNDS_KEY, decodeAlertSounds } from "./alertsounds.js?v=990a69d3a1";	// sm00Z
+import { WEATHER_PLACES_KEY, decodeWeatherPlaces } from "./weatherplaces.js?v=aa0048a2c0";	// sm00Z
+import { LOCAL_CODES_KEY, TEN_CODES_KEY, decodeLocalCodes, decodeTenCodes } from "./tencodes.js?v=5a152bf1d3";	// sm00Z
+import { PAGERS_KEY, decodePagers } from "./pagers.js?v=8aedf120e1";	// sm00Z
+
+// sm00Z: the most a codeplug holds, in a radio with a codeplug store (cpstore.js), and what the open-firmware layout has
+// room for (OLD_LIMITS), all that a radio without one can keep
+export const LIMITS = {
+	channels: 4000, zones: 500, zoneChannels: 80, contacts: 10000, rxLists: 250, rxListContacts: 256,
+	dtmfContacts: 63, aprs: 8, name: 16, radioName: 8, bootText: 16, aprsName: 8, aprsComment: 23, dtmfCode: 16,
+};
+
+export const OLD_LIMITS = { ...LIMITS, channels: 1024, zones: 68, contacts: 1024, rxLists: 76, rxListContacts: 32 };
+export const limitsOf = (b) => (isWide(b) ? LIMITS : OLD_LIMITS);
+
+// --- Layout ---
+
+export const CH_SIZE = 56;
+export const FM_SQUELCH_OPEN = 22;
+export const DMR_PRIV = { default: 0, aes: 1, basic: 2, enhanced: 3, off: 4, aes128: 5 };
+const DMR_PRIV_BASE = 0x5AA4, DMR_AES128_TX = 0x5AAA;
+const CH_PER_BANK = 128;
+const BANK0 = EE + 0x3780;
+const BANK1 = FL + 0x7B1B0;
+const BANK_STRIDE = 16 + CH_PER_BANK * CH_SIZE;
+
+export const bankBitmap = (bank) => (bank === 0 ? BANK0 : BANK1 + (bank - 1) * BANK_STRIDE);
+export const channelAddr = (n) => (n > OLD_LIMITS.channels ? WIDE_AT.channels + (n - 1 - OLD_LIMITS.channels) * CH_SIZE
+	: bankBitmap(Math.floor((n - 1) / CH_PER_BANK)) + 16 + ((n - 1) % CH_PER_BANK) * CH_SIZE);
+const bitOf = (at, i) => [at + (i >> 3), 1 << (i & 7)];
+const getBit = (b, [a, bit]) => a < b.length && (b[a] & bit) !== 0;
+const putBit = (b, [a, bit], on) => { b[a] = on ? b[a] | bit : b[a] & ~bit; };
+const channelBit = (n) => (n > OLD_LIMITS.channels ? bitOf(WIDE_AT.channelBits, n - 1)
+	: bitOf(bankBitmap(Math.floor((n - 1) / CH_PER_BANK)), (n - 1) % CH_PER_BANK));
+export const channelUsed = (b, n) => getBit(b, channelBit(n));
+export const setChannelUsed = (b, n, on) => putBit(b, channelBit(n), on);
+
+export const GENERAL = EE + 0x00E0;
+export const GENERAL_SIZE = 0x28;
+export const DTMF_CONTACTS = EE + 0x2F88;
+export const APRS_BASE = EE + 0x1588;
+export const LUCZ = EE + 0x6000;
+export const BOOT_TEXT = EE + 0x7540;
+// The key assignment (open-firmware-cps.md 7.2, core/input/keyassign.h): ten u16 slots, slot 0 the marker, slot 1 + k
+// role k: the press's function in the low byte, the long press's in the high byte. Layout 1 (marker 0x4B01): slot 1 + 2k
+// role k's press, 2 + 2k its long press, three roles. Without a marker the slots are another firmware's: all Default
+export const QUICK_KEYS = EE + 0x7524;
+export const KEY_ROLES = 9;
+const KEYS_MARKER = 0x4B02, KEYS_MARKER_V1 = 0x4B01;
+// keyfn_t (keyassign.h), in its order: append only
+export const KEY_FNS = ["default", "none", "monitor", "talkTarget", "power", "zoneUp", "zoneDown", "scan", "emergency",
+	"hearAll", "monitorLatch", "keyLock", "callBack", "homeZone", "copyVfo", "dualWatch", "ab", "vfoToggle", "toneBurst", "talkLabel",
+	"dmrReplay", "nightMode", "scanMode", "brightDark", "aprsMap", "wiresx", "zoneFollow", "holdTg", "scanSkip", "monitorToggle"];	// this fork's order: lyra's DMR replay is 20, W2WFP's after it; N2UGS: the APRS Map 24, 25 was WIRES-X; sm00Z: resume zone following 26
+export const KEY_FN_RETIRED = [9, 10];		// read as Default
+export const KEY_FN_PRESS_ONLY = [2, 18];	// Monitor, Tone burst: no long press (and never on a home key)
+export const KEY_FN_HOLD_ONLY = [8];		// Emergency: hold only
+// sm00Z: what the listen-only firmware doesn't do: Power level, Emergency, Call back, Tone burst (they transmit) and
+// 25 (WIRES-X, removed). A key that holds one does its default job. tools/check_radio_settings.mjs checks the list
+export const KEY_FN_NOT_HERE = [4, 8, 12, 18, 25];
+// sm00Z: a function that came with a later firmware: the feature it needs
+export const KEY_FN_FEATURE = { 15: "DUAL_WATCH", 16: "DUAL_WATCH", 19: "DMR", 20: "DMR_REPLAY|CALL_RECORD", 23: "W2_STYLES", 24: "APRS_MAP",
+	26: "P25_ZONE_FOLLOW", 27: "P25_TRUNK|DMR_TRUNK", 28: "LATCH_KEYS", 29: "LATCH_KEYS" };
+
+export function decodeKeys(b) {
+	const u = (i) => b[QUICK_KEYS + 2 * i] | (b[QUICK_KEYS + 2 * i + 1] << 8);
+	const fn = (v) => (v < KEY_FNS.length && !KEY_FN_RETIRED.includes(v) ? v : 0);
+	const roles = Array.from({ length: KEY_ROLES }, () => ({ press: 0, hold: 0 }));
+	if (u(0) === KEYS_MARKER) {
+		for (let k = 0; k < KEY_ROLES; k++) roles[k] = { press: fn(u(1 + k) & 0xFF), hold: fn(u(1 + k) >> 8) };
+	} else if (u(0) === KEYS_MARKER_V1) {
+		for (let k = 0; k < 3; k++) roles[k] = { press: fn(u(1 + 2 * k) & 0xFF), hold: fn(u(2 + 2 * k) & 0xFF) };
+	}
+	return roles;
+}
+
+// Written only when a role differs from what the image holds: an untouched image keeps its slots byte for byte
+export function encodeKeys(roles, b) {
+	const was = decodeKeys(b);
+	if (roles.every((r, k) => r.press === was[k].press && r.hold === was[k].hold)) return;
+	const put = (i, v) => {
+		b[QUICK_KEYS + 2 * i] = v & 0xFF;
+		b[QUICK_KEYS + 2 * i + 1] = (v >> 8) & 0xFF;
+	};
+	put(0, KEYS_MARKER);
+	for (let k = 0; k < KEY_ROLES; k++) put(1 + k, (roles[k].press & 0xFF) | ((roles[k].hold & 0xFF) << 8));
+}
+export const VFO = [EE + 0x7590, EE + 0x75C8];
+export const ZONE_BITMAP = EE + 0x8010;
+export const ZONE_DATA = EE + 0x8030;
+export const ZONE_LAYOUT = EE + 0x806F;
+export const ZONE_RECORD = 0xB0;
+// slot from 0. The 16-channel table another program writes has no slots past the layout's
+export const zoneAddr = (slot, rec = ZONE_RECORD) => (slot >= OLD_LIMITS.zones ? WIDE_AT.zones + (slot - OLD_LIMITS.zones) * ZONE_RECORD : ZONE_DATA + slot * rec);
+const zoneBit = (slot) => bitOf(slot >= OLD_LIMITS.zones ? WIDE_AT.zoneBits : ZONE_BITMAP, slot);
+export const zoneUsed = (b, slot) => getBit(b, zoneBit(slot));
+export const setZoneUsed = (b, slot, on) => putBit(b, zoneBit(slot), on);
+export const CONTACTS = FL + 0x87620;
+export const CONTACT_SIZE = 24;
+export const contactAddr = (n) => (n > OLD_LIMITS.contacts ? WIDE_AT.contacts + (n - 1 - OLD_LIMITS.contacts) * CONTACT_SIZE : CONTACTS + (n - 1) * CONTACT_SIZE);
+export const LIST_COUNTS = FL + 0x8D620;
+export const LISTS = FL + 0x8D6A0;
+export const LIST_SIZE = 80;
+const WIDE_LIST = 16 + 2 * LIMITS.rxListContacts;
+
+// --- Channels (7.3.3) ---
+
+// Power byte: 0 = the radio's master power, n = level n - 1. qdmr's names for the levels it writes
+export const POWER_NAMES = { 0: "Default", 1: "Min", 3: "Low", 6: "Mid", 9: "High", 10: "Max" };
+
+// sm00Z: a channel whose calls can be recorded one by one (Record its calls): FM, and AM (kind 5, channelmodes.js)
+export const recordable = (c) => (c.mode === "fm" && !c.kind) || c.kind === 5;
+
+export function blankChannel() {
+	const r = new Uint8Array(CH_SIZE);
+	r.fill(0xFF, 0, 16);
+	put16(r, 0x20, 0xFFFF);
+	put16(r, 0x22, 0xFFFF);
+	r[0x28] = 0x16;		// the vendor defaults the per-channel DMR ID bytes replaced
+	return r;
+}
+
+// A record, or null if its frequencies don't decode (an erased or broken record)
+export function decodeChannel(r, memory = false) {
+	const rxHz = getFreq(r, 0x10), txHz = getFreq(r, 0x14);
+	if (rxHz === null || txHz === null) return null;
+	const l1 = r[0x26], f1 = r[0x30], f4 = r[0x33];
+	const hasLoc = (l1 & 0x08) !== 0;
+	return {
+		name: getName(r, 0, 16),
+		rxHz, txHz,
+		mode: r[0x18] === 1 ? "dmr" : "fm",
+		power: r[0x19],
+		tot: r[0x1B] * 15,
+		rxTone: getTone(r, 0x20),
+		txTone: getTone(r, 0x22),
+		bw: f4 & 0x02 ? 25 : 12.5,
+		rxOnly: (f4 & 0x04) !== 0 && !(memory && r[0x18] === 1 && u16(r, 0x34) === DMR_AES128_TX),
+		allSkip: (f4 & 0x10) !== 0,
+		zoneSkip: (f4 & 0x20) !== 0,
+		vox: (f4 & 0x40) !== 0,
+		squelch: r[0x37] <= FM_SQUELCH_OPEN ? r[0x37] : 10,
+		colorCode: r[0x2C] & 0x0F,
+		hearAll: r[0x18] === 1 && r[0x2C] >> 4 === 1,	// sm00Z: every talkgroup, timeslot and color code
+		record: r[0x2C] >> 4 === 2,	// sm00Z: an FM or AM channel whose calls are recorded
+		timeslot: r[0x31] & 0x40 ? 2 : 1,
+		contact: u16(r, 0x2E),
+		rxList: r[0x2B],
+		aprs: r[0x2D],
+		...(memory && r[0x18] === 1 && dmrPrivacy(r) ?
+			{ dmrPrivacy: dmrPrivacy(r), dmrPrivacyKey: r[0x36] } : {}),
+		dmrId: l1 & 0x80 ? (r[0x27] << 16) | (r[0x28] << 8) | r[0x29] : 0,
+		noBeep: (l1 & 0x40) !== 0,
+		noEco: (l1 & 0x20) !== 0,
+		dmo: (l1 & 0x04) !== 0,
+		roam: (l1 & 0x01) !== 0,
+		aliasTs1: f1 & 0x03,
+		aliasTs2: (f1 >> 2) & 0x03,
+		useLocation: hasLoc,
+		lat: getCoord(r[0x1D], r[0x1C], r[0x1A]),
+		lon: getCoord(r[0x24], r[0x1F], r[0x1E]),
+		sfr: (l1 & 0x02) !== 0,
+		sfrA: r[0x25],
+		sfrB: r[0x2A] & ~0x40,
+		acceptBadCrc: (r[0x2A] & 0x30) === 0x20,
+		toneBurst: r[0x2A] !== 0xFF && (r[0x2A] & 0x40) !== 0,	// FM: SFR byte B bit 6, read without the SFR flag (7.3.3); 0xFF = not set
+	};
+}
+
+// Write a channel's fields onto its stored record r (a blank one if r doesn't decode); r is changed in place
+export function encodeChannel(c, r, memory = false) {
+	if (getFreq(r, 0x10) === null) r.set(blankChannel());
+	putName(r, 0, 16, c.name);
+	putFreq(r, 0x10, c.rxHz);
+	putFreq(r, 0x14, c.txHz);
+	r[0x18] = c.mode === "dmr" ? 1 : 0;
+	// Named DMR memory extension used by the DM32 firmware; the VFO uses these bytes for offset/step.
+	const priv = c.dmrPrivacy ?? (c.dmrAesKid ? DMR_PRIV.aes : DMR_PRIV.default);
+	const aes128 = memory && !c.kind && c.mode === "dmr" && priv === DMR_PRIV.aes128;
+	if (memory && !c.kind && c.mode === "dmr" && priv > DMR_PRIV.default && priv <= DMR_PRIV.aes128) {
+		put16(r, 0x34, aes128 && !c.rxOnly ? DMR_AES128_TX : DMR_PRIV_BASE + priv);
+		r[0x36] = priv === DMR_PRIV.off ? 0 : clamp(c.dmrPrivacyKey ?? c.dmrAesKid ?? 0, 0, 255);
+	} else if (memory && dmrPrivacy(r)) {
+		r.fill(0, 0x34, 0x37);
+	}
+	r[0x19] = clamp(c.power, 0, 255);
+	r[0x1B] = clamp(Math.ceil((c.tot || 0) / 15), 0, 255);
+	putTone(r, 0x20, c.rxTone);
+	putTone(r, 0x22, c.txTone);
+	r[0x33] = (r[0x33] & ~0x76) | (c.bw === 25 ? 0x02 : 0) | (c.rxOnly || aes128 ? 0x04 : 0) | (c.allSkip ? 0x10 : 0) |
+		(c.zoneSkip ? 0x20 : 0) | (c.vox ? 0x40 : 0);
+	r[0x37] = clamp(c.squelch, 0, FM_SQUELCH_OPEN);
+	const hears = c.hearAll && c.mode === "dmr" && !c.kind;
+	const recorded = c.record && recordable(c);
+	r[0x2C] = (hears ? 0x10 : recorded ? 0x20 : [1, 2].includes(r[0x2C] >> 4) ? 0 : r[0x2C] & 0xF0) | (c.colorCode & 0x0F);
+	r[0x31] = (r[0x31] & ~0x40) | (c.timeslot === 2 ? 0x40 : 0);
+	put16(r, 0x2E, c.contact || 0);
+	r[0x2B] = clamp(c.rxList || 0, 0, 255);
+	r[0x2D] = clamp(c.aprs || 0, 0, 255);
+	r[0x26] = (r[0x26] & ~0xEF) | (c.dmrId ? 0x80 : 0) | (c.noBeep ? 0x40 : 0) | (c.noEco ? 0x20 : 0) |
+		(c.useLocation ? 0x08 : 0) | (c.dmo ? 0x04 : 0) | (c.sfr ? 0x02 : 0) | (c.roam ? 0x01 : 0);
+	if (c.dmrId) {
+		r[0x27] = (c.dmrId >> 16) & 0xFF;
+		r[0x28] = (c.dmrId >> 8) & 0xFF;
+		r[0x29] = c.dmrId & 0xFF;
+	} else if (r[0x27] !== 0x00 || r[0x28] !== 0x16 || r[0x29] !== 0x00) {
+		r[0x27] = 0x00;
+		r[0x28] = 0x16;
+		r[0x29] = 0x00;
+	}
+	r[0x30] = (r[0x30] & ~0x0F) | (c.aliasTs1 & 3) | ((c.aliasTs2 & 3) << 2);
+	// Location bytes only when they change, so a record whose location bytes hold something else keeps them
+	const old = { lat: getCoord(r[0x1D], r[0x1C], r[0x1A]), lon: getCoord(r[0x24], r[0x1F], r[0x1E]) };
+	if (Math.abs(old.lat - (c.lat || 0)) > 0.00005 || Math.abs(old.lon - (c.lon || 0)) > 0.00005) {
+		const [ah, am, al] = coordBytes(c.lat || 0);
+		const [oh, om, ol] = coordBytes(c.lon || 0);
+		r[0x1D] = ah; r[0x1C] = am; r[0x1A] = al;
+		r[0x24] = oh; r[0x1F] = om; r[0x1E] = ol;
+	}
+	r[0x25] = c.sfrA & 0xFF;
+	r[0x2A] = (c.sfrB & 0xBF) | (c.toneBurst ? 0x40 : 0);
+	// Retain the off pattern from an older writer unless the checkbox changed.
+	if (c.acceptBadCrc) r[0x2A] = (r[0x2A] & ~0x30) | 0x20;
+	else if ((r[0x2A] & 0x30) === 0x20) r[0x2A] &= ~0x30;
+	if (r[0x2A] === 0xFF) r[0x2A] = 0xCF;	// 0xFF reads as not set: the unused bits 5-4 cleared (as the firmware)
+	return r;
+}
+
+function dmrPrivacy(r) {
+	const marker = u16(r, 0x34);
+	if (marker === DMR_AES128_TX) return DMR_PRIV.aes128;
+	const priv = marker - DMR_PRIV_BASE;
+	return priv > DMR_PRIV.default && priv <= DMR_PRIV.aes128 ? priv : DMR_PRIV.default;
+}
+
+// Includes deleted channels, whose underlying record can still hold a Basic Privacy key number.
+export function redactDmrBasicKeys(b) {
+	for (let n = 1; n <= limitsOf(b).channels; n++) {
+		const at = channelAddr(n);
+		const r = b.subarray(at, at + CH_SIZE);
+		if (r.length === CH_SIZE && r[0x18] === 1 && dmrPrivacy(r) === DMR_PRIV.basic) r[0x36] = 0;
+	}
+}
+
+function clamp(v, lo, hi) {
+	v = Math.round(Number(v) || 0);
+	return v < lo ? lo : v > hi ? hi : v;
+}
+
+// --- Zones (7.2, 7.3.4) ---
+
+export function zoneLayout(b) {
+	return b[ZONE_LAYOUT] <= 0x04 ? 80 : 16;
+}
+
+export function decodeZone(r, per) {
+	const out = { name: getName(r, 0, 16), channels: [] };
+	for (let i = 0; i < per; i++) {
+		const n = u16(r, 16 + 2 * i);
+		if (n === 0) break;
+		out.channels.push(n);
+	}
+	return out;
+}
+
+// The 80-channel layout: name, channel numbers, zeros after the last
+export function encodeZone(z, r) {
+	r.fill(0, 0, ZONE_RECORD);
+	putName(r, 0, 16, z.name);
+	z.channels.slice(0, 80).forEach((n, i) => put16(r, 16 + 2 * i, n));
+	return r;
+}
+
+// --- Contacts (7.3.5) ---
+
+export const CALL_TYPES = ["group", "private", "all"];
+
+export function decodeContact(r) {
+	if (r[0] === 0xFF || r[0x14] > 2) return null;
+	const type = CALL_TYPES[r[0x14]];
+	const id = type === "all" ? 0xFFFFFF : getBcdId(r, 0x10);
+	if (!id) return null;
+	const ts = r[0x17] !== 0xFF && (r[0x17] & 1) === 0 ? (r[0x17] & 2 ? 2 : 1) : 0;
+	return { name: getName(r, 0, 16), id, type, timeslot: ts };
+}
+
+export function encodeContact(c, r) {
+	const was = decodeContact(r);
+	putName(r, 0, 16, c.name);
+	putBcdId(r, 0x10, c.type === "all" ? 0xFFFFFF : c.id);
+	r[0x14] = CALL_TYPES.indexOf(c.type);
+	if (!was) {
+		r[0x15] = 0;
+		r[0x16] = 0;
+	}
+	if (!was || was.timeslot !== c.timeslot) r[0x17] = c.timeslot ? (c.timeslot - 1) << 1 : 0x01;
+	return r;
+}
+
+// --- RX group lists (7.3.6) ---
+
+// List n as stored: {name (its 16 bytes), members: the contacts' numbers}; null when there is none
+export function listStored(b, n) {
+	const wide = isWide(b) ? u16(b, WIDE_AT.listCounts + 2 * (n - 1)) : 0;
+	const count = wide || (n <= OLD_LIMITS.rxLists ? b[LIST_COUNTS + n - 1] : 0);
+	if (!count || (!wide && count === 0xFF)) return null;
+	const at = wide ? WIDE_AT.lists + (n - 1) * WIDE_LIST : LISTS + (n - 1) * LIST_SIZE, max = wide ? LIMITS.rxListContacts : OLD_LIMITS.rxListContacts;
+	return { name: b.slice(at, at + 16), members: Array.from({ length: Math.min(count - 1, max) }, (_, i) => u16(b, at + 16 + 2 * i)) };
+}
+
+// List n stored (null: none), in the layout's own table when it fits there
+export function storeList(b, n, l) {
+	const fits = n <= OLD_LIMITS.rxLists && (!l || l.members.length <= OLD_LIMITS.rxListContacts);
+	if (isWide(b)) put16(b, WIDE_AT.listCounts + 2 * (n - 1), l && !fits ? l.members.length + 1 : 0);
+	else if (!fits) throw new RangeError("codeplug list past the layout's limits");
+	if (n <= OLD_LIMITS.rxLists && (!l || !fits)) {
+		if (b[LIST_COUNTS + n - 1] !== 0xFF) b[LIST_COUNTS + n - 1] = 0;
+	}
+	if (!l) return;
+	const at = fits ? LISTS + (n - 1) * LIST_SIZE : WIDE_AT.lists + (n - 1) * WIDE_LIST, r = b.subarray(at, at + (fits ? LIST_SIZE : WIDE_LIST));
+	r.fill(0);
+	r.set(l.name);
+	l.members.forEach((c, i) => put16(r, 16 + 2 * i, c));
+	if (fits) b[LIST_COUNTS + n - 1] = l.members.length + 1;
+}
+
+export function decodeList(b, n) {
+	const l = listStored(b, n);
+	if (!l) return null;
+	const out = { name: getName(l.name, 0, 16), contacts: [] }, max = limitsOf(b).contacts;
+	for (const c of l.members) {
+		if (c === 0 || c > max) break;
+		out.contacts.push(c);
+	}
+	return out;
+}
+
+export function encodeList(b, n, l) {
+	const name = new Uint8Array(16);
+	putName(name, 0, 16, l.name);
+	storeList(b, n, { name, members: l.contacts.slice(0, limitsOf(b).rxListContacts) });
+}
+
+// --- DTMF contacts (7.3.7) ---
+
+const DTMF = "0123456789ABCD*#";
+
+export function decodeDtmf(r) {
+	if (r[0] === 0xFF || r[0] === 0x00) return null;
+	let code = "";
+	for (let i = 16; i < 32 && r[i] < 16; i++) code += DTMF[r[i]];
+	return { name: getName(r, 0, 16), code };
+}
+
+export function encodeDtmf(d, r) {
+	putName(r, 0, 16, d.name);
+	r.fill(0xFF, 16, 32);
+	const code = String(d.code || "").toUpperCase();
+	let n = 0;
+	for (const ch of code) {
+		const v = DTMF.indexOf(ch);
+		if (v >= 0 && n < 16) r[16 + n++] = v;
+	}
+	return r;
+}
+
+export const validDtmf = (code) => /^[0-9A-D*#]{1,16}$/i.test(String(code || ""));
+
+// --- APRS configurations (7.3.8) ---
+
+export const APRS_SIZE = 0x40;
+const APRS_MAGIC = 0x4153;
+
+function getPath(r, off) {
+	const call = getName(r, off, 6).replace(/ +$/, "");
+	if (!call) return "";
+	const ssid = r[off + 6];
+	return ssid >= 1 && ssid <= 15 ? `${call}-${ssid}` : call;
+}
+
+function putPath(r, off, text) {
+	const [call, ssid] = String(text || "").toUpperCase().split("-");
+	r.fill(0x20, off, off + 6);
+	for (let i = 0; i < 6 && i < call.length; i++) r[off + i] = call.charCodeAt(i) & 0x7F;
+	const s = Number(ssid);
+	r[off + 6] = s >= 1 && s <= 15 ? s : 0;
+}
+
+export function decodeAprs(r) {
+	const magic = u16(r, 0x3E);
+	if (r[0] === 0xFF || r[0] === 0x00 || (magic !== APRS_MAGIC && magic !== APRS_MAGIC - 1)) return null;
+	const flags = r[0x3D];
+	const amb = magic === APRS_MAGIC ? flags >> 5 : (flags >> 4) & 7;
+	return {
+		name: getName(r, 0, 8),
+		ssid: r[0x08] <= 15 ? r[0x08] : 0,
+		lat: getCoord(r[0x09], r[0x0A], r[0x0B]),
+		lon: getCoord(r[0x0C], r[0x0D], r[0x0E]),
+		path1: getPath(r, 0x0F),
+		path2: getPath(r, 0x16),
+		symTable: String.fromCharCode(r[0x1D]),
+		symCode: String.fromCharCode(r[0x1E]),
+		comment: getName(r, 0x1F, 23),
+		txHz: getFreq(r, 0x37) || 0,
+		baud300: (flags & 0x01) !== 0,
+		useFixed: (flags & 0x02) !== 0,
+		qsy: (flags & 0x04) !== 0,
+		silent: (flags & 0x08) !== 0,
+		ambiguity: Math.min(amb, 4),
+	};
+}
+
+export function encodeAprs(a, r) {
+	const was = decodeAprs(r);
+	if (!was) r.fill(0);
+	putName(r, 0, 8, a.name);
+	r[0x08] = a.ssid & 0x0F;
+	if (!was || was.lat !== a.lat || was.lon !== a.lon) {
+		r.set(coordBytes(a.lat), 0x09);
+		r.set(coordBytes(a.lon), 0x0C);
+	}
+	if (!was || was.path1 !== a.path1) putPath(r, 0x0F, a.path1);
+	if (!was || was.path2 !== a.path2) putPath(r, 0x16, a.path2);
+	r[0x1D] = (a.symTable || "/").charCodeAt(0) & 0xFF;
+	r[0x1E] = (a.symCode || ">").charCodeAt(0) & 0xFF;
+	if (!was || was.comment !== a.comment) putName(r, 0x1F, 24, a.comment);
+	if (a.txHz) putFreq(r, 0x37, a.txHz);
+	else r.fill(0, 0x37, 0x3B);
+	// Always the current layout: an old (0x4152) record is upgraded, as the firmware does
+	r[0x3D] = (a.baud300 ? 1 : 0) | (a.useFixed ? 2 : 0) | (a.qsy ? 4 : 0) | (a.silent ? 8 : 0) | ((a.ambiguity & 7) << 5);
+	put16(r, 0x3E, APRS_MAGIC);
+	return r;
+}
+
+// --- General settings, boot text (7.3.2, 7.2), the settings area's keys (codeplug-settings.md) ---
+
+// The settings area's keys (kv.js KEYS; arsServer, ipGateway: DMR IDs, 0 = off; the Settings > Sound tones: true on,
+// false off) are fields too: null when the key is absent (the radio keeps its own setting)
+export function decodeGeneral(b) {
+	const g = b.subarray(GENERAL, GENERAL + GENERAL_SIZE);
+	const kv = decodeArea(b).entries;
+	const bootImage = getValue(kv, BOOT_IMAGE_KEY);
+	return {
+		radioName: getName(g, 0, 8),
+		dmrId: getBcdId(g, 8),
+		groupHang: g[0x18] === 0xFF ? 0 : g[0x18],
+		privateHang: g[0x19] === 0xFF ? 0 : g[0x19],
+		bootLine1: getName(b, BOOT_TEXT, 16),
+		bootLine2: getName(b, BOOT_TEXT + 16, 16),
+		...(bootImageValid(bootImage) ? { bootImage } : {}),
+		keys: decodeKeys(b),	// W2WFP: the key assignment, editable on the Radio tab
+		...Object.fromEntries(KEYS.map((row) => [row.name, row.retired ? null : getKey(kv, row)])),
+		...Object.fromEntries(RECORD_KEYS.map((row) => [row.name, getRecord(kv, row)])),
+		radioSettings: decodeRadioSettings(getValue(kv, RADIO_SETTINGS_KEY)),	// scanner fork: the radio's own settings
+		prioTiming: decodePrioTiming(getValue(kv, PRIO_TIMING_KEY)),	// scanner fork: the priority timings
+		tenCodes: decodeTenCodes(getValue(kv, TEN_CODES_KEY)),	// sm00Z
+		localCodes: decodeLocalCodes(getValue(kv, LOCAL_CODES_KEY)),	// sm00Z
+		pagers: decodePagers(getValue(kv, PAGERS_KEY)),	// sm00Z
+		weatherPlaces: decodeWeatherPlaces(getValue(kv, WEATHER_PLACES_KEY)),	// sm00Z
+		alertSounds: decodeAlertSounds(getValue(kv, ALERT_SOUNDS_KEY)),	// sm00Z: the owner's own alert sounds
+		p25Sites: decodeP25Sites(getValue(kv, P25_SITES_KEY)),	// sm00Z: site memory and zone following
+	};
+}
+
+export function encodeGeneral(s, b) {
+	const was = decodeGeneral(b);
+	const g = b.subarray(GENERAL, GENERAL + GENERAL_SIZE);
+	if (was.radioName !== s.radioName) putName(g, 0, 8, s.radioName);
+	if (was.dmrId !== s.dmrId) {
+		if (s.dmrId) putBcdId(g, 8, s.dmrId);
+		else g.fill(0xFF, 8, 12);
+	}
+	if (was.groupHang !== s.groupHang) g[0x18] = s.groupHang & 0xFF;
+	if (was.privateHang !== s.privateHang) g[0x19] = s.privateHang & 0xFF;
+	if (was.bootLine1 !== s.bootLine1) putName(b, BOOT_TEXT, 16, s.bootLine1);
+	if (was.bootLine2 !== s.bootLine2) putName(b, BOOT_TEXT + 16, 16, s.bootLine2);
+	if (s.keys) encodeKeys(s.keys, b);	// W2WFP (w2wfp.md 3); the settings area's keys are channelmodes.js modeEntries'
+}
