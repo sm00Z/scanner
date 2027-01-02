@@ -1,5 +1,5 @@
 {
 	"format": "sm00z-updates/1",
-	"cps": {"version": "3.8.0", "page": "https://scanner.sm00z.org/downloads.html", "withdrawn": []},
-	"android": {"version": "3.8.0", "url": "https://github.com/sm00z/firmware/releases/download/v3.8.0/sm00Z-Scanner-Android-3.8.0.apk", "size": 7193017, "sha256": "c600d42eeada974022aacabc112853ad597dc103e8464ccc8e03ab1551eeec54", "notes": "Names that fit on the screen, corrected documents, and satellites and pictures for a firmware you build.", "withdrawn": []}
+	"cps": {"version": "3.8.1", "page": "https://scanner.sm00z.org/downloads.html", "withdrawn": []},
+	"android": {"version": "3.8.1", "url": "https://github.com/sm00z/firmware/releases/download/v3.8.1/sm00Z-Scanner-Android-3.8.1.apk", "size": 7207317, "sha256": "4058e82e37ac445a90b2b75fa5c6ba6a5ad0f662cad7b24a4731a649577487ac", "notes": "The zone follows you, recordings really end, and channels can be deleted on the radio.", "withdrawn": []}
 }
