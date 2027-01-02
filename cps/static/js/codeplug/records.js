@@ -11,7 +11,7 @@ import {
 } from "./fields.js?v=33f6aa5be1";
 import { decodeArea, getKey, getValue, getRecord, KEYS, RECORD_KEYS } from "./kv.js?v=c63016a2a8";
 import { BOOT_IMAGE_KEY, bootImageValid } from "./bootimage.js?v=8bd06d98bd";
-import { RADIO_SETTINGS_KEY, decodeRadioSettings, PRIO_TIMING_KEY, decodePrioTiming, P25_SITES_KEY, decodeP25Sites } from "./radiosettings.js?v=075c620c87";	// scanner fork
+import { RADIO_SETTINGS_KEY, decodeRadioSettings, PRIO_TIMING_KEY, decodePrioTiming, P25_SITES_KEY, decodeP25Sites } from "./radiosettings.js?v=5abaaccbb7";	// scanner fork
 import { ALERT_SOUNDS_KEY, decodeAlertSounds } from "./alertsounds.js?v=990a69d3a1";	// sm00Z
 import { WEATHER_PLACES_KEY, decodeWeatherPlaces } from "./weatherplaces.js?v=aa0048a2c0";	// sm00Z
 import { LOCAL_CODES_KEY, TEN_CODES_KEY, decodeLocalCodes, decodeTenCodes } from "./tencodes.js?v=5a152bf1d3";	// sm00Z
@@ -64,7 +64,7 @@ const KEYS_MARKER = 0x4B02, KEYS_MARKER_V1 = 0x4B01;
 // keyfn_t (keyassign.h), in its order: append only
 export const KEY_FNS = ["default", "none", "monitor", "talkTarget", "power", "zoneUp", "zoneDown", "scan", "emergency",
 	"hearAll", "monitorLatch", "keyLock", "callBack", "homeZone", "copyVfo", "dualWatch", "ab", "vfoToggle", "toneBurst", "talkLabel",
-	"dmrReplay", "nightMode", "scanMode", "brightDark", "aprsMap", "wiresx", "zoneFollow", "holdTg", "scanSkip", "monitorToggle"];	// this fork's order: lyra's DMR replay is 20, W2WFP's after it; N2UGS: the APRS Map 24, 25 was WIRES-X; sm00Z: resume zone following 26
+	"dmrReplay", "nightMode", "scanMode", "brightDark", "aprsMap", "wiresx", "zoneFollow", "holdTg", "scanSkip", "monitorToggle", "aprsHeard"];	// this fork's order: lyra's DMR replay is 20, W2WFP's after it; N2UGS: the APRS Map 24, 25 was WIRES-X; sm00Z: resume zone following 26
 export const KEY_FN_RETIRED = [9, 10];		// read as Default
 export const KEY_FN_PRESS_ONLY = [2, 18];	// Monitor, Tone burst: no long press (and never on a home key)
 export const KEY_FN_HOLD_ONLY = [8];		// Emergency: hold only
@@ -73,7 +73,7 @@ export const KEY_FN_HOLD_ONLY = [8];		// Emergency: hold only
 export const KEY_FN_NOT_HERE = [4, 8, 12, 18, 25];
 // sm00Z: a function that came with a later firmware: the feature it needs
 export const KEY_FN_FEATURE = { 15: "DUAL_WATCH", 16: "DUAL_WATCH", 19: "DMR", 20: "DMR_REPLAY|CALL_RECORD", 23: "W2_STYLES", 24: "APRS_MAP",
-	26: "P25_ZONE_FOLLOW", 27: "P25_TRUNK|DMR_TRUNK", 28: "LATCH_KEYS", 29: "LATCH_KEYS" };
+	26: "P25_ZONE_FOLLOW", 27: "P25_TRUNK|DMR_TRUNK", 28: "LATCH_KEYS", 29: "LATCH_KEYS", 30: "APRS_HEARD_KEY" };
 
 export function decodeKeys(b) {
 	const u = (i) => b[QUICK_KEYS + 2 * i] | (b[QUICK_KEYS + 2 * i + 1] << 8);

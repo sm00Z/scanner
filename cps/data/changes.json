@@ -2,6 +2,360 @@
   "about": "What's new, newest first. The site shows the first entry once to each visitor (static/js/whatsnew.js); the What's new button shows it again. Add an entry with each firmware or CPS release, in all languages.",
   "releases": [
     {
+      "id": "sm00Z-3.8.1",
+      "date": "2027-01-02",
+      "firmware": "sm00Z v3.8.1",
+      "cps": "3.8.1",
+      "en": {
+        "title": "What's new in sm00Z v3.8.1",
+        "lead": "The zone follows you by itself, recordings really end, and channels can be deleted on the radio.",
+        "groups": [
+          {
+            "title": "On the radio",
+            "items": [
+              "The zone now changes along as you travel: on a P25 trunked channel the radio goes to the zone of the county whose site it hears, no longer only once after it is turned on. Have you ever changed Zone follow or Remember sites? Then the radio keeps its old choice: look in Systems > Zone follow.",
+              "Follow after, the row below it when Zone follow is on Always: the radio waits 3 minutes before it changes the zone, so that it doesn't go to and fro near a county line. You can choose from 30 seconds to 10 minutes.",
+              "Delete a channel: press # in its editor. It leaves every zone and scan list too.",
+              "Stations heard: a function for your buttons that opens the list of APRS stations.",
+              "PTT only shows \"sm00Z only listens\". It no longer stops a scan or a call."
+            ]
+          },
+          {
+            "title": "Fixed",
+            "items": [
+              "A recording that has ended is over. With Speaker EQ on Clear voice, Bass boost, Warm or Low cut, or after a P25 Phase 2 call, the radio could stay on it in silence. You then heard no other call until one of Priority 1 came.",
+              "The notes at the end of a DMR call come only after a call you heard."
+            ]
+          },
+          {
+            "title": "CPS and app",
+            "items": [
+              "Follow after is on the Listening page, and Stations heard is among the functions under Buttons & keys."
+            ]
+          }
+        ]
+      },
+      "es": {
+        "title": "Novedades de sm00Z v3.8.1",
+        "lead": "La zona le sigue por sí sola, las grabaciones terminan de verdad y los canales se pueden borrar en la radio.",
+        "groups": [
+          {
+            "title": "En la radio",
+            "items": [
+              "La zona cambia ahora también mientras viaja: en un canal troncalizado P25 la radio va a la zona del condado cuyo sitio recibe, ya no solo una vez tras encenderla. ¿Cambió alguna vez Seguir zona o Recordar sitios? Entonces la radio conserva su elección anterior: mire en Sistemas > Seguir zona.",
+              "Seguir tras, la fila de debajo cuando Seguir zona está en Siempre: la radio espera 3 minutos antes de cambiar de zona, para que no vaya y venga cerca de un límite de condado. Puede elegir entre 30 segundos y 10 minutos.",
+              "Borrar un canal: pulse # en su editor. También sale de todas las zonas y listas de escaneo.",
+              "Estaciones oídas: una función para sus botones que abre la lista de estaciones APRS.",
+              "PTT solo muestra «sm00Z solo escucha». Ya no detiene un escaneo ni una llamada."
+            ]
+          },
+          {
+            "title": "Corregido",
+            "items": [
+              "Una grabación que llega a su fin ahora termina de verdad. Con el Ecualizador del altavoz en Voz clara, Más graves, Cálido o Sin graves, o después de una llamada P25 Phase 2, la radio podía quedarse en ella en silencio. Entonces no se oía ninguna otra llamada hasta que llegaba una de Prioridad 1.",
+              "Las notas al final de una llamada DMR suenan solo después de una llamada que usted oyó."
+            ]
+          },
+          {
+            "title": "CPS y aplicación",
+            "items": [
+              "Seguir tras está en la página Escucha, y Estaciones oídas está entre las funciones de Botones y teclas."
+            ]
+          }
+        ]
+      },
+      "de": {
+        "title": "Neu in sm00Z v3.8.1",
+        "lead": "Die Zone folgt Ihnen von selbst, Aufnahmen enden wirklich, und Kanäle lassen sich am Funkgerät löschen.",
+        "groups": [
+          {
+            "title": "Am Funkgerät",
+            "items": [
+              "Die Zone wechselt jetzt auch unterwegs mit: Auf einem P25-Bündelfunkkanal geht das Funkgerät zur Zone des Landkreises, dessen Standort es empfängt, nicht mehr nur einmal nach dem Einschalten. Haben Sie jemals Zone follow oder Remember sites geändert? Dann behält das Funkgerät die alte Einstellung: Sehen Sie unter Systems > Zone follow nach.",
+              "Follow after (Folgen nach), die Zeile darunter, wenn Zone follow auf Always steht: Das Funkgerät wartet 3 Minuten, bevor es die Zone wechselt, damit sie nahe einer Kreisgrenze nicht hin und her wechselt. Sie können 30 Sekunden bis 10 Minuten wählen.",
+              "Einen Kanal löschen: Drücken Sie # in seinem Editor. Er verschwindet auch aus allen Zonen und Suchlauflisten.",
+              "Gehörte Stationen: eine Funktion für Ihre Tasten, die die Liste der APRS-Stationen öffnet.",
+              "Die PTT-Taste zeigt nur noch „sm00Z only listens“ (sm00Z hört nur zu). Sie hält weder einen Suchlauf noch einen Ruf mehr an."
+            ]
+          },
+          {
+            "title": "Behoben",
+            "items": [
+              "Eine Aufnahme, die zu Ende ist, ist zu Ende. Stand der Lautsprecher-EQ auf Klare Stimme, Bassverstärkung, Warm oder Tiefenfilter, oder kam ein P25-Phase-2-Ruf, konnte das Funkgerät stumm bei ihr bleiben. Sie hörten dann keinen anderen Ruf, bis einer mit Priorität 1 kam.",
+              "Die Töne am Ende eines DMR-Rufs kommen nur noch nach einem Ruf, den Sie gehört haben."
+            ]
+          },
+          {
+            "title": "CPS und App",
+            "items": [
+              "„Folgen nach“ steht auf der Seite „Hören“, und „Gehörte Stationen“ bei den Funktionen unter „Tasten“."
+            ]
+          }
+        ]
+      },
+      "el": {
+        "title": "Τι νέο υπάρχει στο sm00Z v3.8.1",
+        "lead": "Η ζώνη σας ακολουθεί μόνη της, οι ηχογραφήσεις τελειώνουν πραγματικά, και τα κανάλια διαγράφονται από τον ασύρματο.",
+        "groups": [
+          {
+            "title": "Στον ασύρματο",
+            "items": [
+              "Η ζώνη αλλάζει τώρα και ενώ ταξιδεύετε: σε κανάλι P25 trunked ο ασύρματος πηγαίνει στη ζώνη της κομητείας της οποίας το site λαμβάνει, όχι πια μόνο μία φορά αφού ανάψει. Έχετε αλλάξει ποτέ το Zone follow ή το Remember sites; Τότε ο ασύρματος κρατά την παλιά επιλογή: δείτε στο Systems > Zone follow.",
+              "Follow after (Αλλαγή μετά από), η γραμμή από κάτω όταν το Zone follow είναι στο Always: ο ασύρματος περιμένει 3 λεπτά πριν αλλάξει ζώνη, ώστε να μην πηγαινοέρχεται κοντά στο όριο μιας κομητείας. Μπορείτε να επιλέξετε από 30 δευτερόλεπτα έως 10 λεπτά.",
+              "Διαγραφή καναλιού: πατήστε # στον επεξεργαστή του. Φεύγει και από κάθε ζώνη και λίστα σάρωσης.",
+              "Σταθμοί που ακούστηκαν: μια λειτουργία για τα κουμπιά σας που ανοίγει τη λίστα των σταθμών APRS.",
+              "Το PTT δείχνει μόνο «sm00Z only listens» (το sm00Z μόνο ακούει). Δεν σταματά πια σάρωση ή κλήση."
+            ]
+          },
+          {
+            "title": "Διορθώθηκαν",
+            "items": [
+              "Μια ηχογράφηση που φτάνει στο τέλος της τώρα τελειώνει πραγματικά. Με το EQ μεγαφώνου στο Καθαρή φωνή, Ενίσχυση μπάσων, Ζεστό ή Αποκοπή χαμηλών, ή μετά από κλήση P25 Phase 2, ο ασύρματος μπορούσε να μείνει σε αυτήν σιωπηλός. Τότε δεν ακούγατε άλλη κλήση μέχρι να έρθει μία Προτεραιότητας 1.",
+              "Οι νότες στο τέλος μιας κλήσης DMR ακούγονται μόνο μετά από κλήση που ακούσατε."
+            ]
+          },
+          {
+            "title": "CPS και εφαρμογή",
+            "items": [
+              "Το Αλλαγή μετά από βρίσκεται στη σελίδα Ακρόαση, και το Σταθμοί που ακούστηκαν στις λειτουργίες, στα Κουμπιά και πλήκτρα."
+            ]
+          }
+        ]
+      },
+      "fil": {
+        "title": "Ano ang bago sa sm00Z v3.8.1",
+        "lead": "Kusang sumusunod sa inyo ang zone, talagang natatapos ang mga recording, at puwede nang burahin ang mga channel sa radyo.",
+        "groups": [
+          {
+            "title": "Sa radyo",
+            "items": [
+              "Nagbabago na rin ang zone habang bumibiyahe kayo: sa isang P25 trunked channel, pumupunta ang radyo sa zone ng county na ang site ay natatanggap nito, hindi na lang isang beses pagkabukas. Binago na ba ninyo dati ang Zone follow o ang Remember sites? Kung gayon, pinananatili ng radyo ang dating napili: tingnan sa Systems > Zone follow.",
+              "Follow after (Sumunod pagkalipas ng), ang row sa ibaba nito kapag naka-Always ang Zone follow: naghihintay ang radyo ng 3 minuto bago palitan ang zone, para hindi ito magpabalik-balik malapit sa hangganan ng county. Makakapili kayo mula 30 segundo hanggang 10 minuto.",
+              "Pagbura ng channel: pindutin ang # sa editor nito. Inaalis din ito sa bawat zone at scan list.",
+              "Mga narinig na istasyon: isang function para sa mga button ninyo na nagbubukas ng listahan ng mga APRS station.",
+              "Ipinapakita lang ng PTT ang \"sm00Z only listens\" (nakikinig lang ang sm00Z). Hindi na nito pinahihinto ang scan o call."
+            ]
+          },
+          {
+            "title": "Mga inayos",
+            "items": [
+              "Tapos na ang recording kapag natapos na. Kapag nasa Malinaw na boses, Dagdag na bass, Mainit o Bawas-bass ang Speaker EQ, o pagkatapos ng P25 Phase 2 call, puwedeng manatili rito ang radyo nang tahimik. Wala na kayong naririnig noon na ibang call hanggang may dumating na Priority 1.",
+              "Tumutunog lang ang mga nota sa dulo ng DMR call pagkatapos ng call na narinig ninyo."
+            ]
+          },
+          {
+            "title": "CPS at app",
+            "items": [
+              "Nasa page na Pakikinig ang Sumunod pagkalipas ng, at kasama sa mga function sa Mga button at key ang Mga narinig na istasyon."
+            ]
+          }
+        ]
+      },
+      "fr": {
+        "title": "Les nouveautés de sm00Z v3.8.1",
+        "lead": "La zone vous suit toute seule, les enregistrements se terminent vraiment, et un canal peut être supprimé sur la radio.",
+        "groups": [
+          {
+            "title": "Sur la radio",
+            "items": [
+              "La zone change maintenant aussi pendant vos trajets : sur un canal trunk P25, la radio passe à la zone du comté dont elle reçoit le site, et plus seulement une fois après la mise en marche. Avez-vous déjà modifié Zone follow ou Remember sites ? La radio garde alors l'ancien choix : regardez dans Systems > Zone follow.",
+              "Follow after (Suivre après), la ligne du dessous quand Zone follow est sur Always : la radio attend 3 minutes avant de changer de zone, pour ne pas aller et venir près d'une limite de comté. Vous pouvez choisir de 30 secondes à 10 minutes.",
+              "Supprimer un canal : appuyez sur # dans son éditeur. Il quitte aussi toutes les zones et listes de balayage.",
+              "Stations entendues : une fonction pour vos touches, qui ouvre la liste des stations APRS.",
+              "PTT affiche seulement « sm00Z only listens » (sm00Z ne fait qu'écouter). Il n'arrête plus ni un balayage ni un appel."
+            ]
+          },
+          {
+            "title": "Corrigé",
+            "items": [
+              "Un enregistrement terminé est bien terminé. Avec l'Égaliseur haut-parleur sur Voix claire, Renfort des graves, Chaud ou Coupe-bas, ou après un appel P25 Phase 2, la radio pouvait y rester en silence. Vous n'entendiez alors plus aucun autre appel jusqu'à l'arrivée d'un appel de priorité 1.",
+              "Les notes à la fin d'un appel DMR ne sonnent plus qu'après un appel que vous avez entendu."
+            ]
+          },
+          {
+            "title": "CPS et application",
+            "items": [
+              "« Suivre après » se trouve sur la page Écoute, et « Stations entendues » parmi les fonctions de Boutons et touches."
+            ]
+          }
+        ]
+      },
+      "it": {
+        "title": "Novità di sm00Z v3.8.1",
+        "lead": "La zona ti segue da sola, le registrazioni finiscono davvero e i canali si possono eliminare dalla radio.",
+        "groups": [
+          {
+            "title": "Sulla radio",
+            "items": [
+              "La zona ora cambia anche mentre viaggi: su un canale trunking P25 la radio passa alla zona della contea di cui riceve il sito, non più solo una volta dopo l'accensione. Hai mai cambiato Zone follow o Remember sites? Allora la radio mantiene la vecchia scelta: guarda in Systems > Zone follow.",
+              "Follow after (Segui dopo), la riga sotto quando Zone follow è su Always: la radio aspetta 3 minuti prima di cambiare zona, così non va avanti e indietro vicino al confine di una contea. Puoi scegliere da 30 secondi a 10 minuti.",
+              "Eliminare un canale: premi # nel suo editor. Esce anche da tutte le zone e le liste di scansione.",
+              "Stazioni sentite: una funzione per i tuoi pulsanti che apre l'elenco delle stazioni APRS.",
+              "PTT mostra soltanto \"sm00Z only listens\" (sm00Z ascolta soltanto). Non ferma più una scansione o una chiamata."
+            ]
+          },
+          {
+            "title": "Corretto",
+            "items": [
+              "Una registrazione finita è finita. Con EQ altoparlante su Voce chiara, Bassi potenziati, Caldo o Taglio bassi, o dopo una chiamata P25 Phase 2, la radio poteva restarci in silenzio. Non sentivi più nessun'altra chiamata finché non ne arrivava una di priorità 1.",
+              "Le note alla fine di una chiamata DMR arrivano solo dopo una chiamata che hai sentito."
+            ]
+          },
+          {
+            "title": "CPS e app",
+            "items": [
+              "Segui dopo è nella pagina Ascolto, e Stazioni sentite è tra le funzioni in Pulsanti e tasti."
+            ]
+          }
+        ]
+      },
+      "ms": {
+        "title": "Apa yang baharu dalam sm00Z v3.8.1",
+        "lead": "Zon mengikut anda dengan sendirinya, rakaman benar-benar tamat, dan saluran boleh dipadam pada radio.",
+        "groups": [
+          {
+            "title": "Pada radio",
+            "items": [
+              "Zon kini turut bertukar semasa anda dalam perjalanan: pada saluran trunked P25, radio beralih ke zon bagi daerah yang tapaknya diterima, bukan lagi sekali sahaja selepas dihidupkan. Pernah mengubah Zone follow atau Remember sites? Radio mengekalkan pilihan lama: lihat di Systems > Zone follow.",
+              "Follow after (Ikut selepas), baris di bawahnya apabila Zone follow ditetapkan kepada Always: radio menunggu 3 minit sebelum menukar zon, supaya zon tidak berulang-alik berhampiran sempadan daerah. Anda boleh memilih dari 30 saat hingga 10 minit.",
+              "Padam saluran: tekan # dalam editornya. Saluran itu turut dikeluarkan daripada setiap zon dan senarai imbasan.",
+              "Stesen didengar: fungsi untuk butang anda yang membuka senarai stesen APRS.",
+              "PTT hanya memaparkan \"sm00Z only listens\" (sm00Z hanya mendengar). Ia tidak lagi menghentikan imbasan atau panggilan."
+            ]
+          },
+          {
+            "title": "Dibetulkan",
+            "items": [
+              "Rakaman yang sudah habis benar-benar tamat. Dengan EQ Pembesar Suara pada Suara jelas, Tambah bes, Hangat atau Potong rendah, atau selepas panggilan P25 Phase 2, radio boleh kekal padanya tanpa bunyi. Anda tidak mendengar panggilan lain sehingga tiba panggilan Keutamaan 1.",
+              "Nada di hujung panggilan DMR hanya berbunyi selepas panggilan yang anda dengar."
+            ]
+          },
+          {
+            "title": "CPS dan aplikasi",
+            "items": [
+              "Ikut selepas berada di halaman Mendengar, dan Stesen didengar ada antara fungsi di Butang & kekunci."
+            ]
+          }
+        ]
+      },
+      "pl": {
+        "title": "Co nowego w sm00Z v3.8.1",
+        "lead": "Strefa sama podąża za Tobą, nagrania naprawdę się kończą, a kanały można usuwać w radiu.",
+        "groups": [
+          {
+            "title": "W radiu",
+            "items": [
+              "Strefa zmienia się teraz także w podróży: na trankingowym kanale P25 radio przechodzi do strefy hrabstwa, którego stację odbiera, już nie tylko raz po włączeniu. Czy ustawienie Zone follow albo Remember sites było kiedyś zmieniane? Radio zachowuje wtedy dawny wybór: zajrzyj do Systems > Zone follow.",
+              "Follow after (Zmień po), wiersz niżej, gdy Zone follow jest ustawione na Always: radio czeka 3 minuty, zanim zmieni strefę, żeby blisko granicy hrabstwa nie zmieniała się tam i z powrotem. Możesz wybrać od 30 sekund do 10 minut.",
+              "Usuwanie kanału: naciśnij # w jego edytorze. Znika też ze wszystkich stref i list skanowania.",
+              "Usłyszane stacje: funkcja dla przycisków, która otwiera listę stacji APRS.",
+              "PTT pokazuje tylko „sm00Z only listens” (sm00Z tylko słucha). Nie zatrzymuje już skanowania ani połączenia."
+            ]
+          },
+          {
+            "title": "Naprawione",
+            "items": [
+              "Nagranie, które się skończyło, jest skończone. Gdy Korektor głośnika był ustawiony na Czysty głos, Wzmocnienie basu, Ciepły lub Odcięcie niskich, albo po połączeniu P25 Phase 2, radio mogło pozostać przy nim w ciszy. Nie było wtedy słychać żadnego innego połączenia, dopóki nie przyszło połączenie o priorytecie 1.",
+              "Dźwięki na końcu połączenia DMR rozlegają się tylko po połączeniu, które było słychać."
+            ]
+          },
+          {
+            "title": "CPS i aplikacja",
+            "items": [
+              "„Zmień po” jest na stronie Nasłuch, a „Usłyszane stacje” wśród funkcji w Przyciski i klawisze."
+            ]
+          }
+        ]
+      },
+      "pt": {
+        "title": "Novidades do sm00Z v3.8.1",
+        "lead": "A zona segue você sozinha, as gravações terminam de verdade, e canais podem ser excluídos no rádio.",
+        "groups": [
+          {
+            "title": "No rádio",
+            "items": [
+              "A zona agora muda também enquanto você viaja: em um canal troncalizado P25 o rádio vai para a zona do condado cujo site ele recebe, e não mais só uma vez depois de ligado. Você já mudou Zone follow ou Remember sites alguma vez? Então o rádio mantém a escolha antiga: veja em Systems > Zone follow.",
+              "Follow after (Seguir após), a linha de baixo quando Zone follow está em Always: o rádio espera 3 minutos antes de mudar de zona, para não ficar indo e voltando perto do limite de um condado. Você pode escolher de 30 segundos a 10 minutos.",
+              "Excluir um canal: pressione # no editor dele. Ele sai também de todas as zonas e listas de varredura.",
+              "Estações ouvidas: uma função para os seus botões que abre a lista de estações APRS.",
+              "O PTT só mostra \"sm00Z only listens\" (o sm00Z só escuta). Ele não para mais uma varredura nem uma chamada."
+            ]
+          },
+          {
+            "title": "Corrigido",
+            "items": [
+              "Uma gravação que chegou ao fim agora termina de verdade. Com o EQ do alto-falante em Voz clara, Reforço de graves, Quente ou Corte de graves, ou depois de uma chamada P25 Phase 2, o rádio podia ficar nela em silêncio. Você então não ouvia nenhuma outra chamada até chegar uma de Prioridade 1.",
+              "As notas no fim de uma chamada DMR só tocam depois de uma chamada que você ouviu."
+            ]
+          },
+          {
+            "title": "CPS e aplicativo",
+            "items": [
+              "Seguir após está na página Escuta, e Estações ouvidas está entre as funções em Botões e teclas."
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "title": "Что нового в sm00Z v3.8.1",
+        "lead": "Зона сама следует за вами, записи действительно заканчиваются, а каналы можно удалять на рации.",
+        "groups": [
+          {
+            "title": "На рации",
+            "items": [
+              "Зона теперь меняется и в дороге: на транкинговом канале P25 рация переходит в зону того округа, чей сайт она принимает, а не только один раз после включения. Вы когда-нибудь меняли Zone follow или Remember sites? Тогда рация сохраняет прежний выбор: посмотрите в Systems > Zone follow.",
+              "Follow after («Менять через»), строка ниже, если Zone follow стоит на Always: рация ждёт 3 минуты, прежде чем сменить зону, чтобы у границы округов она не переключалась туда и обратно. Можно выбрать от 30 секунд до 10 минут.",
+              "Удаление канала: нажмите # в его редакторе. Он исчезнет также из всех зон и списков сканирования.",
+              "Услышанные станции: функция для кнопок, которая открывает список станций APRS.",
+              "PTT только показывает «sm00Z only listens» (sm00Z только слушает). Сканирование и вызов больше не прерываются."
+            ]
+          },
+          {
+            "title": "Исправлено",
+            "items": [
+              "Запись, которая закончилась, действительно закончена. Если «Эквалайзер динамика» стоял на «Чёткий голос», «Усиление баса», «Тёплый» или «Срез низких», а также после вызова P25 Phase 2, рация могла молча оставаться на ней. Тогда других вызовов не было слышно, пока не приходил вызов с приоритетом 1.",
+              "Сигнал в конце вызова DMR звучит только после вызова, который вы слышали."
+            ]
+          },
+          {
+            "title": "CPS и приложение",
+            "items": [
+              "«Менять через» находится на странице «Прослушивание», а «Услышанные станции» — среди функций в разделе «Кнопки и клавиши»."
+            ]
+          }
+        ]
+      },
+      "sr": {
+        "title": "Šta je novo u sm00Z v3.8.1",
+        "lead": "Zona Vas sama prati, snimci se zaista završavaju, a kanali mogu da se obrišu na radiju.",
+        "groups": [
+          {
+            "title": "Na radiju",
+            "items": [
+              "Zona se sada menja i dok putujete: na P25 trunking kanalu radio prelazi u zonu okruga čiju lokaciju prima, a ne više samo jednom posle uključivanja. Da li ste ikada menjali Zone follow ili Remember sites? Onda radio zadržava stari izbor: pogledajte u Systems > Zone follow.",
+              "Follow after (Promeni posle), red ispod kada je Zone follow na Always: radio čeka 3 minuta pre nego što promeni zonu, da ne bi išla tamo-amo blizu granice okruga. Možete da izaberete od 30 sekundi do 10 minuta.",
+              "Brisanje kanala: pritisnite # u njegovom uređivaču. Kanal nestaje i iz svih zona i lista skeniranja.",
+              "Stanice koje su se čule: funkcija za tastere koja otvara listu APRS stanica.",
+              "PTT samo prikazuje „sm00Z only listens“ (sm00Z samo sluša). Više ne zaustavlja skeniranje ni poziv."
+            ]
+          },
+          {
+            "title": "Ispravljeno",
+            "items": [
+              "Snimak koji se završio zaista je završen. Kada je EQ zvučnika bio na Jasan glas, Pojačani basovi, Toplo ili Rez niskih, ili posle P25 Phase 2 poziva, radio je mogao da ostane na njemu u tišini. Tada niste čuli nijedan drugi poziv dok ne stigne poziv prioriteta 1.",
+              "Tonovi na kraju DMR poziva čuju se samo posle poziva koji ste čuli."
+            ]
+          },
+          {
+            "title": "CPS i aplikacija",
+            "items": [
+              "Promeni posle je na stranici Slušanje, a Stanice koje su se čule među funkcijama pod Tasteri."
+            ]
+          }
+        ]
+      }
+    },
+    {
       "id": "sm00Z-3.8.0",
       "date": "2026-12-31",
       "firmware": "sm00Z v3.8.0",

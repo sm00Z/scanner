@@ -8,7 +8,7 @@
 //          1 DMR, 2 NXDN, 3 P25; cut after the last byte that isn't 0, absent when every contact is any
 // In the model: each contact's c.mode ("dmr", "nxdn", "p25"; absent, or "any", is any mode)
 
-import { LIMITS } from "./records.js?v=006aa153a2";
+import { LIMITS } from "./records.js?v=21e5851706";
 import { decodeArea, getValue, setValue, deleteValue, dedupe, putArea } from "./kv.js?v=c63016a2a8";
 
 export const KEY_CONTACT_MODE = 0x8025;

@@ -19,10 +19,10 @@
 import { familyKey, familyIndex, familyOld, decodeArea, getValue, dedupe, putArea, KV_ADDR, KV_SIZE, KV_HDR, KEYS, getKey, keyValid, keyValue, RECORD_KEYS, getRecord, sameRecord, recordValid, recordValue } from "./kv.js?v=c63016a2a8";
 import { BOOT_IMAGE_KEY, bootImageValid } from "./bootimage.js?v=8bd06d98bd";
 import { getName, putName } from "./fields.js?v=33f6aa5be1";
-import { redactDmrBasicKeys } from "./records.js?v=006aa153a2";
+import { redactDmrBasicKeys } from "./records.js?v=21e5851706";
 import { KINDS, kindRow, typeRow, radioRuns, retiredKind } from "./modes.js?v=cccba65caf";
 import { u16, u32, put16, put32, sameBytes, sameValue, nameCheck } from "./modebytes.js?v=8577fd6eb5";
-import { RADIO_SETTINGS_KEY, radioSettingsBytes, PRIO_TIMING_KEY, prioTimingBytes, P25_SITES_KEY, p25SitesBytes } from "./radiosettings.js?v=075c620c87";	// scanner fork
+import { RADIO_SETTINGS_KEY, radioSettingsBytes, PRIO_TIMING_KEY, prioTimingBytes, P25_SITES_KEY, p25SitesBytes } from "./radiosettings.js?v=5abaaccbb7";	// scanner fork
 import { ALERT_SOUNDS_KEY, alertSoundsBytes } from "./alertsounds.js?v=990a69d3a1";	// sm00Z
 import { WEATHER_PLACES_KEY, weatherPlacesBytes } from "./weatherplaces.js?v=aa0048a2c0";	// sm00Z
 import { LOCAL_CODES_KEY, TEN_CODES_KEY, localCodesBytes, tenCodesBytes } from "./tencodes.js?v=5a152bf1d3";	// sm00Z

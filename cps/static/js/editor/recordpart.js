@@ -3,7 +3,7 @@
 // The What to record page: the radio's Record calls setting, the talk groups it records when that is Manual, and the FM and AM
 // channels with the part of the space they have. Part of the
 // codeplug (contactrecord.js), unlike the recordings themselves (callspart.js)
-import { recordable } from "../codeplug/records.js?v=006aa153a2";
+import { recordable } from "../codeplug/records.js?v=21e5851706";
 import { mhz } from "../codeplug/fields.js?v=33f6aa5be1";
 
 const CODE = 48, SPACE = 49, MODES = { any: "", dmr: "DMR", nxdn: "NXDN", p25: "P25" };

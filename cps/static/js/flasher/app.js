@@ -31,7 +31,7 @@ import { verify, segments, forDevBuild } from "./manifest.js?v=b77fcbe9b8";
 import { Dfu, DfuError, NormalModeError, WebUsbTransport, checkKey, usbSupported } from "./dfu.js?v=6af8d2af3e";
 import { Link, LinkError, CableError, SerialStream, N2UGS_USB, N2UGS_NET, probe, whyNoAnswer, noAnswerKey, serialSupported, serialApi, browserErrorKey, knownRadioPort } from "./link.js?v=20c2d8d6ad";
 import { readRadio, makeBundle, openBundle, bundleFolder, notBundle, bundleName, describeFirmware, CODEPLUG_SPAN } from "./backup.js?v=ba30e07bca";
-import { targets, planInternal, planStock, codeplugSectors, writeCodeplug, codeplugLayout } from "./restore.js?v=2592d1e8ef";
+import { targets, planInternal, planStock, codeplugSectors, writeCodeplug, codeplugLayout } from "./restore.js?v=c46f25c47d";
 import { Selection } from "./select.js?v=814aad575e";
 import { codecPresent, decideCodec, DecisionError } from "./decide.js?v=6d1a0a73e6";
 import { tooBig } from "./buildfit.js?v=1a03787aad";
@@ -45,8 +45,8 @@ import { runsSm00z } from "./firstinstall.js?v=910be86e72";
 import { inCps, recoveryHref, recoveryWords } from "../program.js?v=e6fda6b9c6";
 import { stepHistory } from "./stephistory.js?v=f06bcf949c";
 import { fileKind } from "./ownfile.js?v=f6e73755ef";
-import * as fixer from "./fixer.js?v=5744bbbaad";
-import * as c7ui from "./c7000ui.js?v=a4e2162091";
+import * as fixer from "./fixer.js?v=57de8a4cea";
+import * as c7ui from "./c7000ui.js?v=40acf11099";
 import { variantWarning, variantVerdict } from "./iapui.js?v=0029159fe9";
 import { groups as variantGroups } from "./variant.js?v=aaf5930a92";
 import { FakeC7000, c7000Simulation, fakeC7000Options } from "./fakec7000.js?v=75a5cfe3cc";
@@ -2374,7 +2374,7 @@ async function bringChannels(status, { finish }) {
 	const saved = S.backupDone ? S.backupParts?.find((x) => x.what === "spi-flash")?.data : null;
 	let m;
 	try {
-		m = await import("./migrate.js?v=621a11d0a9");
+		m = await import("./migrate.js?v=e7870429b7");
 	} catch (e) {
 		diag.error("flash/channels load", e);
 	}

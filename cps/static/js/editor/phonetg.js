@@ -4,12 +4,12 @@
 // tree of folders (talkgroups.js, still there under the page's menu: folders, ranges of IDs, RadioReference). A priority
 // belongs to a trunked system, so the list shows one system's at a time.
 import { RowList, setBar, sheet, pickOne, chip, searchBox } from "./phoneui.js?v=960ac1ecc3";
-import { policyOf, setPolicy, followedContacts, trunkSystems, trunkChannels } from "./scannerpart.js?v=0edbeec564";
-import { formDialog } from "./views.js?v=6aaeac0ab3";
-import { isTalkgroup } from "../codeplug/contactfolders.js?v=538c9c0172";
-import { newContact, remove } from "../codeplug/model.js?v=0f65274942";
-import { ID_RANGES, MODES } from "../codeplug/contactmodes.js?v=8a86323f50";
-import { LIMITS } from "../codeplug/records.js?v=006aa153a2";
+import { policyOf, setPolicy, followedContacts, trunkSystems, trunkChannels } from "./scannerpart.js?v=37f6a27f23";
+import { formDialog } from "./views.js?v=e302851c72";
+import { isTalkgroup } from "../codeplug/contactfolders.js?v=65ba1de85d";
+import { newContact, remove } from "../codeplug/model.js?v=587b83c884";
+import { ID_RANGES, MODES } from "../codeplug/contactmodes.js?v=1ce683f4ec";
+import { LIMITS } from "../codeplug/records.js?v=21e5851706";
 import { t as words } from "../flasher/dom.js?v=cf4334354d";
 import { P25_POLICY_LOCKOUT as LOCKOUT } from "../codeplug/mode_p25.js?v=5e84355141";
 

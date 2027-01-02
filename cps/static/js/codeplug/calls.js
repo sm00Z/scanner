@@ -5,7 +5,7 @@
 // own codec, which sends the sound as fast as it was spoken.
 import { FastLink, FastError } from "./fastlink.js?v=436ec02dd0";
 import { mhz } from "./fields.js?v=33f6aa5be1";
-import { recordable } from "./records.js?v=006aa153a2";
+import { recordable } from "./records.js?v=21e5851706";
 import { ImbeDecoder, IMBE_BYTES } from "./imbe.js?v=188dad1079";
 import { u16le, u32le, sleep } from "../flasher/bytes.js?v=b13dcbcbc9";
 
@@ -15,7 +15,7 @@ const REF = 20, CALL = 24, BLOCK = 84, RATE = 8000;
 export const P25 = 1, DMR = 2;
 // why a recording stopped (radio_rec.h RADIO_REC_WHY_*)
 const WHY = { 1: "there is none", 2: "the radio can\u2019t play on this channel now. Stop scanning or wait for the channel to be quiet",
-	3: "the radio has no voice codec installed", 4: "it was recorded over", 5: "a Priority 1 call came in" };
+	3: "the radio has no voice codec installed", 4: "it was recorded over", 5: "a Priority 1 call came in", 6: "a Phase 2 call came in" };
 
 // key: the page's text for it (editor.calls.err.*), in its language
 export class CallsError extends Error {

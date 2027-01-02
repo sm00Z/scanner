@@ -13,7 +13,7 @@ import { decodeArea, dedupe, encodeArea, familyIndex, familyKey, KV_ADDR, KV_SIZ
 import {
 	channelAddr, channelUsed, CH_SIZE, contactAddr, CONTACT_SIZE, decodeContact, limitsOf, listStored, OLD_LIMITS, setChannelUsed,
 	setZoneUsed, storeList, zoneAddr, zoneLayout, zoneUsed, ZONE_RECORD,
-} from "./records.js?v=006aa153a2";
+} from "./records.js?v=21e5851706";
 
 export const SECTOR = 4096;
 export const COPY_SECTORS = 512;	// one copy in the radio

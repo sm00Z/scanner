@@ -17,7 +17,7 @@
 // m.systems object, trunked only)}], each channel's
 // w2sys (index, -1 none) and w2link (the personality object a copy follows, null)
 
-import { LIMITS } from "./records.js?v=006aa153a2";
+import { LIMITS } from "./records.js?v=21e5851706";
 import { decodeArea, getValue, setValue, deleteValue, dedupe, putArea } from "./kv.js?v=c63016a2a8";
 
 export const KEY_SYSTEMS = 0x8008, KEY_SYSMAP = 0x8009, KEY_LINKS = 0x800A, KEY_SCANLISTS = 0x800B, KEY_BW = 0x800E;

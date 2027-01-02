@@ -17,7 +17,7 @@
 // has; ch.clist and ch.privCalls are for the radio's private call picker (w2wfp.md 37.3)
 
 import { decodeArea, getValue, setValue, deleteValue, dedupe, putArea } from "./kv.js?v=c63016a2a8";
-import { MODES } from "./contactmodes.js?v=8a86323f50";
+import { MODES } from "./contactmodes.js?v=1ce683f4ec";
 
 export const KEY_FOLDERS = 0x8034, KEY_CFOLDER = 0x8035, KEY_CZONE = 0x8036, KEY_CH_CLIST = 0x8037;
 export const FOLDERS_MAX = 100;	// 7 bits for a channel's list, with room past it

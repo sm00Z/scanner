@@ -9,9 +9,9 @@
 import { unitHex } from "./mdcunits.js?v=ea445fc777";
 import { mdcHex, parseMdcId } from "./mdctx.js?v=06f026cccc";
 import { parseFreq, parseTone, mhz } from "./fields.js?v=33f6aa5be1";
-import { LIMITS, POWER_NAMES, CALL_TYPES, validDtmf, FM_SQUELCH_OPEN, recordable } from "./records.js?v=006aa153a2";
-import { newChannel, newContact, remove, assignNumbers, applyLowFm } from "./model.js?v=0f65274942";
-import { setKind } from "./channelmodes.js?v=13b155988e";
+import { LIMITS, POWER_NAMES, CALL_TYPES, validDtmf, FM_SQUELCH_OPEN, recordable } from "./records.js?v=21e5851706";
+import { newChannel, newContact, remove, assignNumbers, applyLowFm } from "./model.js?v=587b83c884";
+import { setKind } from "./channelmodes.js?v=777c19727a";
 import { dstarCallValid } from "./mode_dstar.js?v=be167b4ff5";
 import { kindName, kindRow, retiredKind, RETIRED_KINDS } from "./modes.js?v=cccba65caf";
 import { YSF_KIND, DGID_MAX } from "./mode_ysf.js?v=e6bdc6858d";

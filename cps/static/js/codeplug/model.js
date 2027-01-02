@@ -13,7 +13,7 @@ import {
 	decodeZone, encodeZone, ZONE_DATA, ZONE_RECORD, zoneAddr, zoneUsed, setZoneUsed, contactAddr, CONTACT_SIZE, decodeContact,
 	encodeContact, decodeList, encodeList, storeList, DTMF_CONTACTS, decodeDtmf, encodeDtmf, validDtmf, APRS_BASE, APRS_SIZE,
 	decodeAprs, encodeAprs, decodeGeneral, encodeGeneral, VFO, LUCZ,
-} from "./records.js?v=006aa153a2";
+} from "./records.js?v=21e5851706";
 import { parseTone, nameBytes } from "./fields.js?v=33f6aa5be1";
 import { readHeader, extent } from "./iddb.js?v=05d11c802c";
 import { decodeChannelMdc, mdcDmrId, validateChannelMdc } from "./mdctx.js?v=06f026cccc";
@@ -23,14 +23,14 @@ import { decodeSatellites, encodeSatellites } from "./satellites.js?v=254d200e31
 import { decodeLearned, encodeLearned } from "./learnedtones.js?v=f792031869";	// sm00Z
 import { decodeIdRanges, encodeIdRanges, validateIdRanges } from "./idranges.js?v=a17e2a06ea";
 import { decodeArea, keyValid, KEYS, RECORD_KEYS, recordValid, getValue, setValue, deleteValue, dedupe, putArea } from "./kv.js?v=c63016a2a8";
-import { oldFits, mergeLongLists, expandLongLists, validateLongLists } from "./longlists.js?v=08c3259911";	// scanner fork
-import { decodeModes, encodeModes, syncModes, setKind, removeModes, validateModes, modeAreaUse, numberSystems, OLD_ENTRIES } from "./channelmodes.js?v=13b155988e";
+import { oldFits, mergeLongLists, expandLongLists, validateLongLists } from "./longlists.js?v=5138b7fcf1";	// scanner fork
+import { decodeModes, encodeModes, syncModes, setKind, removeModes, validateModes, modeAreaUse, numberSystems, OLD_ENTRIES } from "./channelmodes.js?v=777c19727a";
 
-import { decodeKpg, encodeKpg, syncKpg } from "./kpg.js?v=00759328c9";
+import { decodeKpg, encodeKpg, syncKpg } from "./kpg.js?v=56be3ca9af";
 import { decodeContactRecord, encodeContactRecord } from "./contactrecord.js?v=19cd051a63";	// sm00Z
-import { decodeContactModes, encodeContactModes, idOutOfRange, decodeContactSystems, encodeContactSystems } from "./contactmodes.js?v=8a86323f50";
+import { decodeContactModes, encodeContactModes, idOutOfRange, decodeContactSystems, encodeContactSystems } from "./contactmodes.js?v=1ce683f4ec";
 import { decodeNxdnAlias, encodeNxdnAlias } from "./nxdnalias.js?v=979ee98d86";
-import { CZONE_MAX, decodeFolders, encodeFolders, isTalkgroup } from "./contactfolders.js?v=538c9c0172";
+import { CZONE_MAX, decodeFolders, encodeFolders, isTalkgroup } from "./contactfolders.js?v=65ba1de85d";
 import { decodeScans, encodeScans, scanEntries, tidyScanLists, LISTS_MAX as SCAN_LISTS_MAX, OLD_LISTS_MAX as OLD_SCAN_LISTS, CHANNELS_MAX as SCAN_CHANNELS_MAX } from "./scanlists.js?v=d7fbc3d13d";
 import { decodeScanSetsOf } from "./scansets.js?v=b661d84632";	// sm00Z
 

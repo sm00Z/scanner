@@ -7,7 +7,7 @@
 //   N2UGS: no zone names a list. A zone scan uses the first list (by number) that holds the channel the radio is on;
 //   a channel in no list scans its zone.
 // ctx: { model, t, h, button, change, refresh }
-import { LIMITS } from "../codeplug/records.js?v=006aa153a2";
+import { LIMITS } from "../codeplug/records.js?v=21e5851706";
 import { LISTS_MAX, CHANNELS_MAX, newScanList } from "../codeplug/scanlists.js?v=d7fbc3d13d";
 
 const sel = { list: 0 };

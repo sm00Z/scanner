@@ -14,7 +14,7 @@
 // power; byte 3 bit 6 = wide, bit 2 = in
 // the scan list. Reversed DCS polarity is not seen in the sample, so it is not read.
 
-import { importRows, ChirpError } from "./chirp.js?v=f5a563ba29";
+import { importRows, ChirpError } from "./chirp.js?v=39e776a842";
 
 // The standard DCS codes, in the order the radio counts them
 const DCS = [23, 25, 26, 31, 32, 36, 43, 47, 51, 53, 54, 65, 71, 72, 73, 74, 114, 115, 116, 122, 125, 131, 132, 134,

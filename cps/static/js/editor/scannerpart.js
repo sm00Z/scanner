@@ -8,11 +8,11 @@
 //   that the channel names in its tag);
 // - a conversion of codeplugs made with the older naming ("<list>+" continuations, "Priority 1/2/3" lists).
 // ctx: { model, t, h, button, change, refresh }
-import { LIMITS } from "../codeplug/records.js?v=006aa153a2";
-import { needsStore, remove, assignNumbers } from "../codeplug/model.js?v=0f65274942";
-import { listMax, recordsUsed, FOLLOW_MAX } from "../codeplug/longlists.js?v=08c3259911";
+import { LIMITS } from "../codeplug/records.js?v=21e5851706";
+import { needsStore, remove, assignNumbers } from "../codeplug/model.js?v=587b83c884";
+import { listMax, recordsUsed, FOLLOW_MAX } from "../codeplug/longlists.js?v=5138b7fcf1";
 import { LISTS_MAX as SCAN_LISTS } from "../codeplug/scanlists.js?v=d7fbc3d13d";
-import { MODE_LIMITS } from "../codeplug/channelmodes.js?v=13b155988e";
+import { MODE_LIMITS } from "../codeplug/channelmodes.js?v=777c19727a";
 import { P25T_MORE_MAX, P25_POLICY_CLASS, P25_POLICY_PER, P25_POLICY_LOCKOUT } from "../codeplug/mode_p25.js?v=5e84355141";
 
 const KIND_P25T = 3, SYSTYPE_P25T = 3;
@@ -164,14 +164,18 @@ export function vfoAutoRow(ctx) {
 		t("editor.rset.vfo_auto_help"), "g-vfoAutoBoot");
 }
 
+// How long the zone waits, in steps of 30 s: the radio's choices, and the one stored
+const waits = (now) => [...new Set([1, 2, 4, 6, 10, 20, now || 6])].sort((a, b) => a - b);
 // sm00Z: P25 site memory and zone following (the radio has both on its Systems screen too)
 export function sitesRows(ctx) {
 	const { m, t, edit, sel, row, g } = kit(ctx);
 	const now = g.p25Sites;
-	const put = (k, v) => edit(() => (m.general = { ...m.general, p25Sites: { remember: 1, follow: 1, ...now, [k]: Number(v) } }));
+	const put = (k, v) => edit(() => (m.general = { ...m.general, p25Sites: { remember: 1, follow: 2, wait: 0, ...now, [k]: Number(v) } }));
 	return [
-		row(t("editor.rset.zone_follow"), sel(now?.follow ?? 1, [[0, t("editor.rset.opt.off")], [1, t("editor.rset.at_power_on")], [2, t("editor.rset.at_power_on_driving")]], (v) => put("follow", v)),
+		row(t("editor.rset.zone_follow"), sel(now?.follow ?? 2, [[0, t("editor.rset.opt.off")], [1, t("editor.rset.follow_once")], [2, t("editor.rset.follow_always")]], (v) => put("follow", v)),
 			t("editor.rset.zone_follow_help"), "g-zoneFollow"),
+		...((now?.follow ?? 2) === 2 ? [row(t("editor.rset.follow_after"), sel(now?.wait || 6, waits(now?.wait).map((n) => [n, n % 2 ? `${n * 30} s` : `${n / 2} min`]), (v) => put("wait", v)),
+			t("editor.rset.follow_after_help"), "g-followAfter")] : []),
 		row(t("editor.rset.sites"), sel(now?.remember ?? 1, [[1, t("editor.rset.opt.on")], [0, t("editor.rset.opt.off")]], (v) => put("remember", v)),
 			t("editor.rset.sites_help"), "g-p25Sites"),
 	];

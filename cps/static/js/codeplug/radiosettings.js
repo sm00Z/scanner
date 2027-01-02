@@ -229,17 +229,19 @@ export function prioTimingBytes(t) {
 }
 
 // sm00Z (codeplug-settings.md, key 0x8103): the P25 sites: byte 0 whether the radio remembers the ones it heard, byte 1
-// zone following (0 off, 1 at power-on, 2 driving too). In the model: general.p25Sites, { remember, follow } or null
-// (absent: the radio's defaults, 1 and 1). Bytes past these are kept
+// zone following (0 off, 1 once after power-on, 2 always), byte 2 how long without a site of its area before the zone
+// changes, in steps of 30 s (0: 3 minutes). In the model: general.p25Sites, { remember, follow, wait } or null
+// (absent: the radio's defaults, 1 and 2). Bytes past these are kept
 export const P25_SITES_KEY = 0x8103;
 export function decodeP25Sites(b) {
 	if (!b || !b.length) return null;
-	return { remember: b[0] ? 1 : 0, follow: b.length > 1 && b[1] <= 2 ? b[1] : 1 };
+	return { remember: b[0] ? 1 : 0, follow: b.length > 1 && b[1] <= 2 ? b[1] : 2, wait: b.length > 2 && b[2] <= 120 ? b[2] : 0 };
 }
 export function p25SitesBytes(v, prev = null) {
 	if (!v) return null;
-	const out = new Uint8Array(Math.max(2, prev?.length ?? 0));
+	const out = new Uint8Array(Math.max(v.wait ? 3 : 2, prev?.length ?? 0));
 	if (prev) out.set(prev);
+	if (out.length > 2) out[2] = v.wait ?? 0;
 	out[0] = v.remember ? 1 : 0;
 	out[1] = v.follow;
 	return out;

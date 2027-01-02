@@ -5,8 +5,8 @@
 // the old one back.
 
 import * as iddb from "../iddb.js?v=05d11c802c";
-import { LIMITS } from "../records.js?v=006aa153a2";
-import { newContact } from "../model.js?v=0f65274942";
+import { LIMITS } from "../records.js?v=21e5851706";
+import { newContact } from "../model.js?v=587b83c884";
 import { format } from "./radioid.js?v=b911a8102c";
 import { foldLetters } from "../fields.js?v=33f6aa5be1";
 import { MAX_BYTES as MAP_MAX } from "../aprsmap.js?v=3640c52cf9";

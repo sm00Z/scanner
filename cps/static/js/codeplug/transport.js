@@ -13,12 +13,12 @@
 import { fullFeatures } from "./radiofeatures.js?v=781ddbee54";	// sm00Z
 import { CodeplugImage, EDITOR_REGIONS, IDDB_HEADER, CODEPLUG_SPAN } from "./image.js?v=366cf1638f";
 import { readHeader, extent, AREA1, AREA1_SIZE, AREA2 } from "./iddb.js?v=05d11c802c";
-import { GENERAL, BOOT_TEXT } from "./records.js?v=006aa153a2";
+import { GENERAL, BOOT_TEXT } from "./records.js?v=21e5851706";
 import { Link, probe, whyNoAnswer } from "../flasher/link.js?v=20c2d8d6ad";
 import { crc32, sleep } from "../flasher/bytes.js?v=b13dcbcbc9";
 import { encodeBlock } from "../flasher/lz4.js?v=047bf2e6c1";
 import { FastLink, FastError, BLOCK, REASON, STORE_AT } from "./fastlink.js?v=436ec02dd0";
-import { imageToStore, overLimits, storeToImage } from "./cpstore.js?v=140b71eed6";
+import { imageToStore, overLimits, storeToImage } from "./cpstore.js?v=b642e42260";
 import { note } from "../diag.js?v=6bc65dfa33";
 
 import { FIRE_AREA } from "./firetones.js?v=b7bf0bf196";

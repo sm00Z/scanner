@@ -10,7 +10,7 @@ import * as diag from "../diag.js?v=6bc65dfa33";
 import { inApp } from "./phoneapp.js?v=fe2058ac57";
 import { inCps, recoveryHref } from "../program.js?v=e6fda6b9c6";
 import { SEES, needsCheck, state, ways, recommend } from "./fixrules.js?v=1da04cde89";
-import * as c7ui from "./c7000ui.js?v=a4e2162091";
+import * as c7ui from "./c7000ui.js?v=40acf11099";
 
 export const FIX_STEPS = ["see", "look", "repair"];
 const STORE = "sm00z-fixer";

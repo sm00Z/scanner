@@ -7,8 +7,8 @@
 // categories follows W2WFP's of 2026-12-06 (MIT); sm00Z: one site of a DMR trunked page the same way (dmrBox).
 
 import { register } from "./extensions.js?v=f1b127df20";
-import { parseRr, importRr, previewRr, parseRrSystem, previewRrSystem, importRrSystem, dmrRows, dmrProblem, importDmrSite, dmrSites, plainOnly, plainProblem, importDmrPlain, parseSheet, importSheet, RrError } from "../codeplug/rr.js?v=abd06c11ff";
-import { TRUNK } from "../codeplug/kpg.js?v=00759328c9";
+import { parseRr, importRr, previewRr, parseRrSystem, previewRrSystem, importRrSystem, dmrRows, dmrProblem, importDmrSite, dmrSites, plainOnly, plainProblem, importDmrPlain, parseSheet, importSheet, RrError } from "../codeplug/rr.js?v=24a6803004";
+import { TRUNK } from "../codeplug/kpg.js?v=56be3ca9af";
 
 // A CSV that is a RadioReference table (and not one of the editor's own tables or a CHIRP file): RadioReference's
 // "Alpha Tag" column, and a table parseRr reads

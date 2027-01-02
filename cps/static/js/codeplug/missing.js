@@ -3,7 +3,7 @@
 // sm00Z: what a codeplug holds that a radio's firmware can't use, because its owner built it without that part (or it is
 // older). Told on the pages (Problems, the lists), asked about when writing (editor/app.js planWrite): it goes along and
 // waits in the radio, or stays off the radio. The codeplug itself always keeps it.
-import { decode, encode, listenBand, remove } from "./model.js?v=0f65274942";
+import { decode, encode, listenBand, remove } from "./model.js?v=587b83c884";
 import { fireChannel, fireFeature } from "./firetones.js?v=b7bf0bf196";
 import { KINDS, SYSTEM_TYPES } from "./modes.js?v=cccba65caf";
 

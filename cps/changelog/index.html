@@ -18,7 +18,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="author" content="The sm00Z Project">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Changelog","description":"What changed in each release of the sm00Z firmware and sm00Z CPS for the Baofeng DM-32UV, newest first.","inLanguage":"en","dateModified":"2026-12-31","author":{"@type":"Organization","name":"The sm00Z Project"},"about":[{"@type":"Thing","name":"Baofeng DM-32UV"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Changelog","description":"What changed in each release of the sm00Z firmware and sm00Z CPS for the Baofeng DM-32UV, newest first.","inLanguage":"en","dateModified":"2027-01-02","author":{"@type":"Organization","name":"The sm00Z Project"},"about":[{"@type":"Thing","name":"Baofeng DM-32UV"}]}]}</script>
 <style>
 .page-guide .doc-layout > * { min-width: 0; }
 .page-guide .prose img { image-rendering: auto; max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); }
@@ -71,8 +71,23 @@
 <article class="prose">
 <p class="small muted"><a href="../">Home</a> › Changelog</p>
 <h1>Changelog</h1>
-<p class="byline">By the sm00Z Project · Updated <time datetime="2026-12-31">December 31, 2026</time></p>
+<p class="byline">By the sm00Z Project · Updated <time datetime="2027-01-02">January 2, 2027</time></p>
 <p class="lead">What changed in each sm00Z release, newest first. To see your version, on the radio: <kbd>OK</kbd>, <kbd>7</kbd> Settings, <kbd>8</kbd> My radio, <strong>About</strong>.</p>
+<h2 id="v3-8-1">v3.8.1</h2>
+<p class="small muted"><time datetime="2027-01-02">January 2, 2027</time> · The zone follows you by itself, recordings really end, and channels can be deleted on the radio.</p>
+<ul>
+<li>Zone following goes on while you travel, without a setting: on a P25 trunked channel the radio goes to the zone of the county whose site it hears, no longer only once after it is turned on. The choices are Off, Once and Always (before: Off, Power-on and Driving, with Power-on as the default). If you ever changed Zone follow or Remember sites, the radio keeps its old choice. Not tried on a real road yet.</li>
+<li>Follow after: how long the radio hears no site of the zone's own county, only another's, before it changes the zone. 3 minutes at first (before: 30 seconds), and 30 seconds to 10 minutes to choose from, on the radio in Systems and in sm00Z CPS on Listening. The zone waits while you hold a talk group or have a menu open, and a zone picked by hand stays even if it is the one you are in.</li>
+<li>Channels can be deleted on the radio: # in the channel's editor. The channel leaves every zone and scan list too.</li>
+<li>Stations heard, a function for the buttons, opens the list of APRS stations.</li>
+<li>PTT only shows "sm00Z only listens". Before, it ended a scan, a call or the search for a site.</li>
+<li>Fixed: a recording that had played to its end could stay open in silence, and other calls weren't heard until one of Priority 1 came. It happened with Speaker EQ on Clear voice, Bass boost, Warm or Low cut, and when a P25 Phase 2 call came in.</li>
+<li>The notes at the end of a DMR call come only after a call that was heard: not after an encrypted or weak one, or while the channel is quiet until paged.</li>
+<li>Fixed: a DMR repeater that sends an empty caller no longer changes the caller to 0 and leaves the call open. After a change of channel, the rest of a call from the old one is no longer taken for a new call.</li>
+<li>The VFO's scan through the FM broadcast band looks at each quiet frequency a little longer, so a station that comes up late is found.</li>
+<li>Texts that were still cut in the WaveX style and on the Morse page fit now.</li>
+<li>The manual and the guides describe all of this. A guide still had the old names of the zone following choices.</li>
+</ul>
 <h2 id="v3-8-0">v3.8.0</h2>
 <p class="small muted"><time datetime="2026-12-31">December 31, 2026</time> · Satellites and pictures by radio for a firmware of your own, names that are no longer cut off, and corrected documents.</p>
 <ul>
@@ -210,7 +225,7 @@
 
 <h2 id="related">Related guides</h2><div class="cards"><a class="card guide-card" href="../guides/how-to-flash-dm-32uv/"><h3>How to flash the DM-32UV</h3><p class="small muted">Install the listen-only sm00Z firmware on a Baofeng DM-32UV: back up, install and check it over the USB programming cable, with a picture of each step.</p></a><a class="card guide-card" href="../compare/"><h3>Firmware compared</h3><p class="small muted">sm00Z, N2UGS, RadioFoundry, NXDN-P25-DM32, OpenDMR, WaveX, RadioWorks and Baofeng&#x27;s own firmware for the DM-32UV: transmit, modes, trunking, recording, license and software.</p></a></div>
 </article>
-<nav class="doc-toc" aria-label="On this page"><p class="eyebrow">On this page</p><ul><li class="l2"><a href="#v3-8-0">v3.8.0</a></li><li class="l2"><a href="#v3-7-0">v3.7.0</a></li><li class="l2"><a href="#v3-6-10">v3.6.10</a></li><li class="l2"><a href="#v3-6-9">v3.6.9</a></li><li class="l2"><a href="#v2-0-3">v2.0.3</a></li><li class="l2"><a href="#v2-0-2">v2.0.2</a></li><li class="l2"><a href="#v2-0-1">v2.0.1</a></li><li class="l2"><a href="#v2-0">v2.0</a></li><li class="l2"><a href="#v1-2">v1.2</a></li><li class="l2"><a href="#v1-1-1">v1.1.1</a></li><li class="l2"><a href="#v1-1">v1.1</a></li><li class="l2"><a href="#v1-0">v1.0</a></li><li class="l2"><a href="#before">Before sm00Z</a></li></ul></nav>
+<nav class="doc-toc" aria-label="On this page"><p class="eyebrow">On this page</p><ul><li class="l2"><a href="#v3-8-1">v3.8.1</a></li><li class="l2"><a href="#v3-8-0">v3.8.0</a></li><li class="l2"><a href="#v3-7-0">v3.7.0</a></li><li class="l2"><a href="#v3-6-10">v3.6.10</a></li><li class="l2"><a href="#v3-6-9">v3.6.9</a></li><li class="l2"><a href="#v2-0-3">v2.0.3</a></li><li class="l2"><a href="#v2-0-2">v2.0.2</a></li><li class="l2"><a href="#v2-0-1">v2.0.1</a></li><li class="l2"><a href="#v2-0">v2.0</a></li><li class="l2"><a href="#v1-2">v1.2</a></li><li class="l2"><a href="#v1-1-1">v1.1.1</a></li><li class="l2"><a href="#v1-1">v1.1</a></li><li class="l2"><a href="#v1-0">v1.0</a></li><li class="l2"><a href="#before">Before sm00Z</a></li></ul></nav>
 </div>
 </main>
 <footer class="site-footer">
@@ -218,7 +233,7 @@
 		<p class="footer-links"><a href="../guides/">Guides</a> · <a href="../guides/sm00z-manual/">sm00Z Manual</a> · <a href="../guides/how-to-flash-dm-32uv/">How to flash</a> · <a href="../guides/dm-32uv-troubleshooting/">Troubleshooting</a> · <a href="../compare/">Compare firmware</a> · <a href="../changelog/">Changelog</a> · <a href="../credits/">Credits</a></p>
 		<p class="footer-brand">sm00Z · made by the sm00Z Project for the DM-32UV</p>
 		<p>A fork of N2UGS CPS and N2UGS Firmware, built on RadioFoundry, Open25, NXDN-P25-DM32 and RadioWorks. GPL-3.0-or-later. Not affiliated with Baofeng.</p>
-		<p class="build-stamp">sm00Z CPS v3.8.0 · sm00Z Firmware 2026.12.31-cp29-sm00Z-v3.8.0 · <time datetime="2026-12-31T08:53Z">2026-12-31 08:53 UTC</time></p>
+		<p class="build-stamp">sm00Z CPS v3.8.1 · sm00Z Firmware 2027.01.02-cp29-sm00Z-v3.8.1 · <time datetime="2027-01-02T17:20Z">2027-01-02 17:20 UTC</time></p>
 	</div>
 </footer>
 <script type="module" src="../static/js/site.js?v=fc5372e67e"></script>

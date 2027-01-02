@@ -4,9 +4,9 @@
 // change (sm00Z: adds, receive only; upstream's replaces what is there). Save exports FM, NFM and air band AM to CHIRP CSV. Both list what they left out.
 
 import { register } from "./extensions.js?v=f1b127df20";
-import { importChirp, exportChirp, ChirpError } from "../codeplug/chirp.js?v=f5a563ba29";
-import { importChirpImg } from "../codeplug/chirp_img.js?v=66f1a3a12e";
-import { datedName } from "./files.js?v=726c845596";
+import { importChirp, exportChirp, ChirpError } from "../codeplug/chirp.js?v=39e776a842";
+import { importChirpImg } from "../codeplug/chirp_img.js?v=bfaf7b4a6d";
+import { datedName } from "./files.js?v=8946b8f893";
 
 register({
 	saveItems(api) {

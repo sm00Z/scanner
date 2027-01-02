@@ -2,7 +2,7 @@
 // Copyright (c) 2026 The sm00Z Authors
 // The Satellites page (satellites.js): which satellites the radio works out passes for, their frequencies and their orbit data
 import { AMATEUR, GOOD_DAYS, KNOWN, SATELLITES_MAX, SAT_FREQS, SAT_NAME, SAT_USES, USED_DAYS, ageDays, askOrbits, keepOrbits, keptOrbit, mayAsk, parseOrbits, useOrbits } from "../codeplug/satellites.js?v=254d200e31";
-import { SM00Z_RX_BANDS } from "./firmwarefeatures.js?v=0e1d570886";
+import { SM00Z_RX_BANDS } from "./firmwarefeatures.js?v=86e298b3e8";
 import { mhz, parseFreq } from "../codeplug/fields.js?v=33f6aa5be1";
 import { page } from "../i18n.js?v=c0ea2b4cfd";
 import { inApp } from "../flasher/phoneapp.js?v=fe2058ac57";

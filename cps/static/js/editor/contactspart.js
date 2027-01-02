@@ -9,7 +9,7 @@ import { register } from "./extensions.js?v=f1b127df20";
 import * as diag from "../diag.js?v=6bc65dfa33";
 import { h, button, progressBar, num as fmtNum } from "../flasher/dom.js?v=cf4334354d";
 import * as radioid from "../codeplug/sources/radioid.js?v=b911a8102c";
-import { writeIddb, eraseIddb, convertIddb, addContacts, iddbEnd, iddbSize, iddbRecords } from "../codeplug/sources/output.js?v=2887b99dd3";
+import { writeIddb, eraseIddb, convertIddb, addContacts, iddbEnd, iddbSize, iddbRecords } from "../codeplug/sources/output.js?v=cef44692e8";
 import { TEXT_LENGTHS } from "../codeplug/iddb.js?v=05d11c802c";
 
 const PREFS = "rfoundry-editor-radioid";

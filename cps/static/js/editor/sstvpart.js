@@ -2,8 +2,8 @@
 // Copyright (c) 2026 The sm00Z Authors
 // The SSTV pictures page (sstvpics.js): what the radio received, shown here, saved as PNG files, deleted. Nothing here is part
 // of the codeplug
-import { Pics, PicsError, PIC_WIDTH, percent, picId, picName, pixels } from "../codeplug/sstvpics.js?v=0cc6ad2380";
-import { when } from "../codeplug/calls.js?v=ae74ebdaa4";
+import { Pics, PicsError, PIC_WIDTH, percent, picId, picName, pixels } from "../codeplug/sstvpics.js?v=a08d97b71b";
+import { when } from "../codeplug/calls.js?v=5dd44df6bb";
 import { mhz } from "../codeplug/fields.js?v=33f6aa5be1";
 import { zip } from "../flasher/zip.js?v=1a8b14e683";
 import { inApp } from "../flasher/phoneapp.js?v=fe2058ac57";

@@ -6,7 +6,7 @@
 // old one, so a pulled cable or an empty battery loses nothing. moveCodeplug() is the work, offerMove() the buttons.
 
 import { CodeplugImage } from "../codeplug/image.js?v=366cf1638f";
-import { decode } from "../codeplug/model.js?v=0f65274942";
+import { decode } from "../codeplug/model.js?v=587b83c884";
 import { h, t, notice, button, progressBar, download } from "./dom.js?v=cf4334354d";
 import { inApp, appBusy } from "./phoneapp.js?v=fe2058ac57";
 import { errorNotice, reportLine } from "../report.js?v=192a66285b";

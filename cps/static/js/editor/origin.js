@@ -5,9 +5,9 @@
 //
 // {uid: the radio's chip ID, null when it doesn't say; base: the codeplug as it left the editor or came from the radio, before
 // anything of the radio's was merged in; seen: what the radio held then}
-import { decode } from "../codeplug/model.js?v=0f65274942";
+import { decode } from "../codeplug/model.js?v=587b83c884";
 import { EDITOR_REGIONS, isWide, WIDE_AT, WIDE } from "../codeplug/image.js?v=366cf1638f";
-import { VFOS } from "../codeplug/transport.js?v=74b53b7d6a";
+import { VFOS } from "../codeplug/transport.js?v=2e6796629a";
 
 export const originOf = (uid, base, seen = base) => ({ uid: uid || null, base: base.clone(), seen: seen.clone() });
 

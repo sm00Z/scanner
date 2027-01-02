@@ -3,7 +3,7 @@
 // The SSTV pictures a radio received (the firmware's core/cps/cps_pics.c, docs/spec/sstv.md 7): listed, read and deleted over the
 // fast codeplug protocol, and made into pixels
 import { FastLink, FastError } from "./fastlink.js?v=436ec02dd0";
-import { when } from "./calls.js?v=ae74ebdaa4";
+import { when } from "./calls.js?v=5dd44df6bb";
 import { u16le, u32le } from "../flasher/bytes.js?v=b13dcbcbc9";
 
 const OP = { LIST: 40, READ: 41, DELETE: 42 }, ENTRY = 48, LATE = 1, CUT = 2;

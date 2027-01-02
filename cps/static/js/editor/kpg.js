@@ -10,15 +10,15 @@
 //     An entry that differs from its personality (its own name or Scan Add) is a linked copy (codeplug/kpg.js).
 // ctx: { model, t, h, button, change, openChannel }
 
-import { contactListEdit } from "./talkgroups.js?v=8e2d3c0fdd";
-import { newChannel, newContact, remove, numberAll } from "../codeplug/model.js?v=0f65274942";
-import { setKind, newSystem, syncModes } from "../codeplug/channelmodes.js?v=13b155988e";
+import { contactListEdit } from "./talkgroups.js?v=7f31ee5ed3";
+import { newChannel, newContact, remove, numberAll } from "../codeplug/model.js?v=587b83c884";
+import { setKind, newSystem, syncModes } from "../codeplug/channelmodes.js?v=777c19727a";
 import { typeRow } from "../codeplug/modes.js?v=cccba65caf";
-import { LIMITS } from "../codeplug/records.js?v=006aa153a2";
-import { PROTOS, TRUNK, LINKED, SYSTEMS_MAX, followPersonality, fits, protoFor } from "../codeplug/kpg.js?v=00759328c9";
-import { systemDialog } from "./modesview.js?v=f4c438d4d2";
-import { powerOptions } from "./views.js?v=6aaeac0ab3";
-import { openRrImport } from "./rrpart.js?v=d75189c082";
+import { LIMITS } from "../codeplug/records.js?v=21e5851706";
+import { PROTOS, TRUNK, LINKED, SYSTEMS_MAX, followPersonality, fits, protoFor } from "../codeplug/kpg.js?v=56be3ca9af";
+import { systemDialog } from "./modesview.js?v=258cfdf659";
+import { powerOptions } from "./views.js?v=e302851c72";
+import { openRrImport } from "./rrpart.js?v=fb76829b7f";
 
 const KIND = { nxdn: 4, p25: 2, p25t: 3, dmrt: 1 };
 const LETTER = { fm: "A", dmr: "D", nxdn: "N", p25: "P", p25t: "PT", dmrt: "DT", mixed: "M" };

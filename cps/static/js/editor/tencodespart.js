@@ -4,7 +4,7 @@
 // codes or places). Typed or pasted, one a line, or as a spreadsheet saved from here, filled in and opened again
 import { LOCAL, LOCAL_CODES_MAX, TEN_CODES_MAX, TEN_NAME_LEN, KINDS, codesText, parseLines, readSheet, sheetRows } from "../codeplug/tencodes.js?v=5a152bf1d3";
 import { isXlsx, readXlsx, writeXlsx } from "../codeplug/xlsx.js?v=312bdd22f5";
-import { parse } from "../codeplug/csv.js?v=04d767acd6";
+import { parse } from "../codeplug/csv.js?v=6bd9b4c0ca";
 
 let told = { model: null };	// what the last text of each box and the last file gave, kept over the redraw a change makes
 

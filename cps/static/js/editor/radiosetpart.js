@@ -4,7 +4,7 @@
 // key 0x8101), grouped as the radio groups them. "Radio's own" leaves a setting as the radio has it. A receive-only
 // radio's transmit settings are hidden; a setting the connected radio's firmware lacks is hidden too.
 import { runs } from "../codeplug/radiofeatures.js?v=781ddbee54";
-import { RADIO_SETTINGS, optionKey, wideOf, wideParts, wideText, wideParse } from "../codeplug/radiosettings.js?v=075c620c87";
+import { RADIO_SETTINGS, optionKey, wideOf, wideParts, wideText, wideParse } from "../codeplug/radiosettings.js?v=5abaaccbb7";
 import { soundSteps, playSteps } from "../codeplug/alertsounds.js?v=990a69d3a1";
 
 export function radioSettingsPart({ g, S, h, t, change, rxOnly, feats }) {

@@ -5,21 +5,21 @@
 // stock TYT-family codeplug, docs/spec/codeplug-stock-tyt.md, or a stock DM-32UV one, dm32-stock-codeplug.md) is
 // converted, or reported as foreign.
 
-import { isChirp } from "../codeplug/chirp.js?v=f5a563ba29";
-import { isChirpImg } from "../codeplug/chirp_img.js?v=66f1a3a12e";
+import { isChirp } from "../codeplug/chirp.js?v=39e776a842";
+import { isChirpImg } from "../codeplug/chirp_img.js?v=bfaf7b4a6d";
 import { inApp } from "../flasher/phoneapp.js?v=fe2058ac57";
 import { CodeplugImage, CODEPLUG_SPAN, IDDB_HEADER, isWide, TFTP_SIZE } from "../codeplug/image.js?v=366cf1638f";
 import { recordSize, extent, convert, readHeader } from "../codeplug/iddb.js?v=05d11c802c";
 import { openBundle, bundleFolder } from "../flasher/backup.js?v=ba30e07bca";
 import { unzip } from "../flasher/zip.js?v=1a8b14e683";
 import { equal, startsWith, toHex } from "../flasher/bytes.js?v=b13dcbcbc9";
-import { classify } from "../codeplug/detect.js?v=40357bfc47";
-import { importStock, STOCK, RDT_MD380 } from "../codeplug/stock_tyt.js?v=d6d276803b";
-import { DM32_STOCK, importStock as importDm32 } from "../codeplug/stock_baofeng.js?v=b22b92d4c5";
-import { empty, encode } from "../codeplug/model.js?v=0f65274942";
-import { KEY_BASE, KEY_MAX, withoutSecrets } from "../codeplug/channelmodes.js?v=13b155988e";
-import { COPY_SECTORS, imageToStore, isStore, SECTOR, storeToImage } from "../codeplug/cpstore.js?v=140b71eed6";
-import { LIMITS } from "../codeplug/records.js?v=006aa153a2";
+import { classify } from "../codeplug/detect.js?v=ca2febf05f";
+import { importStock, STOCK, RDT_MD380 } from "../codeplug/stock_tyt.js?v=a59ef44f6c";
+import { DM32_STOCK, importStock as importDm32 } from "../codeplug/stock_baofeng.js?v=76d084a43a";
+import { empty, encode } from "../codeplug/model.js?v=587b83c884";
+import { KEY_BASE, KEY_MAX, withoutSecrets } from "../codeplug/channelmodes.js?v=777c19727a";
+import { COPY_SECTORS, imageToStore, isStore, SECTOR, storeToImage } from "../codeplug/cpstore.js?v=b642e42260";
+import { LIMITS } from "../codeplug/records.js?v=21e5851706";
 import { areaForWrite, decodeArea, putArea } from "../codeplug/kv.js?v=c63016a2a8";
 
 // code: the editor.err.* text; params: what the file was, for the error report (never its contents)

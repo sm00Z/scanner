@@ -1653,8 +1653,8 @@ async function bringChannels(c, status, left) {
 	let m, tr, conv;
 	const from = c.calArea ? "backup" : "radio";
 	try {
-		m = await import("./migrate.js?v=621a11d0a9");
-		const { CpsSerial } = await import("../codeplug/transport.js?v=74b53b7d6a");
+		m = await import("./migrate.js?v=e7870429b7");
+		const { CpsSerial } = await import("../codeplug/transport.js?v=2e6796629a");
 		tr = new CpsSerial(c.stream, { cable: true });
 		let stock = c.calArea;
 		if (!stock) {
@@ -1730,8 +1730,8 @@ async function moveToStore(c, status, left) {
 	if (S().task !== "update" || !S().radio.codeplug || !c.stream || S().fakeC7) return;
 	const box = h("div");
 	try {
-		const { CpsSerial } = await import("../codeplug/transport.js?v=74b53b7d6a");
-		const { offerMove } = await import("./storemove.js?v=f1cb555889");
+		const { CpsSerial } = await import("../codeplug/transport.js?v=2e6796629a");
+		const { offerMove } = await import("./storemove.js?v=c6327f0308");
 		const tr = new CpsSerial(c.stream, { cable: true });
 		tr.knownRadios = Object.values(S().data.radios);
 		await tr.identify(tr.knownRadios);
